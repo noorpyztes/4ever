@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Pasangan — Game Berdua</title>
+<link rel="canonical" href="https://4ever.ai.id/game-kuis-pasangan.html">
+<meta name="description" content="Main Kuis Pasangan gratis di Game Berdua 4ever.ai.id — tanpa download, langsung main di HP.">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #ffffff; color: #222; padding: 16px; }
+  a { color: #e53935; text-decoration: none; }
+  h1 { font-size: 22px; margin: 4px 0 2px; text-align: center; }
+  .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 16px; }
+  .box { max-width: 420px; margin: 0 auto; background: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 10px rgba(0,0,0,.05); border-radius: 14px; padding: 16px; text-align: center; }
+  .box p { font-size: 14px; color: #666; line-height: 1.6; margin: 0 0 10px; }
+  .box input { width: 100%; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; background: #ffffff; color: #222; text-align: center; text-transform: uppercase; margin-bottom: 10px; }
+  button { font-size: 15px; padding: 11px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; }
+  .btn-gold { background: #e53935; color: #fff; width: 100%; margin-bottom: 8px; }
+  .btn-gelap { background: #2a2f4a; color: #fff; width: 100%; margin-bottom: 8px; }
+  .kode { font-size: 30px; letter-spacing: 6px; font-weight: 800; color: #e53935; margin: 6px 0; }
+  .soal-no { color: #e53935; font-weight: 700; font-size: 13px; }
+  .soal-teks { font-size: 19px; font-weight: 700; margin: 8px 0 14px; line-height: 1.4; }
+  .opt { display: flex; gap: 8px; margin-bottom: 8px; }
+  .opt button { flex: 1; background: #2a2f4a; color: #fff; }
+  .opt button:active { background: #e53935; color: #fff; }
+  .hasil-item { text-align: left; background: #f5f5f5; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
+  .hasil-item.cocok { border-left: 4px solid #4caf50; }
+  .hasil-item.beda { border-left: 4px solid #ff7eb6; }
+  .skor-besar { font-size: 44px; font-weight: 800; color: #e53935; }
+  .hidden { display: none !important; }
+
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .topbar-in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .tb-logo { font-weight:900; font-size:1rem; letter-spacing:.02em; text-decoration:none; background-image:linear-gradient(90deg,#e53935,#f9a825,#43a047); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; flex:none; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:#e53935; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html" class="on">Game</a>
+  </nav>
+</div></div>
+
+<p><a href="game-hub-afis-dita.html">← Kembali ke Menu Game</a></p>
+<h1>💘 Kuis Pasangan</h1>
+<p class="sub">Jawab 10 pertanyaan yang sama dari HP masing-masing, lalu lihat seberapa kompak kalian!</p>
+
+<div class="box" id="modeBox">
+  <p>Pilih cara main:</p>
+  <button class="btn-gold" id="btnBuat">🌐 Online — Buat Room</button>
+  <button class="btn-gelap" id="btnGabungShow">🌐 Online — Gabung Room</button>
+  <button class="btn-gelap" id="btn1hp">📱 1 HP Gantian (kalau lagi bareng)</button>
+</div>
+
+<div class="box hidden" id="buatBox">
+  <p>Kamu main sebagai siapa?</p>
+  <button class="btn-gold" data-saya="Pemain 1">Saya Pemain 1</button>
+  <button class="btn-gelap" data-saya="Pemain 2">Saya Pemain 2</button>
+  <div id="buatHasil" class="hidden">
+    <p>Kirim kode ini ke pasanganmu:</p>
+    <div class="kode" id="kodeBuat"></div>
+    <p id="tunggu">Menghubungkan…</p>
+  </div>
+</div>
+
+<div class="box hidden" id="gabungBox">
+  <p>Masukkan kode room, lalu pilih identitasmu:</p>
+  <input id="inputKode" maxlength="4" placeholder="XXXX">
+  <button class="btn-gold" data-gabung="Pemain 1">Gabung sebagai Pemain 1</button>
+  <button class="btn-gelap" data-gabung="Pemain 2">Gabung sebagai Pemain 2</button>
+  <p id="gabungErr" style="color:#ff8080"></p>
+</div>
+
+<div class="box hidden" id="coverBox">
+  <p id="coverTeks"></p>
+  <button class="btn-gold" id="btnMulaiJawab">Mulai Jawab ▶</button>
+</div>
+
+<div class="box hidden" id="soalBox">
+  <div class="soal-no" id="soalNo"></div>
+  <div class="soal-teks" id="soalTeks"></div>
+  <div class="opt">
+    <button data-jawab="Pemain 1">Pemain 1</button>
+    <button data-jawab="Pemain 2">Pemain 2</button>
+    <button data-jawab="Sama-sama">Sama-sama</button>
+  </div>
+</div>
+
+<div class="box hidden" id="tungguBox">
+  <p>Jawabanmu sudah terkirim! ✅<br>Menunggu pasanganmu selesai menjawab…</p>
+</div>
+
+<div class="box hidden" id="hasilBox">
+  <p>Skor Kecocokan Kalian</p>
+  <div class="skor-besar" id="skorBesar"></div>
+  <p id="vonis"></p>
+  <div id="daftarHasil"></div>
+  <button class="btn-gold" id="btnUlang">🔄 Main Lagi</button>
+  <button class="btn-gelap" id="btnKeluar">Keluar ke Menu Mode</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SOAL = [
+  "Siapa yang lebih sering ngambek?",
+  "Siapa yang paling susah dibangunin pagi?",
+  "Siapa yang lebih romantis?",
+  "Siapa yang paling sering main HP?",
+  "Siapa yang jago masak?",
+  "Siapa yang lebih cemburuan?",
+  "Siapa yang lebih boros jajan?",
+  "Siapa yang paling gampang ketawa?",
+  "Siapa yang lebih sabar?",
+  "Siapa yang pertama kangen kalau lagi jauh?"
+];
+const HURUF = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+// Server sinyal gratis PeerJS + STUN cadangan (biar tembus NAT yang rewel)
+const PEER_CFG = { host: "0.peerjs.com", secure: true, port: 443, path: "/", config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }, { urls: "stun:stun2.l.google.com:19302" }, { urls: "stun:global.stun.twilio.com:3478" }, { urls: "stun:stun.cloudflare.com:3478" }, { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }, { urls: "turns:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" }] } };
+let mode = "online", saya = null, peer = null, conn = null;
+let idx = 0, jawab = {}, giliran1hp = "Pemain 1";
+
+function kodeAcak() {
+  let k = "";
+  for (let i = 0; i < 4; i++) k += HURUF[Math.floor(Math.random() * HURUF.length)];
+  return k;
+}
+function semuaBox() {
+  ["modeBox","buatBox","gabungBox","coverBox","soalBox","tungguBox","hasilBox"].forEach(id => $(id).classList.add("hidden"));
+}
+function tampilSoal() {
+  semuaBox();
+  $("soalBox").classList.remove("hidden");
+  $("soalNo").textContent = "Soal " + (idx + 1) + " / " + SOAL.length;
+  $("soalTeks").textContent = SOAL[idx];
+}
+function mulaiJawabSiapa(nama) {
+  idx = 0;
+  semuaBox();
+  $("coverBox").classList.remove("hidden");
+  $("coverTeks").innerHTML = mode === "online"
+    ? "Kamu menjawab sebagai <b>" + nama + "</b>. Jawab jujur ya! 💘"
+    : "Giliran <b>" + nama + "</b> menjawab.<br>Pasanganmu jangan ngintip ya! 🙈";
+  $("btnMulaiJawab").onclick = tampilSoal;
+}
+function cekLengkap() {
+  return jawab["Pemain 1"] && jawab["Pemain 2"] && jawab["Pemain 1"].length === SOAL.length && jawab["Pemain 2"].length === SOAL.length;
+}
+function pasangConn(c) {
+  conn = c;
+  conn.on("data", d => {
+    if (d && d.type === "answers") {
+      jawab[d.name] = d.answers;
+      if (cekLengkap()) {
+        tampilHasil();
+        if (conn && conn.open) conn.send({ type: "selesai" });
+      }
+    } else if (d && d.type === "selesai") {
+      tampilHasil();
+    }
+  });
+  conn.on("open", () => {
+    if (watchdogGabung) { clearTimeout(watchdogGabung); watchdogGabung = null; }
+    if (mode === "online") mulaiJawabSiapa(saya);
+  });
+  conn.on("close", () => { alert("Koneksi putus — gabung ulang ya."); });
+}
+async function kirimJawaban() {
+  if (mode === "online") {
+    if (conn && conn.open) conn.send({ type: "answers", name: saya, answers: jawab[saya] });
+    semuaBox();
+    $("tungguBox").classList.remove("hidden");
+    if (cekLengkap()) tampilHasil();
+  } else {
+    if (giliran1hp === "Pemain 1") { giliran1hp = "Pemain 2"; mulaiJawabSiapa("Pemain 2"); }
+    else tampilHasil();
+  }
+}
+function vonis(n) {
+  if (n === 10) return "JODOH SEJATI 💙💍 — kalian udah kayak satu pikiran!";
+  if (n >= 8) return "Kompak banget! 💙 Tinggal selangkah lagi sempurna.";
+  if (n >= 5) return "Lumayan kenal, masih bisa lebih dekat lagi 😄";
+  if (n >= 2) return "Hmm, kayaknya masih PDKT 😂";
+  return "Kenalan dulu gih! 😂";
+}
+function tampilHasil() {
+  let cocok = 0, html = "";
+  SOAL.forEach((s, i) => {
+    const a = jawab["Pemain 1"] ? jawab["Pemain 1"][i] : "-";
+    const d = jawab["Pemain 2"] ? jawab["Pemain 2"][i] : "-";
+    const ok = a === d;
+    if (ok) cocok++;
+    html += '<div class="hasil-item ' + (ok ? "cocok" : "beda") + '"><b>' + s + '</b><br>' +
+      "Pemain 1: " + a + " • Pemain 2: " + d + " " + (ok ? "✅ Cocok!" : "❌ Beda") + "</div>";
+  });
+  semuaBox();
+  $("hasilBox").classList.remove("hidden");
+  $("skorBesar").textContent = cocok + " / 10";
+  $("vonis").textContent = vonis(cocok);
+  $("daftarHasil").innerHTML = html;
+}
+function keMode() {
+  if (peer) { try { peer.destroy(); } catch (e) {} }
+  peer = null; conn = null;
+  mode = "online"; saya = null; idx = 0; jawab = {}; giliran1hp = "Pemain 1";
+  semuaBox();
+  $("modeBox").classList.remove("hidden");
+}
+$("btn1hp").onclick = () => { mode = "1hp"; jawab = {}; giliran1hp = "Pemain 1"; mulaiJawabSiapa("Pemain 1"); };
+$("btnBuat").onclick = () => { semuaBox(); $("buatBox").classList.remove("hidden"); };
+$("btnGabungShow").onclick = () => { semuaBox(); $("gabungBox").classList.remove("hidden"); };
+let retryBuat = 0;
+function buatRoomKuis() {
+  const kode = kodeAcak();
+  $("kodeBuat").textContent = kode;
+  $("buatHasil").classList.remove("hidden");
+  $("tunggu").textContent = "Menghubungkan… (tetap di halaman ini)";
+  if (peer) { try { peer.destroy(); } catch (e) {} }
+  peer = new Peer("afisdita-" + kode, PEER_CFG);
+  peer.on("open", () => { retryBuat = 0; $("tunggu").textContent = "Kode aktif! Pasanganmu tinggal gabung."; });
+  peer.on("connection", c => { pasangConn(c); });
+  peer.on("error", e => {
+    if (e.type === "network" && retryBuat < 3) {
+      retryBuat++;
+      $("tunggu").textContent = "Jaringan putus, mencoba lagi (" + retryBuat + "/3)…";
+      setTimeout(() => { try { peer.reconnect(); } catch (err) { buatRoomKuis(); } }, 2000);
+    } else if (e.type === "unavailable-id") {
+      buatRoomKuis();
+    } else {
+      $("tunggu").textContent = "Gagal konek (" + e.type + ") — tekan Keluar & buat room lagi.";
+    }
+  });
+}
+document.querySelectorAll("[data-saya]").forEach(b => b.onclick = () => {
+  saya = b.dataset.saya;
+  mode = "online"; jawab = {};
+  retryBuat = 0;
+  buatRoomKuis();
+});
+let retryGabung = 0;
+let watchdogGabung = null;
+function gabungRoomKuis(k) {
+  $("gabungErr").textContent = "Menghubungkan… (percobaan " + (retryGabung + 1) + "/3)";
+  if (watchdogGabung) { clearTimeout(watchdogGabung); watchdogGabung = null; }
+  if (peer) { try { peer.destroy(); } catch (e) {} }
+  peer = new Peer(PEER_CFG);
+  peer.on("open", () => {
+    const c = peer.connect("afisdita-" + k, { reliable: true });
+    pasangConn(c);
+    watchdogGabung = setTimeout(() => {
+      if (c.open) return;
+      try { c.close(); } catch (e) {}
+      if (retryGabung < 2) {
+        retryGabung++;
+        $("gabungErr").textContent = "Koneksi lambat, mencoba jalur lain (" + (retryGabung + 1) + "/3)…";
+        setTimeout(() => gabungRoomKuis(k), 1200);
+      } else {
+        $("gabungErr").textContent = "Gagal terhubung. Kemungkinan: pembuat room sudah keluar, sinyal lemah, atau kode salah — minta kode baru lalu tekan Gabung lagi.";
+      }
+    }, 7000);
+  });
+  peer.on("error", e => {
+    if ((e.type === "peer-unavailable" || e.type === "network") && retryGabung < 2) {
+      retryGabung++;
+      $("gabungErr").textContent = "Room belum ketemu, mencoba lagi (" + retryGabung + "/3)… (pastikan pembuat room masih di layar tunggu)";
+      setTimeout(() => gabungRoomKuis(k), 1500);
+    } else {
+      $("gabungErr").textContent = "Gagal gabung (" + e.type + ") — pastikan pembuat room masih di layar tunggu & kodenya benar.";
+    }
+  });
+}
+document.querySelectorAll("[data-gabung]").forEach(b => b.onclick = () => {
+  const k = $("inputKode").value.trim().toUpperCase();
+  if (k.length !== 4) { $("gabungErr").textContent = "Kode harus 4 huruf."; return; }
+  saya = b.dataset.gabung;
+  mode = "online"; jawab = {};
+  retryGabung = 0;
+  gabungRoomKuis(k);
+});
+document.querySelectorAll("[data-jawab]").forEach(b => b.onclick = () => {
+  const siapa = mode === "online" ? saya : giliran1hp;
+  if (!jawab[siapa]) jawab[siapa] = [];
+  jawab[siapa][idx] = b.dataset.jawab;
+  idx++;
+  if (idx < SOAL.length) tampilSoal();
+  else kirimJawaban();
+});
+$("btnUlang").onclick = keMode;
+$("btnKeluar").onclick = keMode;
+</script>
+<section class="fx-about" aria-labelledby="ttg-game">
+  <div class="fx-accent"></div>
+  <h2 id="ttg-game">Tentang Kuis Pasangan</h2>
+  <p>Kuis Pasangan menguji seberapa kenal kamu dengan pasanganmu. Kalian menjawab 10 pertanyaan yang sama dari HP masing-masing, lalu jawaban dicocokkan dan muncul skor kekompakan.</p>
+  <h3>Cara main</h3>
+  <ol>
+    <li>Satu orang membuat room, yang lain bergabung pakai kode 4 huruf.</li>
+    <li>Jawab setiap pertanyaan dengan jujur — jawaban pasangan tidak terlihat sampai kalian berdua selesai.</li>
+    <li>Di akhir kuis, lihat berapa jawaban yang sama dan skor kecocokan kalian.</li>
+  </ol>
+  <p>Seru dimainkan saat LDR atau sebagai obrolan pembuka — tiap jawaban yang beda bisa jadi bahan cerita baru.</p>
+  <p>Semua game di 4ever.ai.id gratis, tanpa download, dan tanpa daftar. Lihat <a href="https://4ever.ai.id/game-hub-afis-dita.html">17 game lainnya</a>.</p>
+</section>
+<footer class="site-footer"><nav class="sf-links" aria-label="Tautan situs"><a href="https://4ever.ai.id/profil.html">Tentang / Profil</a><a href="https://4ever.ai.id/faq.html">FAQ</a><a href="https://4ever.ai.id/kontak.html">Kontak</a><a href="https://wa.me/6283895952782" target="_blank" rel="noopener">WhatsApp</a><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></nav><p class="sf-copy">© 2026 4ever.ai.id — dibuat dengan 💙 oleh Muhammad Nur Afis Siswanto, Tegal.</p><p class="sf-aff">Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p></footer>
+</body>
+</html>

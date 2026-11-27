@@ -1,0 +1,32 @@
+# Worker pairing web bot WA. Deploy: npx wrangler deploy -c pair-worker.wrangler.toml
+name = "wa-pair"
+main = "src/pair-worker.js"
+compatibility_date = "2024-11-01"
+
+routes = [{ pattern = "live.netplix.my.id/wa-pair/*", zone_name = "netplix.my.id" }]
+
+# buat dulu: npx wrangler kv namespace create PAIR_KV  -> isi id di bawah
+[[kv_namespaces]]
+binding = "PAIR_KV"
+id = "ISI_ID_KV_NAMESPACE"
+
+# batas per IP (per lokasi Cloudflare, kira-kira); namespace_id = angka unik bebas di akun Cloudflare
+# POST /request: 5 percobaan / 60 detik -> tebak kunci akses jadi sangat lambat
+[[ratelimits]]
+name = "PAIR_LIMIT"
+namespace_id = "4025"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+# GET /status: halaman poll tiap 3 detik (20/menit); batasi supaya kuota baca KV tidak dihabiskan orang lain
+[[ratelimits]]
+name = "STATUS_LIMIT"
+namespace_id = "4026"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+# secret (jangan ditulis di file ini):
+#   npx wrangler secret put PAIR_KEY   -c pair-worker.wrangler.toml   # kunci akses di halaman wa-pair.html
+#   npx wrangler secret put BOT_SECRET -c pair-worker.wrangler.toml   # sama dengan WA_PAIR_SECRET di .env bot

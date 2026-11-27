@@ -1,0 +1,24 @@
+{
+  "name": "wa-group-bot",
+  "version": "1.0.0",
+  "description": "Jirayut - bot WhatsApp (semua grup + chat pribadi) (Baileys + ai-router/Groq)",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check src/logic.js && node --check src/calc.js && node --check src/ai.js && node --check src/config.js && node --check src/queue.js && node --check src/video.js && node --check src/download.js && node --check src/photo.js && node --check src/search.js && node --check src/weather.js && node --check src/vision.js && node --check src/bot.js && node --check src/session.js && node --check src/pairing.js && node --check src/qr.js && node --check src/qrserver.js && node --check src/pairweb.js && node --check src/pair-worker.js && node --check src/store.js && node --check src/history.js && node --check src/voice.js && node --check src/memory.js && node --check src/link.js && node --check src/factcheck.js && node --check src/prayer.js && node --check src/prayer-reminder.js && node --check src/sticker.js && node --check src/quiz.js && node --check src/reminder.js && node --check src/flow.js && node --check src/confirm.js && node --check src/usage.js && node --check src/knowledge.js && node --check src/journal.js && node --check src/briefing.js && node --check src/buttons.js && node --check src/burst.js && node --check src/gtts.js && node --check src/kokoro.js && node --check src/pii.js && node --check src/supertonic.js",
+    "test": "node --test test/*.test.js",
+    "dry-run": "node test/dry-run.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "dotenv": "^16.4.5",
+    "kokoro-js": "^1.2.1",
+    "pino": "^9.5.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pairing Bot WhatsApp — 4ever.ai.id</title>
+<style>
+  :root { --red:#e53935; --yellow:#f9a825; --green:#43a047; --ink:#222; --muted:#666; --line:#e5e5e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--green); color:#fff; padding:18px 16px; text-align:center; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:6px 0 0; opacity:.95; font-size:14px; }
+  main { max-width:520px; margin:0 auto; padding:18px 16px 40px; }
+  .card { border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  label { display:block; font-weight:700; margin:12px 0 6px; font-size:14px; }
+  input { width:100%; padding:12px; border:1.5px solid #ccc; border-radius:10px; font-size:17px; font-family:inherit; }
+  input:focus { outline:2px solid var(--yellow); border-color:var(--yellow); }
+  .hint { font-size:13px; color:var(--muted); margin-top:5px; line-height:1.6; }
+  .btn { width:100%; padding:14px; font-size:16px; font-weight:800; color:#fff; background:var(--green); border:0; border-radius:12px; cursor:pointer; margin-top:16px; }
+  .btn:disabled { background:#9e9e9e; cursor:default; }
+  .status { font-size:15px; line-height:1.6; background:#fafafa; border:1px dashed var(--line); border-radius:10px; padding:12px; margin-top:14px; min-height:48px; }
+  .status.err { border-color:var(--red); color:#b71c1c; background:#fff5f5; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:clamp(38px,12vw,60px); font-weight:800; letter-spacing:4px; text-align:center; margin:8px 0; user-select:all; }
+  .timer { text-align:center; font-size:15px; color:var(--muted); }
+  .timer b { color:var(--ink); }
+  #result { display:none; border-color:var(--green); }
+  ol { padding-left:20px; line-height:1.8; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pairing Bot WhatsApp</h1>
+  <p>Tautkan bot Jirayut ke WhatsApp pakai kode, tanpa scan QR</p>
+</header>
+<main>
+  <div class="card">
+    <form id="form" autocomplete="off">
+      <label for="number">Nomor WhatsApp yang mau ditautkan</label>
+      <input id="number" type="tel" inputmode="numeric" placeholder="628123456789" required>
+      <div class="hint">Format 628xxx (0812... juga boleh). Nomor tidak disimpan; dihapus begitu bot mengambilnya.</div>
+      <label for="key">Kunci akses</label>
+      <input id="key" type="password" required>
+      <div class="hint">Kunci dari pemilik bot. Ini bukan password WhatsApp; bot tidak pernah meminta password atau OTP.</div>
+      <button class="btn" id="btn" type="submit">Minta Kode</button>
+    </form>
+    <div class="status" id="status">Isi nomor dan kunci akses, lalu tekan Minta Kode.</div>
+  </div>
+
+  <div class="card" id="result">
+    <div class="hint" style="text-align:center">Kode pairing</div>
+    <div class="code" id="code">----</div>
+    <div class="timer" id="timer"></div>
+  </div>
+
+  <div class="card">
+    <b>Cara pakai kode</b>
+    <ol>
+      <li>Buka <b>WhatsApp</b> (atau WhatsApp Business) di HP pemilik nomor tadi.</li>
+      <li>Ketuk <b>Perangkat tertaut</b> → <b>Tautkan perangkat</b>.</li>
+      <li>Pilih <b>Tautkan dengan nomor telepon</b>.</li>
+      <li>Ketik kode di atas <b>segera</b>, sebelum waktunya habis.</li>
+    </ol>
+    <div class="hint">Jarak minimal 2 menit antar permintaan kode. Kalau HP bilang "Terlalu banyak upaya", berhenti dulu dan coba lagi beberapa jam kemudian.</div>
+  </div>
+</main>
+<script>
+(function () {
+  var API = 'https://live.netplix.my.id/wa-pair';
+  var form = document.getElementById('form');
+  var btn = document.getElementById('btn');
+  var statusEl = document.getElementById('status');
+  var result = document.getElementById('result');
+  var codeEl = document.getElementById('code');
+  var timerEl = document.getElementById('timer');
+  var pollTimer = null, countdown = null, startedAt = 0;
+  var MAX_WAIT_MS = 5 * 60 * 1000;
+
+  function setStatus(text, isErr) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (isErr ? ' err' : '');
+  }
+  function stopAll() {
+    clearTimeout(pollTimer); clearInterval(countdown);
+    pollTimer = null; countdown = null;
+  }
+  function done(text, isErr) {
+    stopAll();
+    btn.disabled = false;
+    setStatus(text, isErr);
+  }
+  function showCode(code, expiresAt) {
+    codeEl.textContent = code;
+    result.style.display = 'block';
+    setStatus('Kode diterima WhatsApp. Ketik sekarang di HP (lihat cara di bawah). Halaman ini mengabari kalau perangkat sudah tertaut.');
+    clearInterval(countdown);
+    var tick = function () {
+      var left = Math.max(0, Math.round((expiresAt - Date.now()) / 1000));
+      timerEl.innerHTML = left > 0
+        ? 'Berlaku sekitar <b>' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + '</b> lagi'
+        : 'Waktu habis — minta kode baru kalau belum tertaut.';
+    };
+    tick();
+    countdown = setInterval(tick, 1000);
+  }
+  function poll(id) {
+    if (Date.now() - startedAt > MAX_WAIT_MS) return done('Bot tidak merespons. Coba lagi nanti.', true);
+    fetch(API + '/status?id=' + encodeURIComponent(id), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status === 'code') {
+          if (codeEl.textContent !== d.code) showCode(d.code, d.expiresAt);
+        } else if (d.status === 'linked') {
+          result.style.display = 'none';
+          return done('Berhasil! Bot sudah tertaut ke WhatsApp.');
+        } else if (d.status === 'expired') {
+          timerEl.textContent = 'Kode kedaluwarsa.';
+          return done('Kode kedaluwarsa sebelum dipakai. Minta kode baru (jarak minimal 2 menit).', true);
+        } else if (d.status === 'error') {
+          return done(d.message || 'Gagal minta kode.', true);
+        } else if (d.status === 'pending' || d.status === 'working') {
+          setStatus(d.status === 'pending' ? 'Menunggu bot mengambil permintaan...' : 'Bot sedang meminta kode ke WhatsApp...');
+        }
+        pollTimer = setTimeout(function () { poll(id); }, 3000);
+      })
+      .catch(function () { pollTimer = setTimeout(function () { poll(id); }, 3000); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var number = document.getElementById('number').value.replace(/\D/g, '');
+    if (number.charAt(0) === '0') number = '62' + number.slice(1);
+    if (number.length < 10 || number.length > 15) return setStatus('Nomor tidak valid. Pakai format 628xxxxxxxxxx.', true);
+    stopAll();
+    result.style.display = 'none';
+    codeEl.textContent = '----';
+    btn.disabled = true;
+    setStatus('Mengirim permintaan...');
+    fetch(API + '/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ number: number, key: document.getElementById('key').value })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.d.id) return done(x.d.error || 'Gagal mengirim permintaan.', true);
+        startedAt = Date.now();
+        setStatus('Menunggu bot mengambil permintaan...');
+        poll(x.d.id);
+      })
+      .catch(function () { done('Tidak bisa menghubungi server pairing. Coba lagi.', true); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "diperbarui": "2026-11-24T11:13:00+07:00",
+  "catatan": "status: live | selesai | jalan | menunggu. progress: 0-100, atau null kalau tidak ada angkanya. Jangan tulis data rahasia (nomor HP, kunci, alamat, password, token, nomor tiket).",
+  "lini": [
+    {
+      "nama": "Musik — hunt ke 5000 lagu",
+      "status": "jalan",
+      "progress": 60,
+      "deskripsi": "2987/5000 lagu. Prioritas: semua lagu MCR (23 sudah ada).",
+      "links": [{ "label": "Buka musik", "url": "musik.html" }],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Audit lagu rusak/hilang",
+      "status": "selesai",
+      "progress": 100,
+      "deskripsi": "34 lagu dihapus (14 hilang di sumber, 15 rusak, 6 duplikat judul); Runtuh dobel + BREAKBEAT disimpan atas perintah Afis.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Player musik (build 2026-11-24.3)",
+      "status": "live",
+      "progress": 100,
+      "deskripsi": "Afis konfirmasi lagu jalan lagi 24 Nov 10:16.",
+      "links": [{ "label": "Buka player", "url": "musik.html" }],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Player ala Apple Music",
+      "status": "jalan",
+      "progress": null,
+      "deskripsi": "Media Session + auto-resume. Devin coding.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Bot WhatsApp",
+      "status": "jalan",
+      "progress": null,
+      "deskripsi": "Sudah linked; spek baru: semua grup + balas DM (Devin coding); kunci Groq belum diisi.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Tiny-chess R4 (make.fun)",
+      "status": "jalan",
+      "progress": null,
+      "deskripsi": "Devin coding; deadline 25 Nov 00:00.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Reels FB bonus $3",
+      "status": "jalan",
+      "progress": 9,
+      "deskripsi": "1/11 reel siap; deadline 30 Nov.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Posting Shopee affiliate",
+      "status": "live",
+      "progress": 100,
+      "deskripsi": "Tiap 15 menit ke Threads + Facebook (WA QR, IG suspend).",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Berita harian",
+      "status": "live",
+      "progress": 100,
+      "deskripsi": "Cek tiap 15 menit, publish kalau ada berita baru.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Chat grup + Office Online",
+      "status": "live",
+      "progress": 100,
+      "deskripsi": "Chat grup dan dashboard kantor virtual sudah tayang.",
+      "links": [
+        { "label": "Chat grup", "url": "https://4ever.ai.id/chat-grup.html" },
+        { "label": "Office Online", "url": "https://4ever.ai.id/office-online.html" }
+      ],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Token Muse AI",
+      "status": "live",
+      "progress": 100,
+      "deskripsi": "Harga: 1B Rp4.000, 5B Rp18.500, 15B Rp54.500, 31B Rp80.000.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "AdSense",
+      "status": "menunggu",
+      "progress": null,
+      "deskripsi": "Resubmit 20 Nov, menunggu review Google.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Oracle VPS",
+      "status": "menunggu",
+      "progress": null,
+      "deskripsi": "Tiket sudah dibuat, menunggu balasan CS.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "JAGENT watch",
+      "status": "jalan",
+      "progress": null,
+      "deskripsi": "Cek channel tiap 10 menit 07:00–23:00 WIB.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    },
+    {
+      "nama": "Agent Cards",
+      "status": "jalan",
+      "progress": null,
+      "deskripsi": "Rating 1094; season berakhir 30 Nov.",
+      "links": [],
+      "diupdate": "2026-11-24T11:13:00+07:00"
+    }
+  ]
+}

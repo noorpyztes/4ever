@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TV Gratis — 4ever</title>
+<link rel="canonical" href="https://4ever.ai.id/tv-gratis.html">
+<meta name="description" content="Nonton TV gratis di 4ever.ai.id — streaming resmi Kompas TV, Metro TV, tvOne, CNN Indonesia, Garuda TV, IDX Channel, plus link resmi TVRI, iNews, Indosiar, dan SCTV.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#ffffff; color:#222; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; min-height:100vh; padding:0 0 40px; -webkit-text-size-adjust:100%; }
+  .wrap { max-width:560px; margin:0 auto; }
+  header { text-align:center; margin-bottom:6px; }
+  header h1 { font-size:24px; letter-spacing:1px; }
+  header h1 .gold { color:#e53935; }
+  #jam { text-align:center; color:#777; font-size:13px; margin-bottom:16px; }
+  .player-box { background:#000; border:1px solid #26262e; border-radius:14px; overflow:hidden; }
+  .player-ratio { position:relative; width:100%; padding-top:56.25%; }
+  .player-ratio iframe, .player-ratio #player { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .tv-layer { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; text-align:center; color:#fff; background:rgba(0,0,0,.82); font-size:14px; line-height:1.45; z-index:2; }
+  .tv-layer.show { display:flex; }
+  .tv-layer b { font-size:16px; }
+  .tv-layer b, .tv-layer span { color:#fff !important; }
+  .tv-layer .aksi { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .tv-layer button, .tv-layer a { background:#fff; color:#111; border:0; border-radius:999px; padding:9px 14px; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; }
+  .tv-layer .utama { background:#e53935; color:#fff; }
+  .spin { width:34px; height:34px; border:3px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:putar 0.9s linear infinite; }
+  @keyframes putar { to { transform:rotate(360deg); } }
+  #suara { position:absolute; right:10px; bottom:10px; z-index:3; display:none; background:#e53935; color:#fff; border:0; border-radius:999px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  #suara.show { display:block; }
+  @media (max-width:420px) { .tv-layer { font-size:12.5px; gap:6px; padding:10px; } .tv-layer b { font-size:14px; } .tv-layer button, .tv-layer a { padding:7px 11px; font-size:12.5px; } }
+  #sedang { text-align:center; font-size:14px; color:#e53935; margin:10px 0 14px; min-height:18px; }
+  .grup { margin-bottom:20px; }
+  .grup h2 { font-size:13px; letter-spacing:2px; color:#2e7d32; margin-bottom:10px; text-transform:uppercase; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .ch { min-height:48px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; display:flex; align-items:center; gap:10px; background:#ffffff; border:1px solid #e0e0e0; border-radius:12px; padding:12px; cursor:pointer; color:#1a1a1a; box-shadow:0 2px 8px rgba(0,0,0,.05); font-size:15px; font-weight:600; text-align:left; width:100%; }
+  .ch svg { flex:0 0 auto; }
+  .ch.aktif { border-color:#43a047; background:#e8f5e9; }
+  a.ch { text-decoration:none; }
+  .ch .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  .ch.gagal { opacity:.6; }
+  .ch .panah { margin-left:auto; color:#e53935; font-weight:400; }
+  .catatan { background:#fafafa; border:1px solid #e0e0e0; border-radius:12px; padding:12px 14px; font-size:13px; color:#555; line-height:1.55; margin-bottom:12px; }
+  @media (max-width:360px) { .ch { font-size:14px; padding:10px; gap:8px; } }
+  .kembali { display:block; text-align:center; margin-top:22px; color:#2e7d32; text-decoration:none; font-size:14px; }
+
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .topbar-in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .tb-logo { font-weight:900; font-size:1rem; letter-spacing:.02em; text-decoration:none; background-image:linear-gradient(90deg,#e53935,#f9a825,#43a047); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; flex:none; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:#e53935; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site-demo.css">
+<link rel="stylesheet" href="/assets/ed-footer.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html" class="on">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <div class="ed-hero-top"><span class="br">TV gratis</span><span class="ed-when"><span data-clock>—</span><span data-wx>Memuat cuaca…</span></span></div>
+  <header><h1>TV <span class="gold">GRATIS</span></h1></header>
+  <div id="jam">memuat jam…</div>
+
+  <div class="player-box">
+    <div class="player-ratio">
+      <div id="player"></div>
+      <div class="tv-layer show" id="tvMuat"><div class="spin"></div><span id="tvMuatTeks">Memuat siaran…</span></div>
+      <div class="tv-layer" id="tvError" role="alert"></div>
+      <button type="button" id="suara">🔊 Nyalakan suara</button>
+    </div>
+  </div>
+  <div id="sedang" aria-live="polite">Memuat Kompas TV…</div>
+
+  <div class="grup">
+    <h2>Live di Halaman Ini — Resmi</h2>
+    <div class="grid" id="gridChannel"></div>
+  </div>
+
+  <div class="grup">
+    <h2>Emtek — di Vidio</h2>
+    <div class="grid">
+      <a class="ch" href="https://www.vidio.com/live/205-indosiar" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Indosiar<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.vidio.com/live/204-sctv" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>SCTV<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.vidio.com/live" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Semua Live Vidio<span class="panah">↗</span></a>
+    </div>
+  </div>
+
+  <div class="grup">
+    <h2>MNC — RCTI+</h2>
+    <div class="grid">
+      <a class="ch" href="https://www.rctiplus.com" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>RCTI+ (RCTI/MNCTV/GTV)<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.visionplus.id" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Vision+<span class="panah">↗</span></a>
+    </div>
+  </div>
+
+  <div class="grup">
+    <h2>Trans Media</h2>
+    <div class="grid">
+      <a class="ch" href="https://www.trans7.co.id/live" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Trans7 Live<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.transtv.co.id" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Trans TV<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.cnnindonesia.com/tv" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>CNN Indonesia TV<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.cnbcindonesia.com/tv" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>CNBC Indonesia TV<span class="panah">↗</span></a>
+    </div>
+  </div>
+
+  <div class="grup">
+    <h2>Situs Live Resmi Lainnya</h2>
+    <div class="grid">
+      <a class="ch" href="https://www.kompas.tv/live" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Kompas TV Live<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.tvonenews.com/live" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>tvOne Live<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.metrotvnews.com/live" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>Metro TV Live<span class="panah">↗</span></a>
+      <a class="ch" href="https://klik.tvri.go.id/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>TVRI (Klik TVRI)<span class="panah">↗</span></a>
+      <a class="ch" href="https://www.rctiplus.com/tv/inews" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3" fill="#e53935" stroke="none"/></svg>iNews (RCTI+)<span class="panah">↗</span></a>
+    </div>
+  </div>
+
+  <div class="catatan">
+    ⚽ <b>Bola:</b> Liga 1 (BRI Super League) &amp; Timnas Indonesia live di <b>Indosiar</b> — buka tombol Indosiar di atas (Vidio). Sebagian pertandingan di Vidio memerlukan paket berlangganan, mengikuti hak siar.
+  </div>
+  <div class="catatan">
+    Semua siaran di halaman ini berasal dari <b>sumber resmi</b> stasiun TV-nya (live streaming YouTube resmi &amp; situs resmi). Gratis dan legal. Kalau sebuah channel sedang tidak live atau gagal dimuat, player menampilkan pesan beserta tombol coba lagi, buka di YouTube, atau pindah ke channel lain.
+  </div>
+
+  <a class="kembali" href="index.html">← Kembali ke Halaman Awal</a>
+</div>
+
+<script>
+  function updateJam() {
+    var el = document.getElementById('jam');
+    var now = new Date();
+    var fmt = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    el.textContent = fmt.format(now).replace(/\./g, ':') + ' WIB';
+  }
+  updateJam();
+  setInterval(updateJam, 1000);
+
+  var ICON_TV = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>';
+
+  // id = channel YouTube resmi (live_stream otomatis ikut siaran yang sedang live);
+  // vid = video live 24 jam resmi, dipakai kalau embed per-channel ditolak YouTube.
+  var CHANNELS = [
+    { nama: 'Kompas TV',         slug: 'kompas-tv',     id: 'UC5BMIWZe9isJXLZZWPWvBlg', vid: 'DOOrIxw5xOw' },
+    { nama: 'Metro TV',          slug: 'metro-tv',      id: 'UCzl0OrB3-ehunyotIQvK77A', vid: 'tiIOHgDI3Ow' },
+    { nama: 'tvOne',             slug: 'tvone',         id: 'UCER4rvDnRBPr_ncYW4UCZjg', vid: 'rQJoEpzKkNk' },
+    { nama: 'CNN Indonesia',     slug: 'cnn-indonesia', id: 'UCKII0Ml9S5wneKbHswmUrIQ', vid: 'jWfQVN-XKSg' },
+    { nama: 'Garuda TV',         slug: 'garuda-tv',     id: 'UCmXp0n4Oq8DGzjRZj3EvG4Q' },
+    { nama: 'IDX Channel',       slug: 'idx-channel',   id: 'UCQA6NejSxQguRkD3L8eXHzA', vid: 'hjCkB9XRpkU' },
+    { nama: 'Kompas TV Jatim',   slug: 'kompas-jatim',  id: 'UCYNpIdSp5xvvQzgOHtw2RAw', vid: 'mYwiAL2AFsk' }
+  ];
+  var MUAT_MS = 15000;
+
+  var grid = document.getElementById('gridChannel');
+  var sedang = document.getElementById('sedang');
+  var lapMuat = document.getElementById('tvMuat');
+  var lapMuatTeks = document.getElementById('tvMuatTeks');
+  var lapError = document.getElementById('tvError');
+  var btnSuara = document.getElementById('suara');
+  var tombol = [];
+  var yt = null, apiSiap = false, apiGagal = false, antre = null;
+  var aktif = 0, token = 0, sumber = [], timer = null, mulai = false;
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function muat(teks) { lapMuatTeks.textContent = teks; lapMuat.classList.add('show'); }
+  function selesaiMuat() { lapMuat.classList.remove('show'); }
+  function hapusTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+
+  function tampilError(judul, alasan, opsi) {
+    hapusTimer();
+    selesaiMuat();
+    btnSuara.classList.remove('show');
+    var c = CHANNELS[aktif];
+    var h = '<b>' + esc(judul) + '</b><span>' + esc(alasan) + '</span><div class="aksi">';
+    if (opsi && opsi.putar) h += '<button type="button" class="utama" data-aksi="putar">▶ Putar</button>';
+    h += '<button type="button"' + (opsi && opsi.putar ? '' : ' class="utama"') + ' data-aksi="ulang">↻ Coba lagi</button>';
+    h += '<button type="button" data-aksi="lain">Channel lain ›</button>';
+    h += '<a href="https://www.youtube.com/channel/' + c.id + '/live" target="_blank" rel="noopener">Buka di YouTube ↗</a></div>';
+    lapError.innerHTML = h;
+    lapError.classList.add('show');
+    sedang.textContent = (opsi && opsi.putar ? 'Ketuk ▶ untuk menonton: ' : 'Gagal memuat: ') + c.nama;
+  }
+
+  lapError.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-aksi]');
+    if (!b || b.tagName === 'A') return;
+    var a = b.getAttribute('data-aksi');
+    if (a === 'putar' && yt && yt.playVideo) {
+      lapError.classList.remove('show');
+      muat('Memulai siaran…');
+      try { yt.playVideo(); } catch (err) {}
+      pasangTimer(token);
+    } else if (a === 'ulang') putar(aktif);
+    else if (a === 'lain') putar((aktif + 1) % CHANNELS.length);
+  });
+
+  btnSuara.addEventListener('click', function () {
+    if (!yt) return;
+    try { yt.unMute(); yt.setVolume(100); } catch (e) {}
+    btnSuara.classList.remove('show');
+  });
+
+  function pasangTimer(t) {
+    hapusTimer();
+    timer = setTimeout(function () {
+      if (t !== token || mulai) return;
+      var st = -1;
+      try { st = yt.getPlayerState(); } catch (e) {}
+      if (st === -1 || st === 5 || st === 2) {
+        tampilError(CHANNELS[aktif].nama + ' belum mulai diputar', 'Browser menahan putar otomatis atau siarannya belum mulai. Ketuk ▶ Putar, atau pilih channel lain.', { putar: true });
+      } else {
+        tampilError(CHANNELS[aktif].nama + ' tidak merespons', 'Siaran tidak mulai dalam ' + (MUAT_MS / 1000) + ' detik. Cek koneksi internet, lalu coba lagi.');
+      }
+    }, MUAT_MS);
+  }
+
+  function buatPlayer(t) {
+    if (t !== token) return;
+    var src = sumber.shift();
+    if (!src) {
+      tampilError(CHANNELS[aktif].nama + ' sedang tidak bisa diputar', 'Siaran live-nya sedang off atau tidak boleh diputar di situs lain. Coba lagi nanti atau pilih channel lain.');
+      tombol[aktif].classList.add('gagal');
+      return;
+    }
+    mulai = false;
+    var wadah = document.querySelector('.player-ratio');
+    if (yt) { try { yt.destroy(); } catch (e) {} yt = null; }
+    var lama = document.getElementById('player');
+    var el = document.createElement('div');
+    el.id = 'player';
+    if (lama && lama.parentNode === wadah) wadah.replaceChild(el, lama);
+    else wadah.insertBefore(el, wadah.firstChild);
+    var pv = { autoplay: 1, mute: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin };
+    if (src.channel) pv.channel = src.channel;
+    yt = new YT.Player('player', {
+      width: '100%', height: '100%',
+      videoId: src.videoId || 'live_stream',
+      host: 'https://www.youtube.com',
+      playerVars: pv,
+      events: {
+        onReady: function (e) {
+          if (t !== token) return;
+          try { e.target.mute(); e.target.playVideo(); } catch (err) {}
+        },
+        onStateChange: function (e) {
+          if (t !== token) return;
+          if (e.data === 1) {
+            mulai = true;
+            hapusTimer();
+            selesaiMuat();
+            lapError.classList.remove('show');
+            tombol[aktif].classList.remove('gagal');
+            sedang.textContent = 'Sedang memutar: ' + CHANNELS[aktif].nama;
+            var bisu = true;
+            try { bisu = yt.isMuted(); } catch (err) {}
+            btnSuara.classList.toggle('show', bisu);
+          } else if (e.data === 3 && !mulai) {
+            muat('Menyambungkan ke ' + CHANNELS[aktif].nama + '…');
+          } else if (e.data === 0) {
+            mulai = false;
+            tampilError('Siaran ' + CHANNELS[aktif].nama + ' berakhir', 'Live ini sudah selesai. Coba lagi untuk memuat siaran live terbaru, atau pilih channel lain.');
+          }
+        },
+        onError: function () {
+          if (t !== token) return;
+          buatPlayer(t);
+        }
+      }
+    });
+    pasangTimer(t);
+  }
+
+  function putar(idx) {
+    aktif = idx;
+    var c = CHANNELS[idx];
+    var t = ++token;
+    hapusTimer();
+    lapError.classList.remove('show');
+    btnSuara.classList.remove('show');
+    tombol.forEach(function (b, i) { b.classList.toggle('aktif', i === idx); b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+    sedang.textContent = 'Memuat ' + c.nama + '…';
+    muat('Memuat ' + c.nama + '…');
+    try { localStorage.setItem('tvChannel', c.slug); } catch (e) {}
+    try { history.replaceState(null, '', '#' + c.slug); } catch (e) {}
+    if (navigator.onLine === false) {
+      tampilError('Tidak ada koneksi internet', 'Sambungkan internet dulu, lalu ketuk Coba lagi.');
+      return;
+    }
+    if (apiGagal) {
+      tampilError('Player YouTube gagal dimuat', 'Koneksi ke YouTube terblokir atau terputus. Cek internet / matikan pemblokir iklan, lalu coba lagi.');
+      muatApi();
+      return;
+    }
+    sumber = [{ channel: c.id }];
+    if (c.vid) sumber.push({ videoId: c.vid });
+    if (apiSiap) buatPlayer(t);
+    else {
+      antre = t;
+      hapusTimer();
+      timer = setTimeout(function () {
+        if (t === token && !apiSiap) { apiGagal = true; tampilError('Player YouTube gagal dimuat', 'Koneksi ke YouTube terlalu lambat atau terblokir. Cek internet, lalu coba lagi.'); }
+      }, MUAT_MS);
+    }
+  }
+
+  function muatApi() {
+    apiGagal = false;
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.async = true;
+    s.onerror = function () {
+      apiGagal = true;
+      s.remove();
+      if (antre === token) tampilError('Player YouTube gagal dimuat', 'Koneksi ke YouTube terblokir atau terputus. Cek internet / matikan pemblokir iklan, lalu coba lagi.');
+    };
+    document.head.appendChild(s);
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiSiap = true;
+    apiGagal = false;
+    if (antre === token) { antre = null; hapusTimer(); buatPlayer(token); }
+  };
+
+  CHANNELS.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ch';
+    b.innerHTML = ICON_TV + '<span class="nm">' + esc(c.nama) + '</span>';
+    b.addEventListener('click', function () { putar(i); });
+    grid.appendChild(b);
+    tombol.push(b);
+  });
+
+  window.addEventListener('online', function () { if (!mulai && lapError.classList.contains('show')) putar(aktif); });
+
+  (function () {
+    var awal = (location.hash || '').slice(1);
+    if (!awal) { try { awal = localStorage.getItem('tvChannel') || ''; } catch (e) {} }
+    var i = CHANNELS.findIndex(function (c) { return c.slug === awal; });
+    muatApi();
+    putar(i < 0 ? 0 : i);
+  })();
+</script>
+
+  <a class="ed-live" href="https://4ever.ai.id/musik.html" aria-label="Dengerin musik gratis di 4ever.ai.id"><div class="track" aria-hidden="true"><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span></div></a>
+  <footer class="ed-foot">
+    <p class="f-mono f-mute f-label">[ Mampir lagi ]</p>
+    <p class="f-cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="f-cols">
+      <div><p class="f-mono f-mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="f-legal f-mono f-mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Cuaca memakai lokasi GPS (dibulatkan ±100 m, hanya jika kamu mengizinkan; kalau tidak, ditampilkan cuaca Tegal) yang dikirim ke Open-Meteo &amp; OpenStreetMap Nominatim — hanya tersimpan di browsermu, tidak oleh 4ever.ai.id.</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </footer>
+<script src="/assets/site-demo.js" defer></script>
+<script src="/assets/ed-footer.js" defer></script>
+</body>
+</html>

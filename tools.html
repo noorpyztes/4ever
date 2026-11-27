@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6449037107513086" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="https://4ever.ai.id/favicon.png">
+<meta property="og:site_name" content="4ever.ai.id">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools — 4ever.ai.id</title>
+<link rel="canonical" href="https://4ever.ai.id/tools.html">
+<meta name="description" content="28 tools gratis di 4ever.ai.id — generator email sekali pakai, musik gratis, TV gratis, game, dan lainnya.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    background: #ffffff;
+    color: #222; min-height: 100vh; text-align: center;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 44px 20px 40px; }
+  h1 { color: #1a1a1a; font-size: 1.6rem; letter-spacing: .5px; }
+  .sub { color: #e53935; letter-spacing: 3px; font-size: .8rem; margin-top: 6px; }
+  .tagline { color: #777; font-size: .88rem; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .chips a {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(67,160,71,.45);
+    color: #2e7d32; text-decoration: none; font-size: .8rem; background: rgba(67,160,71,.07);
+  }
+  .chips a:active { background: rgba(67,160,71,.22); }
+  .tool {
+    margin: 26px 0; padding: 22px 18px; border: 1px solid rgba(67,160,71,.35); border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08); text-align: left; scroll-margin-top: 16px;
+    position: relative; overflow: hidden;
+  }
+  .tool::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #e53935, #f9a825, #43a047); }
+  .tool h2 { color: #1a1a1a; font-size: 1.12rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .tool h2::after { content: '›'; margin-left: auto; color: #e53935; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  .tool.open h2::after { transform: rotate(90deg); }
+  .tool-body { display: none; }
+  .tool.open .tool-body { display: block; }
+  .tool .d { color: #666; font-size: .87rem; line-height: 1.55; margin-bottom: 12px; }
+  .field {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #ccc;
+    background: #ffffff; color: #1a1a1a; font-size: 1rem; font-family: inherit; margin-top: 8px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field:focus { outline: none; border-color: #43a047; box-shadow: 0 0 0 3px rgba(67,160,71,.18); }
+  .btn {
+    width: 100%; margin-top: 10px; padding: 13px; border: none; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(90deg, #43a047, #66bb6a); color: #fff;
+    font-size: 1rem; font-weight: bold; font-family: inherit;
+    box-shadow: 0 4px 14px rgba(67,160,71,.25); transition: filter .15s, transform .1s;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: transparent; border: 1px solid #43a047; color: #2e7d32; box-shadow: none; }
+  .out {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f7f7f7;
+    border: 1px solid rgba(67,160,71,.3); color: #333; font-size: .98rem; line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word; display: none;
+  }
+  .out.show { display: block; }
+  .fancy-row {
+    margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #f7f7f7; border: 1px solid #e0e0e0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .fancy-row .ft { flex: 1; font-size: 1.1rem; color: #1a1a1a; word-break: break-word; }
+  .mini-btn {
+    border: 1px solid #43a047; background: transparent; color: #2e7d32; border-radius: 8px;
+    padding: 7px 12px; cursor: pointer; font-family: inherit; font-size: .85rem; white-space: nowrap;
+  }
+  .mini-btn:active { background: rgba(67,160,71,.15); }
+  table.jadwal { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.jadwal td { padding: 9px 6px; border-bottom: 1px solid #e0e0e0; color: #333; font-size: .98rem; }
+  table.jadwal td:last-child { text-align: right; color: #1a1a1a; font-weight: bold; }
+  tr.next-row td { color: #2e7d32 !important; }
+  .big-count { font-size: 1.3rem; color: #2e7d32; font-weight: bold; margin-top: 10px; text-align: center; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > * { flex: 1; }
+  .wx-day { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid #e0e0e0; color: #333; font-size: .95rem; }
+  img.qr-img { width: 240px; height: 240px; border-radius: 12px; background: #fff; padding: 8px; display: block; margin: 14px auto 4px; }
+  img.prev { max-width: 100%; border-radius: 10px; margin-top: 10px; }
+  .back { display: inline-block; margin-top: 26px; color: #2e7d32; text-decoration: none; }
+  footer { color: #767676; font-size: .78rem; padding: 22px 0 6px; text-align: center; }
+  label.lbl { color: #767676; font-size: .85rem; display: block; margin-top: 10px; }
+  .err { color: #d32f2f; font-size: .9rem; margin-top: 10px; display: none; text-align: center; }
+  .err.show { display: block; }
+
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .topbar-in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .tb-logo { font-weight:900; font-size:1rem; letter-spacing:.02em; text-decoration:none; background-image:linear-gradient(90deg,#e53935,#f9a825,#43a047); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; flex:none; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:#e53935; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site-demo.css">
+<link rel="stylesheet" href="/assets/ed-footer.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html" class="on">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <div class="ed-hero-top"><span class="br">Tools gratis</span><span class="ed-when"><span data-clock>—</span><span data-wx>Memuat cuaca…</span></span></div>
+  <h1>Tools</h1>
+  <div class="sub">4EVER.AI.ID</div>
+  <div class="tagline">28 tools gratis, langsung dari browser — tap salah satu buat membukanya ✨</div>
+  <div class="chips">
+    <a href="#t1">Fancy Text</a>
+    <a href="#t2">Caption</a>
+    <a href="#t3">Sholat</a>
+    <a href="#t4">Cuaca</a>
+    <a href="#t5">Kompres Foto</a>
+    <a href="#t6">QR Code</a>
+    <a href="#t7">Kalkulator</a>
+    <a href="#t8">Password</a>
+    <a href="#t9">Umur</a>
+    <a href="#t10">Kata</a>
+    <a href="#t11">Konverter</a>
+    <a href="#t12">Kurs</a>
+    <a href="#t13">Undi</a>
+    <a href="#t14">BMI</a>
+    <a href="#t15">Stopwatch</a>
+    <a href="#t16">Timer</a>
+    <a href="#t17">Warna</a>
+    <a href="#t18">Lorem</a>
+    <a href="#t19">JSON</a>
+    <a href="#t20">Base64</a>
+    <a href="#t21">URL</a>
+    <a href="#t22">Huruf</a>
+    <a href="#t23">Rapikan</a>
+    <a href="#t24">Persen</a>
+    <a href="#t25">Cicilan</a>
+    <a href="#t26">Nama</a>
+    <a href="#t27">Kalender</a>
+    <a href="#t28">Koin & Dadu</a>
+  </div>
+
+  <!-- 1. FANCY TEXT -->
+  <div class="tool" id="t1">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M5 6.5V4.5h14v2"/><path d="M12 4.5V20"/><path d="M9 20h6"/></svg> 1. Fancy Text Generator</h2>
+    <div class="d">Ketik teks, ubah jadi huruf keren buat bio &amp; caption. Tap "Salin" buat copy.</div>
+    <input class="field" id="fancyIn" type="text" placeholder="ketik teks kamu di sini…">
+    <div id="fancyOut"></div>
+  </div>
+
+  <!-- 2. CAPTION + HASHTAG -->
+  <div class="tool" id="t2">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M9.5 4L7.5 20"/><path d="M16.5 4L14.5 20"/><path d="M4.5 9h16"/><path d="M3.5 15h16"/></svg> 2. Generator Caption + Hashtag</h2>
+    <div class="d">Pilih kategori, pencet tombolnya — caption + hashtag siap copy buat postinganmu.</div>
+    <select class="field" id="capCat">
+      <option value="sg">Video Semut &amp; Gajah</option>
+      <option value="cinta">Romantis</option>
+      <option value="jualan">Affiliate / Jualan</option>
+      <option value="motivasi">Motivasi</option>
+    </select>
+    <button class="btn" id="capBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg> Buat Caption</button>
+    <div class="out" id="capOut"></div>
+    <button class="btn ghost" id="capCopy" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M9 4.8H7.2A1.7 1.7 0 0 0 5.5 6.5v12A1.7 1.7 0 0 0 7.2 20.2h9.6a1.7 1.7 0 0 0 1.7-1.7v-12A1.7 1.7 0 0 0 16.8 4.8H15"/><rect x="8.8" y="2.8" width="6.4" height="4.6" rx="1.3"/></svg> Salin Caption + Hashtag</button>
+  </div>
+
+  <!-- 3. JADWAL SHOLAT -->
+  <div class="tool" id="t3">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></svg> 3. Jadwal Sholat</h2>
+    <div class="d">Jadwal sholat hari ini (metode Kemenag RI). Ganti kota kalau perlu.</div>
+    <div class="row2">
+      <input class="field" id="kotaSholat" type="text" value="Tegal">
+      <button class="btn" id="sholatBtn" style="margin-top:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20.5 20.5"/></svg> Cek</button>
+    </div>
+    <div class="big-count" id="sholatCount"></div>
+    <table class="jadwal" id="sholatTable"></table>
+  </div>
+
+  <!-- 4. CUACA -->
+  <div class="tool" id="t4">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><circle cx="7" cy="7.5" r="2.3"/><path d="M7 2.8v1.2M2.3 7.5H3.5M3.8 4.1l.9.9M10.2 4.1l-.9.9"/><path d="M8.8 20h7.7a3.8 3.8 0 0 0 .7-7.45A5.3 5.3 0 0 0 7.2 14.4 3.4 3.4 0 0 0 8.8 20z"/></svg> 4. Cek Cuaca</h2>
+    <div class="d">Cuaca sekarang + ramalan 7 hari. Ganti kota sesukamu.</div>
+    <div class="row2">
+      <input class="field" id="kotaCuaca" type="text" value="Tegal">
+      <button class="btn" id="cuacaBtn" style="margin-top:8px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L20.5 20.5"/></svg> Cek</button>
+    </div>
+    <div class="out" id="cuacaNow"></div>
+    <div id="cuacaDays" style="margin-top:6px"></div>
+  </div>
+
+  <!-- 5. KOMPRES FOTO -->
+  <div class="tool" id="t5">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="3.5" y="5" width="17" height="14.5" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18.5l4.8-4.8 3.2 3.2 3-3 4 4"/></svg> 5. Kompres &amp; Resize Foto</h2>
+    <div class="d">Kecilin ukuran foto langsung di HP kamu — fotonya nggak di-upload ke mana-mana, aman.</div>
+    <input class="field" id="imgFile" type="file" accept="image/*">
+    <label class="lbl">Ukuran maksimal (lebar/tinggi):</label>
+    <select class="field" id="imgSize">
+      <option value="720">720px (kecil)</option>
+      <option value="1080" selected>1080px (sedang)</option>
+      <option value="1440">1440px (besar)</option>
+    </select>
+    <label class="lbl">Kualitas: <span id="qVal">80</span>%</label>
+    <input class="field" id="imgQ" type="range" min="30" max="95" value="80" style="padding:4px">
+    <div class="out" id="imgInfo"></div>
+    <img class="prev" id="imgPrev" style="display:none">
+    <a class="btn" id="imgDl" style="display:none;text-decoration:none;text-align:center" download="foto-kompres.jpg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M12 4v10.2"/><path d="M6.6 10.2L12 15.6l5.4-5.4"/><path d="M4.5 19.5h15"/><path d="M4.5 15.5v4M19.5 15.5v4"/></svg> Download Hasilnya</a>
+  </div>
+
+  <!-- 6. QR CODE -->
+  <div class="tool" id="t6">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><path d="M13.5 13.5h2.8v2.8h-2.8z" fill="currentColor" stroke="none"/><path d="M17.2 17.2H20V20h-2.8z" fill="currentColor" stroke="none"/><path d="M20 13.5v.01M13.5 20v.01"/></svg> 6. QR Code Generator</h2>
+    <div class="d">Bikin QR dari link/teks apa aja. Tahan gambarnya buat menyimpan.</div>
+    <input class="field" id="qrIn" type="text" value="https://4ever.ai.id">
+    <button class="btn" id="qrBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><path d="M13.5 13.5h2.8v2.8h-2.8z" fill="currentColor" stroke="none"/><path d="M17.2 17.2H20V20h-2.8z" fill="currentColor" stroke="none"/><path d="M20 13.5v.01M13.5 20v.01"/></svg> Buat QR</button>
+    <img class="qr-img" id="qrImg" alt="QR code">
+    <div class="err" id="qrErr">⚠️ gambar QR gagal dimuat — cek koneksi lalu tekan "Buat QR" lagi ya.</div>
+  </div>
+
+  <!-- 7. KALKULATOR DISKON & KOMISI -->
+  <div class="tool" id="t7">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 7.2h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg> 7. Kalkulator Diskon &amp; Komisi</h2>
+    <div class="d">Hitung harga setelah diskon + perkiraan komisi affiliate kamu.</div>
+    <label class="lbl">Harga awal (Rp):</label>
+    <input class="field" id="kHarga" type="number" placeholder="contoh: 100000">
+    <label class="lbl">Diskon (%):</label>
+    <input class="field" id="kDiskon" type="number" placeholder="contoh: 30">
+    <label class="lbl">Komisi affiliate (%):</label>
+    <input class="field" id="kKomisi" type="number" placeholder="contoh: 10">
+    <label class="lbl">Perkiraan jumlah terjual:</label>
+    <input class="field" id="kQty" type="number" placeholder="contoh: 20">
+    <button class="btn" id="kBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 7.2h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg> Hitung</button>
+    <div class="out" id="kOut"></div>
+  </div>
+
+  <!-- 8. PASSWORD GENERATOR -->
+  <div class="tool" id="t8">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/><circle cx="12" cy="14.8" r="1.25" fill="currentColor" stroke="none"/></svg> 8. Password Generator</h2>
+    <div class="d">Bikin password kuat &amp; acak. Geser panjangnya, centang opsinya.</div>
+    <label class="lbl">Panjang: <span id="pwLenVal">16</span> karakter</label>
+    <input class="field" id="pwLen" type="range" min="8" max="40" value="16" style="padding:4px">
+    <label class="lbl"><input type="checkbox" id="pwUpper" checked> huruf BESAR (A-Z)</label>
+    <label class="lbl"><input type="checkbox" id="pwNum" checked> angka (0-9)</label>
+    <label class="lbl"><input type="checkbox" id="pwSym" checked> simbol (!@#$%)</label>
+    <button class="btn" id="pwBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/><circle cx="12" cy="14.8" r="1.25" fill="currentColor" stroke="none"/></svg> Buat Password</button>
+    <div class="out" id="pwOut" style="font-size:1.1rem;text-align:center"></div>
+    <button class="btn ghost" id="pwCopy" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M9 4.8H7.2A1.7 1.7 0 0 0 5.5 6.5v12A1.7 1.7 0 0 0 7.2 20.2h9.6a1.7 1.7 0 0 0 1.7-1.7v-12A1.7 1.7 0 0 0 16.8 4.8H15"/><rect x="8.8" y="2.8" width="6.4" height="4.6" rx="1.3"/></svg> Salin Password</button>
+  </div>
+
+  <!-- 9. HITUNG UMUR & SELISIH -->
+  <div class="tool" id="t9">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M4.5 20.5h15"/><path d="M5.5 20.5v-5h13v5"/><path d="M5.5 17.8h13"/><path d="M8.2 15.5v-2.6h7.6v2.6"/><path d="M12 12.9v-2.2"/><circle cx="12" cy="9.2" r="1.05" fill="currentColor" stroke="none"/></svg> 9. Hitung Umur &amp; Selisih Hari</h2>
+    <div class="d">Isi tanggal lahir → keluar umur lengkap + total hari hidup. Di bawahnya ada hitung selisih 2 tanggal.</div>
+    <label class="lbl">Tanggal lahir:</label>
+    <input class="field" id="ageBirth" type="date">
+    <button class="btn" id="ageBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M4.5 20.5h15"/><path d="M5.5 20.5v-5h13v5"/><path d="M5.5 17.8h13"/><path d="M8.2 15.5v-2.6h7.6v2.6"/><path d="M12 12.9v-2.2"/><circle cx="12" cy="9.2" r="1.05" fill="currentColor" stroke="none"/></svg> Hitung Umur</button>
+    <div class="out" id="ageOut"></div>
+    <label class="lbl">Selisih tanggal — dari:</label>
+    <input class="field" id="diffA" type="date">
+    <label class="lbl">sampai:</label>
+    <input class="field" id="diffB" type="date">
+    <button class="btn ghost" id="diffBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v4M15.5 3.5v4"/></svg> Hitung Selisih</button>
+    <div class="out" id="diffOut"></div>
+  </div>
+
+  <!-- 10. PENGHITUNG KATA -->
+  <div class="tool" id="t10">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg> 10. Penghitung Kata &amp; Karakter</h2>
+    <div class="d">Tempel naskah/caption di sini — langsung kehitung kata, karakter, kalimat, dan perkiraan waktu bacanya.</div>
+    <textarea class="field" id="wcIn" rows="5" placeholder="tempel teks di sini…"></textarea>
+    <div class="out show" id="wcOut">kata: 0 • karakter: 0 • tanpa spasi: 0 • kalimat: 0 • waktu baca: 0 detik</div>
+  </div>
+
+  <!-- 11. KONVERTER SATUAN -->
+  <div class="tool" id="t11">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M4 8h12.5"/><path d="M13.8 4.8L17 8l-3.2 3.2"/><path d="M20 16H7.5"/><path d="M10.2 12.8L7 16l3.2 3.2"/></svg> 11. Konverter Satuan</h2>
+    <div class="d">Ubah-ubah satuan panjang, berat, dan suhu.</div>
+    <label class="lbl">Jenis:</label>
+    <select class="field" id="cvType">
+      <option value="panjang">Panjang</option>
+      <option value="berat">Berat</option>
+      <option value="suhu">Suhu</option>
+      <option value="luas">Luas</option>
+      <option value="volume">Volume</option>
+      <option value="kecepatan">Kecepatan</option>
+      <option value="waktu">Waktu</option>
+      <option value="data">Data (KB/MB/GB)</option>
+    </select>
+    <input class="field" id="cvVal" type="number" placeholder="nilai…">
+    <div class="row2">
+      <select class="field" id="cvFrom"></select>
+      <select class="field" id="cvTo"></select>
+    </div>
+    <button class="btn" id="cvBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><path d="M4 8h12.5"/><path d="M13.8 4.8L17 8l-3.2 3.2"/><path d="M20 16H7.5"/><path d="M10.2 12.8L7 16l3.2 3.2"/></svg> Ubah</button>
+    <div class="out" id="cvOut"></div>
+  </div>
+
+  <!-- 12. KURS MATA UANG -->
+  <div class="tool" id="t12">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.4 10.4h.01M17.6 14.6h.01"/></svg> 12. Kurs Mata Uang</h2>
+    <div class="d">Kurs hari ini (otomatis dari internet).</div>
+    <input class="field" id="fxAmt" type="number" value="1">
+    <div class="row2">
+      <select class="field" id="fxFrom">
+        <option>USD</option><option>IDR</option><option>SGD</option><option>MYR</option><option>EUR</option><option>JPY</option><option>AUD</option>
+      </select>
+      <select class="field" id="fxTo">
+        <option>IDR</option><option>USD</option><option>SGD</option><option>MYR</option><option>EUR</option><option>JPY</option><option>AUD</option>
+      </select>
+    </div>
+    <button class="btn" id="fxBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.4 10.4h.01M17.6 14.6h.01"/></svg> Cek Kurs</button>
+    <div class="out" id="fxOut"></div>
+  </div>
+
+  <!-- 13. ACAK & UNDI -->
+  <div class="tool" id="t13">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg> 13. Acak Angka &amp; Undi Nama</h2>
+    <div class="d">Buat giveaway atau sekadar milih acak. Tulis nama-nama (satu per baris), terus undi pemenangnya!</div>
+    <textarea class="field" id="undiIn" rows="4" placeholder="nama 1&#10;nama 2&#10;nama 3"></textarea>
+    <button class="btn" id="undiBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4.5" y="10" width="15" height="3.8"/><path d="M6.2 13.8V20a.8.8 0 0 0 .8.8h10a.8.8 0 0 0 .8-.8v-6.2"/><path d="M12 10v10.8"/><path d="M12 10c-4.6 0-5.2-4.6-2.9-4.6C11.6 5.4 12 10 12 10zm0 0c4.6 0 5.2-4.6 2.9-4.6C12.4 5.4 12 10 12 10z"/></svg> Undi Pemenang</button>
+    <div class="out" id="undiOut" style="text-align:center;font-size:1.15rem"></div>
+    <label class="lbl">atau angka acak dari:</label>
+    <div class="row2">
+      <input class="field" id="rndMin" type="number" value="1">
+      <input class="field" id="rndMax" type="number" value="100">
+    </div>
+    <button class="btn ghost" id="rndBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#2e7d32;vertical-align:-4px;flex:none"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/></svg> Acak Angka</button>
+    <div class="out" id="rndOut" style="text-align:center;font-size:1.15rem"></div>
+  </div>
+
+  <!-- 14. KALKULATOR BMI -->
+  <div class="tool" id="t14">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v7M8 10h8M9.5 21l2.5-6.5 2.5 6.5"/></svg> 14. Kalkulator BMI</h2>
+    <div class="d">Cek indeks massa tubuh dari berat dan tinggi badan.</div>
+    <div class="row2"><input class="field" id="bmiW" type="number" inputmode="decimal" placeholder="berat (kg)"><input class="field" id="bmiH" type="number" inputmode="decimal" placeholder="tinggi (cm)"></div>
+    <button class="btn" id="bmiBtn">Hitung BMI</button><div class="out" id="bmiOut"></div>
+  </div>
+
+  <!-- 15. STOPWATCH -->
+  <div class="tool" id="t15">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3h4M18 7l1.5-1.5"/></svg> 15. Stopwatch</h2>
+    <div class="d">Stopwatch dengan putaran (lap) — jalan terus walau layar diganti tab.</div>
+    <div class="big-count" id="swOut" style="font-size:2.6rem">00:00.00</div>
+    <div class="row2"><button class="btn" id="swStart">Mulai</button><button class="btn ghost" id="swLap">Lap</button><button class="btn ghost" id="swReset">Reset</button></div>
+    <div class="out" id="swLaps"></div>
+  </div>
+
+  <!-- 16. TIMER HITUNG MUNDUR -->
+  <div class="tool" id="t16">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg> 16. Timer Hitung Mundur</h2>
+    <div class="d">Pasang timer menit:detik, ada bunyi bip saat waktu habis.</div>
+    <div class="row2"><input class="field" id="tmM" type="number" min="0" value="5" placeholder="menit"><input class="field" id="tmS" type="number" min="0" max="59" value="0" placeholder="detik"></div>
+    <div class="big-count" id="tmOut" style="font-size:2.6rem">05:00</div>
+    <div class="row2"><button class="btn" id="tmStart">Mulai</button><button class="btn ghost" id="tmReset">Reset</button></div>
+  </div>
+
+  <!-- 17. PEMILIH WARNA & PALET -->
+  <div class="tool" id="t17">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/></svg> 17. Pemilih Warna & Palet</h2>
+    <div class="d">Pilih warna, lihat kode HEX/RGB/HSL, dan dapatkan palet yang serasi.</div>
+    <input class="field" id="clrIn" type="color" value="#3b82f6" style="height:56px;padding:4px">
+    <div class="out show" id="clrOut"></div><div id="clrPal" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px"></div>
+  </div>
+
+  <!-- 18. GENERATOR LOREM IPSUM -->
+  <div class="tool" id="t18">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 6h16M4 10h16M4 14h10M4 18h13"/></svg> 18. Generator Lorem Ipsum</h2>
+    <div class="d">Teks contoh untuk desain dan mockup.</div>
+    <div class="row2"><input class="field" id="lrN" type="number" min="1" max="20" value="3"><select class="field" id="lrT"><option value="p">paragraf</option><option value="s">kalimat</option><option value="w">kata</option></select></div>
+    <button class="btn" id="lrBtn">Buat Teks</button><div class="out" id="lrOut"></div><button class="btn ghost" id="lrCopy">Salin</button>
+  </div>
+
+  <!-- 19. FORMAT & VALIDASI JSON -->
+  <div class="tool" id="t19">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M8 4c-2 0-2 1.5-2 3s-1 2.5-2 2.5c1 0 2 1 2 2.5s0 3 2 3M16 4c2 0 2 1.5 2 3s1 2.5 2 2.5c-1 0-2 1-2 2.5s0 3-2 3"/></svg> 19. Format & Validasi JSON</h2>
+    <div class="d">Rapikan, ringkas, dan cek apakah JSON kamu valid.</div>
+    <textarea class="field" id="jsIn" rows="6" placeholder='{"nama":"4ever","gratis":true}' style="font-family:var(--ed-mono,monospace);font-size:.9rem"></textarea>
+    <div class="row2"><button class="btn" id="jsFmt">Rapikan</button><button class="btn ghost" id="jsMin">Ringkas</button></div><div class="out" id="jsOut" style="font-family:var(--ed-mono,monospace);font-size:.85rem"></div>
+  </div>
+
+  <!-- 20. ENCODE / DECODE BASE64 -->
+  <div class="tool" id="t20">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg> 20. Encode / Decode Base64</h2>
+    <div class="d">Ubah teks ke Base64 dan sebaliknya (mendukung emoji & huruf non-latin).</div>
+    <textarea class="field" id="b64In" rows="4" placeholder="teks atau Base64…"></textarea>
+    <div class="row2"><button class="btn" id="b64Enc">Encode</button><button class="btn ghost" id="b64Dec">Decode</button></div><div class="out" id="b64Out"></div>
+  </div>
+
+  <!-- 21. ENCODE / DECODE URL -->
+  <div class="tool" id="t21">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> 21. Encode / Decode URL</h2>
+    <div class="d">Ubah teks jadi aman untuk URL (%20 dst.) atau kembalikan seperti semula.</div>
+    <textarea class="field" id="urlIn" rows="3" placeholder="https://4ever.ai.id/?q=musik gratis"></textarea>
+    <div class="row2"><button class="btn" id="urlEnc">Encode</button><button class="btn ghost" id="urlDec">Decode</button></div><div class="out" id="urlOut"></div>
+  </div>
+
+  <!-- 22. UBAH HURUF (KAPITAL/KECIL) -->
+  <div class="tool" id="t22">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 18l4-12 4 12M5.5 14h5M15 12.5c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V18M20 15c-3 0-5 .5-5 1.8 0 .8.7 1.2 1.6 1.2 2 0 3.4-1.4 3.4-3"/></svg> 22. Ubah Huruf (Kapital/Kecil)</h2>
+    <div class="d">UPPERCASE, lowercase, Title Case, atau kalimat biasa sekali tap.</div>
+    <textarea class="field" id="csIn" rows="4" placeholder="ketik teks di sini…"></textarea>
+    <div class="row2"><button class="btn" data-cs="up">KAPITAL</button><button class="btn ghost" data-cs="lo">kecil</button></div>
+    <div class="row2"><button class="btn ghost" data-cs="ti">Judul</button><button class="btn ghost" data-cs="se">Kalimat</button></div><div class="out" id="csOut"></div>
+  </div>
+
+  <!-- 23. RAPIKAN DAFTAR (URUT & HAPUS DUPLIKAT) -->
+  <div class="tool" id="t23">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 6h10M4 12h7M4 18h4M17 5v14M14 16l3 3 3-3"/></svg> 23. Rapikan Daftar (Urut & Hapus Duplikat)</h2>
+    <div class="d">Urutkan baris A–Z, hapus baris kembar dan baris kosong.</div>
+    <textarea class="field" id="lsIn" rows="5" placeholder="satu item per baris"></textarea>
+    <label class="lbl"><input type="checkbox" id="lsSort" checked> urutkan A–Z</label><label class="lbl"><input type="checkbox" id="lsDup" checked> hapus duplikat</label>
+    <button class="btn" id="lsBtn">Rapikan</button><div class="out" id="lsOut"></div>
+  </div>
+
+  <!-- 24. KALKULATOR PERSEN -->
+  <div class="tool" id="t24">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M5 19L19 5"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></svg> 24. Kalkulator Persen</h2>
+    <div class="d">Hitung X% dari angka, persentase, dan kenaikan/penurunan.</div>
+    <label class="lbl">berapa % dari angka?</label><div class="row2"><input class="field" id="pcA" type="number" placeholder="persen"><input class="field" id="pcB" type="number" placeholder="angka"></div>
+    <label class="lbl">perubahan dari → ke</label><div class="row2"><input class="field" id="pcC" type="number" placeholder="awal"><input class="field" id="pcD" type="number" placeholder="akhir"></div>
+    <button class="btn" id="pcBtn">Hitung</button><div class="out" id="pcOut"></div>
+  </div>
+
+  <!-- 25. KALKULATOR CICILAN -->
+  <div class="tool" id="t25">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg> 25. Kalkulator Cicilan</h2>
+    <div class="d">Simulasi cicilan bulanan dengan bunga flat atau anuitas.</div>
+    <input class="field" id="ciP" type="number" placeholder="jumlah pinjaman (Rp)"><div class="row2"><input class="field" id="ciR" type="number" step="0.01" placeholder="bunga %/tahun"><input class="field" id="ciN" type="number" placeholder="tenor (bulan)"></div>
+    <select class="field" id="ciT"><option value="f">bunga flat</option><option value="a">anuitas (efektif)</option></select><button class="btn" id="ciBtn">Hitung Cicilan</button><div class="out" id="ciOut"></div>
+  </div>
+
+  <!-- 26. GENERATOR NAMA ACAK -->
+  <div class="tool" id="t26">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg> 26. Generator Nama Acak</h2>
+    <div class="d">Nama Indonesia acak untuk karakter cerita, akun contoh, atau game.</div>
+    <div class="row2"><select class="field" id="nmG"><option value="a">acak</option><option value="l">laki-laki</option><option value="p">perempuan</option></select><input class="field" id="nmN" type="number" min="1" max="30" value="5"></div>
+    <button class="btn" id="nmBtn">Buat Nama</button><div class="out" id="nmOut"></div>
+  </div>
+
+  <!-- 27. KALENDER -->
+  <div class="tool" id="t27">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg> 27. Kalender</h2>
+    <div class="d">Kalender bulanan dengan tanggal hari ini — geser ke bulan lain.</div>
+    <div class="row2"><button class="btn ghost" id="kalPrev">‹ Sebelumnya</button><button class="btn ghost" id="kalNext">Berikutnya ›</button></div><div id="kalOut" style="margin-top:12px"></div>
+  </div>
+
+  <!-- 28. LEMPAR KOIN & DADU -->
+  <div class="tool" id="t28">
+    <h2><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="12" cy="12" r="1.2"/></svg> 28. Lempar Koin & Dadu</h2>
+    <div class="d">Buat keputusan cepat: lempar koin atau 1–5 dadu.</div>
+    <div class="row2"><button class="btn" id="coinBtn">Lempar Koin</button><button class="btn ghost" id="diceBtn">Lempar Dadu</button></div><input class="field" id="diceN" type="number" min="1" max="5" value="2"><div class="out" id="cdOut" style="text-align:center;font-size:1.4rem"></div>
+  </div>
+
+  <a class="back" href="https://4ever.ai.id/">← kembali ke halaman utama</a>
+  
+  <a class="ed-live" href="https://4ever.ai.id/musik.html" aria-label="Dengerin musik gratis di 4ever.ai.id"><div class="track" aria-hidden="true"><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span></div></a>
+  <footer class="ed-foot">
+    <p class="f-mono f-mute f-label">[ Mampir lagi ]</p>
+    <p class="f-cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="f-cols">
+      <div><p class="f-mono f-mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="f-legal f-mono f-mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Cuaca memakai lokasi GPS (dibulatkan ±100 m, hanya jika kamu mengizinkan; kalau tidak, ditampilkan cuaca Tegal) yang dikirim ke Open-Meteo &amp; OpenStreetMap Nominatim — hanya tersimpan di browsermu, tidak oleh 4ever.ai.id.</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const CLIP_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-3px"><path d="M9 4.8H7.2A1.7 1.7 0 0 0 5.5 6.5v12A1.7 1.7 0 0 0 7.2 20.2h9.6a1.7 1.7 0 0 0 1.7-1.7v-12A1.7 1.7 0 0 0 16.8 4.8H15"/><rect x="8.8" y="2.8" width="6.4" height="4.6" rx="1.3"/></svg>';
+function copyText(t, btn) {
+const done = () => { if (btn) { const o = btn.innerHTML; btn.innerHTML = '✅ Tersalin!'; setTimeout(() => btn.innerHTML = o, 1600); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done();
+  }
+}
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+
+/* fetch dengan batas waktu — biar kalau sinyal lemot tidak gantung selamanya */
+async function fetchJSON(url, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 12000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+/* ============ ACCORDION: tap judul → tool-nya muncul ============ */
+document.querySelectorAll('.tool').forEach(tool => {
+  const h2 = tool.querySelector('h2');
+  const body = document.createElement('div');
+  body.className = 'tool-body';
+  while (tool.children.length > 1) body.appendChild(tool.children[1]);
+  tool.appendChild(body);
+  h2.addEventListener('click', () => {
+    const wasOpen = tool.classList.contains('open');
+    document.querySelectorAll('.tool.open').forEach(t => t.classList.remove('open'));
+    if (!wasOpen) tool.classList.add('open');
+  });
+});
+/* chip navigasi: buka tool-nya lalu scroll ke sana */
+document.querySelectorAll('.chips a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const tool = document.querySelector(a.getAttribute('href'));
+    if (!tool) return;
+    document.querySelectorAll('.tool.open').forEach(t => t.classList.remove('open'));
+    tool.classList.add('open');
+    tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ============ 1. FANCY TEXT ============ */
+const STYLES = [
+  { name: 'Tebal', up: 0x1D400, lo: 0x1D41A, dg: 0x1D7CE },
+  { name: 'Miring', up: 0x1D434, lo: 0x1D44E, dg: null, ex: { h: '\u210E' } },
+  { name: 'Script', up: 0x1D49C, lo: 0x1D4B6, dg: null, ex: { B: '\u212C', E: '\u2130', F: '\u2131', H: '\u210B', I: '\u2110', L: '\u2112', M: '\u2133', R: '\u211B', e: '\u212F', g: '\u210A', o: '\u2134' } },
+  { name: 'Script Tebal', up: 0x1D4D0, lo: 0x1D4EA, dg: null },
+  { name: 'Monospace', up: 0x1D670, lo: 0x1D68A, dg: 0x1D7F6 },
+  { name: 'Garis Ganda', up: 0x1D538, lo: 0x1D552, dg: 0x1D7D8, ex: { C: '\u2102', H: '\u210D', N: '\u2115', P: '\u2119', Q: '\u211A', R: '\u211D', Z: '\u2124' } },
+  { name: 'Lingkaran', up: 0x24B6, lo: 0x24D0, dg: null, circle: true },
+  { name: 'Fullwidth', up: 0xFF21, lo: 0xFF41, dg: 0xFF10 },
+];
+function fancyConvert(text, st) {
+  return text.split('').map(ch => {
+    if (st.ex && st.ex[ch]) return st.ex[ch];
+    const c = ch.charCodeAt(0);
+    if (c >= 65 && c <= 90) return String.fromCodePoint(st.up + c - 65);
+    if (c >= 97 && c <= 122) return String.fromCodePoint(st.lo + c - 97);
+    if (c >= 48 && c <= 57) {
+      if (st.circle) return ch === '0' ? '\u24EA' : String.fromCodePoint(0x2460 + c - 49);
+      return st.dg ? String.fromCodePoint(st.dg + c - 48) : ch;
+    }
+    return ch;
+  }).join('');
+}
+const fancyIn = document.getElementById('fancyIn');
+function renderFancy() {
+  const t = fancyIn.value || '4ever';
+  const box = document.getElementById('fancyOut');
+  box.innerHTML = '';
+  STYLES.forEach(st => {
+    const row = document.createElement('div'); row.className = 'fancy-row';
+    const span = document.createElement('span'); span.className = 'ft'; span.textContent = fancyConvert(t, st);
+    const b = document.createElement('button'); b.className = 'mini-btn'; b.innerHTML = CLIP_SVG + ' Salin';
+    b.onclick = () => copyText(fancyConvert(t, st), b);
+    row.appendChild(span); row.appendChild(b); box.appendChild(row);
+  });
+}
+fancyIn.addEventListener('input', renderFancy);
+renderFancy();
+
+/* ============ 2. CAPTION + HASHTAG ============ */
+const CAPTIONS = {
+  sg: {
+    cap: [
+      'Persahabatan kecil, hati yang besar 🐜🐘 tonton sampai habis ya!',
+      'Yang kecil jangan diremehkan, yang besar jangan sombong 🤝',
+      'Episode baru! Si kecil nolong si besar lagi 😍',
+      'Beda ukuran, tapi satu hati 💙',
+      'Kebaikan itu nggak kenal ukuran ✨',
+      'Siapa sangka semut sekecil itu bisa nyelametin gajah sebesar itu 🥺'
+    ],
+    tag: '#semutdangajah #animasilucu #kartunlucu #fyp #videolucu #persahabatan #dongenganak #fypindonesia #viral #shorts'
+  },
+  cinta: {
+    cap: [
+      'Buat kamu yang selalu spesial 💙',
+      'Nggak butuh alasan buat sayang kamu, ini cuma salah satunya 😘',
+      'Setiap hari bersamamu adalah hadiah 🎁',
+      '4ever itu forever — kayak kita ♾️💙'
+    ],
+    tag: '#katakataromantis #buatkamu #sayang #couplegoals #4ever'
+  },
+  jualan: {
+    cap: [
+      'Promo receh tapi nampol! 🔥 cek linknya sebelum kehabisan',
+      'Yang kemarin nanya-nanya, ini dia barangnya 😍',
+      'Harga segini nggak datang dua kali, gaskeun! 🛒',
+      'Racun hari ini check ✅ jangan sampai nyesel'
+    ],
+    tag: '#racunshopee #shopeeaffiliate #promoshopee #diskon #fyp #belanjahemat'
+  },
+  motivasi: {
+    cap: [
+      'Pelan-pelan, yang penting jalan terus 💪',
+      'Rezeki nggak akan salah alamat ✨',
+      'Hari ini capek, besok panen 🌱'
+    ],
+    tag: '#motivasi #semangat #pejuangrezeki #fyp'
+  }
+};
+let capText = '';
+document.getElementById('capBtn').onclick = () => {
+  const cat = CAPTIONS[document.getElementById('capCat').value];
+  const c = cat.cap[(Math.random() * cat.cap.length) | 0];
+  capText = c + '\n\n' + cat.tag;
+  const out = document.getElementById('capOut');
+  out.textContent = capText; out.classList.add('show');
+  document.getElementById('capCopy').style.display = 'block';
+};
+document.getElementById('capCopy').onclick = e => copyText(capText, e.currentTarget);
+
+/* ============ 3. JADWAL SHOLAT ============ */
+let sholatTimes = null;
+async function loadSholat() {
+  const kota = document.getElementById('kotaSholat').value.trim() || 'Tegal';
+  const tbl = document.getElementById('sholatTable');
+  const cnt = document.getElementById('sholatCount');
+  tbl.innerHTML = ''; cnt.textContent = '⏳ ngambil jadwal…';
+  try {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0'), mm = String(now.getMonth() + 1).padStart(2, '0'), yy = now.getFullYear();
+    const json = await fetchJSON('https://api.aladhan.com/v1/timingsByCity/' + dd + '-' + mm + '-' + yy + '?city=' + encodeURIComponent(kota) + '&country=Indonesia&method=20');
+    if (!json.data || !json.data.timings) throw new Error('no data');
+    const t = json.data.timings;
+    const rows = [['Imsak', t.Imsak], ['Subuh', t.Fajr], ['Terbit', t.Sunrise], ['Dzuhur', t.Dhuhr], ['Ashar', t.Asr], ['Maghrib', t.Maghrib], ['Isya', t.Isha]];
+    sholatTimes = rows.map(([n, v]) => [n, v.slice(0, 5)]);
+    tbl.innerHTML = sholatTimes.map(([n, v]) => '<tr data-name="' + n + '"><td>' + n + '</td><td>' + v + '</td></tr>').join('');
+    tickSholat();
+  } catch (e) {
+    cnt.textContent = '❌ gagal ngambil jadwal. Cek koneksi / nama kotanya, lalu tekan Cek lagi ya.';
+  }
+}
+function tickSholat() {
+  if (!sholatTimes) return;
+  const now = new Date();
+  const cur = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  let next = null;
+  for (const [n, v] of sholatTimes) {
+    const [h, m] = v.split(':').map(Number);
+    const sec = h * 3600 + m * 60;
+    if (sec > cur) { next = [n, sec]; break; }
+  }
+  if (!next) { const [h, m] = sholatTimes[0][1].split(':').map(Number); next = [sholatTimes[0][0] + ' besok', h * 3600 + m * 60 + 86400]; }
+  let diff = next[1] - cur;
+  const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+  const mi = String(Math.floor(diff % 3600 / 60)).padStart(2, '0');
+  const ss = String(diff % 60).padStart(2, '0');
+  document.getElementById('sholatCount').textContent = '⏰ ' + hh + ':' + mi + ':' + ss + ' menuju ' + next[0];
+  document.querySelectorAll('#sholatTable tr').forEach(tr => {
+    tr.classList.toggle('next-row', tr.dataset.name === next[0].replace(' besok', ''));
+  });
+}
+document.getElementById('sholatBtn').onclick = loadSholat;
+loadSholat();
+setInterval(tickSholat, 1000);
+
+/* ============ 4. CUACA ============ */
+const WX = { 0: ['☀️', 'Cerah'], 1: ['🌤️', 'Cerah berawan'], 2: ['⛅', 'Sebagian berawan'], 3: ['☁️', 'Berawan'], 45: ['🌫️', 'Berkabut'], 48: ['🌫️', 'Berkabut'], 51: ['🌦️', 'Gerimis ringan'], 53: ['🌦️', 'Gerimis'], 55: ['🌦️', 'Gerimis lebat'], 61: ['🌧️', 'Hujan ringan'], 63: ['🌧️', 'Hujan'], 65: ['🌧️', 'Hujan lebat'], 80: ['🌦️', 'Hujan lokal ringan'], 81: ['🌦️', 'Hujan lokal'], 82: ['🌧️', 'Hujan lokal lebat'], 95: ['⛈️', 'Badai petir'], 96: ['⛈️', 'Badai petir + hujan es'], 99: ['⛈️', 'Badai petir + hujan es'] };
+async function loadCuaca() {
+  const kota = document.getElementById('kotaCuaca').value.trim() || 'Tegal';
+  const now = document.getElementById('cuacaNow');
+  const days = document.getElementById('cuacaDays');
+  now.textContent = '⏳ ngambil cuaca…'; now.classList.add('show'); days.innerHTML = '';
+  try {
+    const g = await fetchJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(kota) + '&count=1&language=id');
+    if (!g.results || !g.results.length) { now.textContent = '❌ kotanya nggak ketemu.'; return; }
+    const { latitude, longitude, name, admin1 } = g.results[0];
+    const f = await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=' + latitude + '&longitude=' + longitude + '&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FJakarta');
+    const cw = WX[f.current.weather_code] || ['🌡️', '—'];
+    now.textContent = cw[0] + ' ' + name + (admin1 ? ', ' + admin1 : '') + '\n' + cw[1] + ' • ' + f.current.temperature_2m + '°C • angin ' + f.current.wind_speed_10m + ' km/jam';
+    days.innerHTML = f.daily.time.map((tgl, i) => {
+      const w = WX[f.daily.weather_code[i]] || ['🌡️', '—'];
+      const nm = new Date(tgl + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      return '<div class="wx-day"><span>' + nm + '</span><span>' + w[0] + ' ' + w[1] + '</span><span>' + Math.round(f.daily.temperature_2m_min[i]) + '°–' + Math.round(f.daily.temperature_2m_max[i]) + '°C</span></div>';
+    }).join('');
+  } catch (e) {
+    now.textContent = '❌ gagal ngambil cuaca. Cek koneksinya lalu tekan Cek lagi ya.';
+  }
+}
+document.getElementById('cuacaBtn').onclick = loadCuaca;
+loadCuaca();
+
+/* ============ 5. KOMPRES FOTO ============ */
+let imgFileObj = null;
+document.getElementById('qVal').textContent = document.getElementById('imgQ').value;
+document.getElementById('imgQ').addEventListener('input', e => {
+  document.getElementById('qVal').textContent = e.target.value;
+  if (imgFileObj) processImg();
+});
+document.getElementById('imgSize').addEventListener('change', () => { if (imgFileObj) processImg(); });
+document.getElementById('imgFile').addEventListener('change', e => {
+  imgFileObj = e.target.files[0] || null;
+  if (imgFileObj) processImg();
+});
+function processImg() {
+  const maxDim = +document.getElementById('imgSize').value;
+  const q = +document.getElementById('imgQ').value / 100;
+  const img = new Image();
+  img.onerror = () => {
+    const info = document.getElementById('imgInfo');
+    info.textContent = '⚠️ file-nya bukan gambar, pilih foto ya.';
+    info.classList.add('show');
+  };
+  img.onload = () => {
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(img, 0, 0, w, h);
+    cv.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      const prev = document.getElementById('imgPrev');
+      prev.src = url; prev.style.display = 'block';
+      const dl = document.getElementById('imgDl');
+      dl.href = url; dl.style.display = 'block';
+      const info = document.getElementById('imgInfo');
+      info.textContent = 'ukuran awal: ' + (imgFileObj.size / 1024).toFixed(0) + ' KB (' + img.width + '×' + img.height + ')\nhasil: ' + (blob.size / 1024).toFixed(0) + ' KB (' + w + '×' + h + ') — hemat ' + Math.max(0, (100 - blob.size / imgFileObj.size * 100)).toFixed(0) + '% 🎉';
+      info.classList.add('show');
+      URL.revokeObjectURL(img.src);
+    }, 'image/jpeg', q);
+  };
+  img.src = URL.createObjectURL(imgFileObj);
+}
+
+/* ============ 6. QR CODE ============ */
+function buatQR() {
+  const v = document.getElementById('qrIn').value.trim() || 'https://4ever.ai.id';
+  const im = document.getElementById('qrImg');
+  im.onerror = () => document.getElementById('qrErr').classList.add('show');
+  im.onload = () => document.getElementById('qrErr').classList.remove('show');
+  im.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(v);
+}
+document.getElementById('qrBtn').onclick = buatQR;
+buatQR();
+
+/* ============ 7. KALKULATOR ============ */
+document.getElementById('kBtn').onclick = () => {
+  const harga = +document.getElementById('kHarga').value || 0;
+  const diskon = +document.getElementById('kDiskon').value || 0;
+  const komisi = +document.getElementById('kKomisi').value || 0;
+  const qty = +document.getElementById('kQty').value || 0;
+  const akhir = harga * (1 - diskon / 100);
+  const perPcs = akhir * komisi / 100;
+  const out = document.getElementById('kOut');
+  out.textContent =
+    'harga awal: ' + rp(harga) + '\n' +
+    'setelah diskon ' + diskon + '%: ' + rp(akhir) + ' (hemat ' + rp(harga - akhir) + ')\n' +
+    'komisi per pcs (' + komisi + '%): ' + rp(perPcs) + '\n' +
+    (qty ? 'kalau laku ' + qty + ' pcs: komisi total ' + rp(perPcs * qty) + ' 💰' : '');
+  out.classList.add('show');
+};
+
+/* ============ 8. PASSWORD GENERATOR ============ */
+let pwText = '';
+document.getElementById('pwLen').addEventListener('input', e => document.getElementById('pwLenVal').textContent = e.target.value);
+document.getElementById('pwBtn').onclick = () => {
+  let chars = 'abcdefghijkmnpqrstuvwxyz';
+  if (document.getElementById('pwUpper').checked) chars += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  if (document.getElementById('pwNum').checked) chars += '23456789';
+  if (document.getElementById('pwSym').checked) chars += '!@#$%^&*_-+=';
+  const len = +document.getElementById('pwLen').value;
+  const arr = new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  pwText = Array.from(arr).map(n => chars[n % chars.length]).join('');
+  const out = document.getElementById('pwOut');
+  out.textContent = pwText; out.classList.add('show');
+  document.getElementById('pwCopy').style.display = 'block';
+};
+document.getElementById('pwCopy').onclick = e => copyText(pwText, e.currentTarget);
+
+/* ============ 9. HITUNG UMUR & SELISIH ============ */
+document.getElementById('ageBtn').onclick = () => {
+  const v = document.getElementById('ageBirth').value;
+  const out = document.getElementById('ageOut');
+  if (!v) { out.textContent = '⚠️ pilih dulu tanggal lahirnya'; out.classList.add('show'); return; }
+  const b = new Date(v + 'T00:00:00'), now = new Date();
+  if (b > now) { out.textContent = '⚠️ tanggal lahirnya kok di masa depan 😄'; out.classList.add('show'); return; }
+  let y = now.getFullYear() - b.getFullYear(), m = now.getMonth() - b.getMonth(), d = now.getDate() - b.getDate();
+  if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (m < 0) { y--; m += 12; }
+  const days = Math.floor((now - b) / 86400000);
+  out.textContent = 'umurnya: ' + y + ' tahun, ' + m + ' bulan, ' + d + ' hari 🎂\ntotal hari hidup: ' + days.toLocaleString('id-ID') + ' hari\natau ' + Math.floor(days / 7).toLocaleString('id-ID') + ' minggu • ' + (days * 24).toLocaleString('id-ID') + ' jam';
+  out.classList.add('show');
+};
+document.getElementById('diffBtn').onclick = () => {
+  const a = document.getElementById('diffA').value, bb = document.getElementById('diffB').value;
+  const out = document.getElementById('diffOut');
+  if (!a || !bb) { out.textContent = '⚠️ isi dulu dua tanggalnya'; out.classList.add('show'); return; }
+  const d = Math.abs(Math.round((new Date(bb) - new Date(a)) / 86400000));
+  out.textContent = 'selisihnya: ' + d.toLocaleString('id-ID') + ' hari (' + (d / 7).toFixed(1) + ' minggu • ' + (d / 30.44).toFixed(1) + ' bulan)';
+  out.classList.add('show');
+};
+
+/* ============ 10. PENGHITUNG KATA ============ */
+document.getElementById('wcIn').addEventListener('input', e => {
+  const t = e.target.value;
+  const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+  const chars = t.length;
+  const noSpace = t.replace(/\s/g, '').length;
+  const sents = t.trim() ? (t.match(/[.!?…]+/g) || []).length : 0;
+  const readSec = Math.round(words / 150 * 60);
+  document.getElementById('wcOut').textContent = 'kata: ' + words + ' • karakter: ' + chars + ' • tanpa spasi: ' + noSpace + ' • kalimat: ' + sents + ' • waktu baca: ' + readSec + ' detik';
+});
+
+/* ============ 11. KONVERTER SATUAN ============ */
+const CV = {
+  panjang: { base: 'meter', units: { milimeter: 0.001, centimeter: 0.01, meter: 1, kilometer: 1000, inci: 0.0254, kaki: 0.3048, mil: 1609.34 } },
+  berat: { base: 'gram', units: { miligram: 0.001, gram: 1, kilogram: 1000, ons: 100, kuintal: 100000, ton: 1000000 } },
+  suhu: { units: { Celsius: 'C', Fahrenheit: 'F', Kelvin: 'K' } },
+  luas: { base: 'meter persegi', units: { 'centimeter persegi': 0.0001, 'meter persegi': 1, are: 100, hektare: 10000, 'kilometer persegi': 1000000, 'kaki persegi': 0.092903 } },
+  volume: { base: 'liter', units: { mililiter: 0.001, liter: 1, 'meter kubik': 1000, galon: 3.78541, 'sendok teh': 0.00492892, gelas: 0.24 } },
+  kecepatan: { base: 'km/jam', units: { 'm/detik': 3.6, 'km/jam': 1, 'mil/jam': 1.60934, knot: 1.852 } },
+  waktu: { base: 'detik', units: { detik: 1, menit: 60, jam: 3600, hari: 86400, minggu: 604800, bulan: 2629746, tahun: 31556952 } },
+  data: { base: 'byte', units: { byte: 1, KB: 1024, MB: 1048576, GB: 1073741824, TB: 1099511627776 } }
+};
+function cvFill() {
+  const type = document.getElementById('cvType').value;
+  const names = Object.keys(CV[type].units);
+  const opts = names.map(n => '<option>' + n + '</option>').join('');
+  document.getElementById('cvFrom').innerHTML = opts;
+  document.getElementById('cvTo').innerHTML = opts;
+  document.getElementById('cvTo').selectedIndex = Math.min(2, names.length - 1);
+}
+document.getElementById('cvType').addEventListener('change', cvFill);
+cvFill();
+document.getElementById('cvBtn').onclick = () => {
+  const type = document.getElementById('cvType').value;
+  const v = +document.getElementById('cvVal').value;
+  const from = document.getElementById('cvFrom').value, to = document.getElementById('cvTo').value;
+  const out = document.getElementById('cvOut');
+  if (isNaN(v)) { out.textContent = '⚠️ isi dulu nilainya'; out.classList.add('show'); return; }
+  let r;
+  if (type === 'suhu') {
+    let c = v;
+    if (from === 'Fahrenheit') c = (v - 32) * 5 / 9;
+    if (from === 'Kelvin') c = v - 273.15;
+    r = c;
+    if (to === 'Fahrenheit') r = c * 9 / 5 + 32;
+    if (to === 'Kelvin') r = c + 273.15;
+  } else {
+    r = v * CV[type].units[from] / CV[type].units[to];
+  }
+  out.textContent = v + ' ' + from + ' = ' + (r !== 0 && Math.abs(r) < 1e-6 ? r.toExponential(4).replace('.', ',') : (+r.toFixed(6)).toLocaleString('id-ID', { maximumFractionDigits: 6 })) + ' ' + to;
+  out.classList.add('show');
+};
+
+/* ============ 12. KURS MATA UANG ============ */
+document.getElementById('fxBtn').onclick = async () => {
+  const amt = +document.getElementById('fxAmt').value || 0;
+  const from = document.getElementById('fxFrom').value, to = document.getElementById('fxTo').value;
+  const out = document.getElementById('fxOut');
+  out.textContent = '⏳ ngambil kurs terbaru…'; out.classList.add('show');
+  try {
+    const j = await fetchJSON('https://open.er-api.com/v6/latest/' + from);
+    if (!j.rates || j.rates[to] == null) throw new Error('rate');
+    const rate = j.rates[to];
+    out.textContent = amt.toLocaleString('id-ID') + ' ' + from + ' = ' + (amt * rate).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' ' + to + '\n(kurs: 1 ' + from + ' = ' + rate.toLocaleString('id-ID', { maximumFractionDigits: 4 }) + ' ' + to + ')';
+  } catch (e) {
+    out.textContent = '❌ gagal ngambil kurs. Cek koneksinya lalu tekan Cek Kurs lagi ya.';
+  }
+};
+
+/* ============ 13. ACAK & UNDI ============ */
+document.getElementById('undiBtn').onclick = () => {
+  const names = document.getElementById('undiIn').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const out = document.getElementById('undiOut');
+  if (names.length < 2) { out.textContent = '⚠️ isi minimal 2 nama dulu ya'; out.classList.add('show'); return; }
+  out.classList.add('show');
+  let n = 0;
+  const iv = setInterval(() => {
+    out.textContent = '🎲 ' + names[(Math.random() * names.length) | 0];
+    if (++n > 14) {
+      clearInterval(iv);
+      out.textContent = '🏆 PEMENANGNYA: ' + names[(Math.random() * names.length) | 0] + ' 🎉';
+    }
+  }, 80);
+};
+document.getElementById('rndBtn').onclick = () => {
+  const mn = +document.getElementById('rndMin').value || 0, mx = +document.getElementById('rndMax').value || 0;
+  const out = document.getElementById('rndOut');
+  if (mx <= mn) { out.textContent = '⚠️ angka "sampai" harus lebih besar'; out.classList.add('show'); return; }
+  const arr = new Uint32Array(1); crypto.getRandomValues(arr);
+  out.textContent = '🎲 ' + (mn + arr[0] % (mx - mn + 1));
+  out.classList.add('show');
+};
+
+
+/* ============ 14–28. TOOLS TAMBAHAN ============ */
+const $ = id => document.getElementById(id);
+const show = (el, t) => { el.textContent = t; el.classList.add('show'); };
+const nf = (n, d) => n.toLocaleString('id-ID', { maximumFractionDigits: d == null ? 2 : d });
+
+$('bmiBtn').onclick = () => {
+  const w = +$('bmiW').value, h = +$('bmiH').value / 100;
+  if (!(w > 0) || !(h > 0)) return show($('bmiOut'), '⚠️ isi berat dan tinggi dulu ya');
+  const b = w / (h * h);
+  const k = b < 18.5 ? 'kurus' : b < 25 ? 'normal' : b < 30 ? 'berlebih (overweight)' : 'obesitas';
+  show($('bmiOut'), 'BMI kamu: ' + nf(b, 1) + ' → ' + k + '\nberat ideal (BMI 18,5–24,9): ' + nf(18.5 * h * h, 1) + '–' + nf(24.9 * h * h, 1) + ' kg');
+};
+
+(() => {
+  let t0 = 0, acc = 0, iv = null, laps = [];
+  const fmt = ms => { const m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60, cs = Math.floor(ms / 10) % 100;
+    return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0') + '.' + String(cs).padStart(2, '0'); };
+  const now = () => acc + (iv ? performance.now() - t0 : 0);
+  const draw = () => { $('swOut').textContent = fmt(now()); };
+  $('swStart').onclick = () => {
+    if (iv) { acc = now(); clearInterval(iv); iv = null; $('swStart').textContent = 'Lanjut'; }
+    else { t0 = performance.now(); iv = setInterval(draw, 31); $('swStart').textContent = 'Jeda'; }
+  };
+  $('swLap').onclick = () => { if (!now()) return; laps.unshift(fmt(now())); show($('swLaps'), laps.map((l, i) => 'lap ' + (laps.length - i) + ' — ' + l).join('\n')); };
+  $('swReset').onclick = () => { clearInterval(iv); iv = null; acc = 0; laps = []; draw(); $('swStart').textContent = 'Mulai'; $('swLaps').classList.remove('show'); };
+})();
+
+(() => {
+  let end = 0, left = 0, iv = null;
+  const fmt = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const total = () => ((+$('tmM').value || 0) * 60 + (+$('tmS').value || 0)) * 1000;
+  let actx = null;
+  const unlock = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} };
+  const beep = () => { try { const a = actx; if (a) {
+    [0, .35, .7].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.25, a.currentTime + d); o.start(a.currentTime + d); o.stop(a.currentTime + d + .2); }); } } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]); };
+  const tick = () => { const ms = end - Date.now();
+    if (ms <= 0) { clearInterval(iv); iv = null; left = 0; $('tmOut').textContent = '00:00 — waktu habis!'; $('tmStart').textContent = 'Mulai'; beep(); return; }
+    $('tmOut').textContent = fmt(ms); };
+  $('tmStart').onclick = () => {
+    if (iv) { left = end - Date.now(); clearInterval(iv); iv = null; $('tmStart').textContent = 'Lanjut'; return; }
+    const ms = left || total(); if (ms <= 0) return;
+    unlock();
+    end = Date.now() + ms; iv = setInterval(tick, 200); tick(); $('tmStart').textContent = 'Jeda';
+  };
+  $('tmReset').onclick = () => { clearInterval(iv); iv = null; left = 0; $('tmOut').textContent = fmt(total()); $('tmStart').textContent = 'Mulai'; };
+  ['tmM', 'tmS'].forEach(id => $(id).addEventListener('input', () => { if (!iv) { left = 0; $('tmOut').textContent = fmt(total()); } }));
+})();
+
+(() => {
+  const hsl = hex => { let r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0, l = (mx + mn) / 2;
+    if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+    return [Math.round(h), Math.round(s * 100), Math.round(l * 100)]; };
+  const toHex = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, '0');
+    return '#' + f(0) + f(8) + f(4); };
+  const draw = () => { const hex = $('clrIn').value, [h, s, l] = hsl(hex);
+    const r = parseInt(hex.substr(1, 2), 16), g = parseInt(hex.substr(3, 2), 16), b = parseInt(hex.substr(5, 2), 16);
+    $('clrOut').textContent = 'HEX ' + hex.toUpperCase() + '\nRGB ' + r + ', ' + g + ', ' + b + '\nHSL ' + h + '°, ' + s + '%, ' + l + '%';
+    const pal = [toHex((h + 180) % 360, s, l), toHex((h + 30) % 360, s, l), toHex((h + 330) % 360, s, l), toHex(h, s, Math.min(92, l + 25)), toHex(h, s, Math.max(10, l - 25))];
+    $('clrPal').innerHTML = '';
+    pal.forEach(c => { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mini-btn';
+      bt.style.cssText = 'height:64px;padding:0;display:flex;align-items:flex-end;justify-content:center;font-size:.7rem;background:' + c + ' !important;color:' + (hsl(c)[2] > 55 ? '#111' : '#fff') + ' !important';
+      bt.textContent = c.toUpperCase(); bt.title = 'Salin ' + c; bt.onclick = () => copyText(c.toUpperCase(), bt); $('clrPal').appendChild(bt); }); };
+  $('clrIn').addEventListener('input', draw); draw();
+})();
+
+(() => {
+  const W = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+  const w = () => W[(Math.random() * W.length) | 0];
+  const sen = () => { const n = 6 + ((Math.random() * 9) | 0), a = Array.from({ length: n }, w); a[0] = a[0][0].toUpperCase() + a[0].slice(1); return a.join(' ') + '.'; };
+  const par = () => Array.from({ length: 4 + ((Math.random() * 3) | 0) }, sen).join(' ');
+  $('lrBtn').onclick = () => { const n = Math.max(1, Math.min(200, +$('lrN').value || 1)), t = $('lrT').value;
+    let out = t === 'w' ? Array.from({ length: n }, w).join(' ') : t === 's' ? Array.from({ length: n }, sen).join(' ') : Array.from({ length: Math.min(n, 20) }, par).join('\n\n');
+    if (t !== 'w') out = 'Lorem ipsum dolor sit amet, ' + out[0].toLowerCase() + out.slice(1);
+    show($('lrOut'), out); };
+  $('lrCopy').onclick = () => copyText($('lrOut').textContent, $('lrCopy'));
+})();
+
+/* format ulang hanya spasi di luar string, angka & teks asli tidak diubah */
+const jsWs = (t, sp) => { let o = '', d = 0, i = 0; const nl = () => sp ? '\n' + ' '.repeat(sp * d) : '';
+  while (i < t.length) { const c = t[i];
+    if (c === '"') { let j = i + 1; while (t[j] !== '"') j += t[j] === '\\' ? 2 : 1; o += t.slice(i, j + 1); i = j + 1; continue; }
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '{' || c === '[') { let j = i + 1; while (/\s/.test(t[j])) j++;
+      if (t[j] === '}' || t[j] === ']') { o += c + t[j]; i = j + 1; continue; } d++; o += c + nl(); }
+    else if (c === '}' || c === ']') { d--; o += nl() + c; }
+    else if (c === ',') o += ',' + nl();
+    else if (c === ':') o += sp ? ': ' : ':';
+    else o += c;
+    i++; }
+  return o; };
+const jsRun = sp => { const t = $('jsIn').value.trim(); if (!t) return show($('jsOut'), '⚠️ tempel JSON dulu ya');
+  try { JSON.parse(t); show($('jsOut'), jsWs(t, sp)); }
+  catch (e) { show($('jsOut'), '❌ JSON tidak valid: ' + e.message); } };
+$('jsFmt').onclick = () => jsRun(2);
+$('jsMin').onclick = () => jsRun(0);
+
+$('b64Enc').onclick = () => { const b = new TextEncoder().encode($('b64In').value); let s = ''; b.forEach(x => s += String.fromCharCode(x)); show($('b64Out'), btoa(s)); };
+$('b64Dec').onclick = () => { try { const bin = atob($('b64In').value.trim().replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'));
+    show($('b64Out'), new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); }
+  catch (e) { show($('b64Out'), '❌ bukan Base64 teks yang valid'); } };
+
+$('urlEnc').onclick = () => show($('urlOut'), encodeURIComponent($('urlIn').value));
+$('urlDec').onclick = () => { try { show($('urlOut'), decodeURIComponent($('urlIn').value.replace(/\+/g, ' '))); } catch (e) { show($('urlOut'), '❌ format URL-encode tidak valid'); } };
+
+document.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => {
+  const t = $('csIn').value, m = b.dataset.cs;
+  const r = m === 'up' ? t.toLocaleUpperCase('id') : m === 'lo' ? t.toLocaleLowerCase('id')
+    : m === 'ti' ? t.toLocaleLowerCase('id').replace(/(^|[\s\-("'])(\p{L})/gu, (a, p, c) => p + c.toLocaleUpperCase('id'))
+    : t.toLocaleLowerCase('id').replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (a, p, c) => p + c.toLocaleUpperCase('id'));
+  show($('csOut'), r); });
+
+$('lsBtn').onclick = () => { let a = $('lsIn').value.split('\n').map(x => x.trim()).filter(Boolean); const n0 = a.length;
+  if ($('lsDup').checked) { const seen = new Set(); a = a.filter(x => { const k = x.toLocaleLowerCase('id'); if (seen.has(k)) return false; seen.add(k); return true; }); }
+  if ($('lsSort').checked) a.sort((x, y) => x.localeCompare(y, 'id', { sensitivity: 'base', numeric: true }));
+  show($('lsOut'), a.join('\n') + '\n\n(' + a.length + ' baris, ' + (n0 - a.length) + ' dihapus)'); };
+
+$('pcBtn').onclick = () => { const A = parseFloat($('pcA').value), B = parseFloat($('pcB').value), C = parseFloat($('pcC').value), D = parseFloat($('pcD').value), r = [];
+  if (!isNaN(A) && !isNaN(B)) r.push(nf(A) + '% dari ' + nf(B) + ' = ' + nf(A * B / 100) + '\n' + nf(A) + ' adalah ' + (B ? nf(A / B * 100) : '–') + '% dari ' + nf(B));
+  if (!isNaN(C) && !isNaN(D)) r.push(C ? 'dari ' + nf(C) + ' ke ' + nf(D) + ': ' + (D >= C ? 'naik ' : 'turun ') + nf(Math.abs((D - C) / C * 100)) + '%' : '⚠️ nilai awal tidak boleh 0');
+  show($('pcOut'), r.join('\n\n') || '⚠️ isi salah satu pasangan angka dulu ya'); };
+
+$('ciBtn').onclick = () => { const P = +$('ciP').value, R = +$('ciR').value / 100, N = Math.round(+$('ciN').value);
+  if (!(P > 0) || !(N > 0) || R < 0) return show($('ciOut'), '⚠️ isi pinjaman, bunga, dan tenor dulu ya');
+  let m; if ($('ciT').value === 'f') m = P / N + P * R / 12; else { const i = R / 12; m = i ? P * i / (1 - Math.pow(1 + i, -N)) : P / N; }
+  show($('ciOut'), 'cicilan per bulan: ' + rp(m) + '\ntotal bayar: ' + rp(m * N) + '\ntotal bunga: ' + rp(m * N - P)); };
+
+(() => {
+  const L = ['Budi','Agus','Rizky','Dimas','Fajar','Bayu','Andi','Hendra','Yoga','Ilham','Reza','Arif','Galih','Teguh','Wahyu','Rangga','Aditya','Bagas','Eko','Joko'];
+  const P = ['Siti','Dewi','Putri','Ayu','Rina','Indah','Nisa','Fitri','Dita','Sari','Lestari','Wulan','Nabila','Citra','Intan','Maya','Anisa','Tiara','Rahma','Kirana'];
+  const B = ['Pratama','Saputra','Wijaya','Santoso','Permatasari','Hidayat','Nugroho','Kusuma','Setiawan','Lestari','Ramadhan','Maharani','Putra','Anggraini','Firmansyah','Wibowo','Utami','Siswanto','Rahayu','Syahputra'];
+  const pk = a => { const u = new Uint32Array(1); crypto.getRandomValues(u); return a[u[0] % a.length]; };
+  $('nmBtn').onclick = () => { const n = Math.max(1, Math.min(30, +$('nmN').value || 1)), g = $('nmG').value;
+    show($('nmOut'), Array.from({ length: n }, () => pk(g === 'l' ? L : g === 'p' ? P : pk([L, P])) + ' ' + pk(B)).join('\n')); };
+})();
+
+(() => {
+  let cur = new Date(); cur.setDate(1);
+  const BL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const draw = () => { const y = cur.getFullYear(), m = cur.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), t = new Date();
+    let h = '<div style="font-weight:600;font-size:1.2rem;margin-bottom:8px">' + BL[m] + ' ' + y + '</div><table class="jadwal" style="text-align:center"><tr>' +
+      ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d => '<td style="text-align:center;font-size:.75rem;color:var(--ed-mute,#777)">' + d + '</td>').join('') + '</tr><tr>';
+    for (let i = 0; i < first; i++) h += '<td></td>';
+    for (let d = 1; d <= days; d++) { const today = d === t.getDate() && m === t.getMonth() && y === t.getFullYear(), col = (first + d - 1) % 7;
+      h += '<td style="text-align:center;' + (today ? 'background:#000;color:#fff;font-weight:700;' : '') + (col === 6 && !today ? 'color:#b3261e;' : '') + '">' + d + '</td>';
+      if (col === 6 && d < days) h += '</tr><tr>'; }
+    $('kalOut').innerHTML = h + '</tr></table>'; };
+  $('kalPrev').onclick = () => { cur.setMonth(cur.getMonth() - 1); draw(); };
+  $('kalNext').onclick = () => { cur.setMonth(cur.getMonth() + 1); draw(); };
+  draw();
+})();
+
+$('coinBtn').onclick = () => { const u = new Uint32Array(1); crypto.getRandomValues(u); show($('cdOut'), u[0] % 2 ? '🪙 ANGKA' : '🪙 GAMBAR'); };
+$('diceBtn').onclick = () => { const n = Math.max(1, Math.min(5, +$('diceN').value || 1)), u = new Uint32Array(n); crypto.getRandomValues(u);
+  const r = Array.from(u, x => x % 6 + 1), F = '⚀⚁⚂⚃⚄⚅'; show($('cdOut'), r.map(x => F[x - 1]).join(' ') + '\n' + r.join(' + ') + ' = ' + r.reduce((a, b) => a + b, 0)); };
+</script>
+<script src="/assets/site-demo.js" defer></script>
+<script src="/assets/ed-footer.js" defer></script>
+</body>
+</html>

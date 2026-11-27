@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<link rel="canonical" href="https://4ever.ai.id/musik-yt.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6449037107513086" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="https://4ever.ai.id/favicon.png">
+<meta property="og:site_name" content="4ever.ai.id">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="4ever Musik">
+<script>
+/* PWA: versi player + paksa update.
+   - APP_VERSION harus sama dengan "musik" di /app-version.json dan VERSION di sw.js
+     (naikkan ketiganya tiap rilis player).
+   - Tiap app dibuka / balik dari background / online lagi: cek
+     /app-version.json (no-store) + reg.update(). Kalau server lebih baru:
+     hapus cache 4ever-musik-*, muat ulang sekali otomatis (kalau tidak
+     sedang memutar lagu); kalau masih beda / sedang memutar: banner merah
+     "Versi baru tersedia — ketuk untuk update".
+   - SW baru mengambil alih (skipWaiting + clients.claim) -> reload sekali. */
+var APP_VERSION = '2026-11-24.4';
+(function () {
+  var reg = null, reloaded = false, lastCheck = 0, swPending = false;
+  var hasSw = 'serviceWorker' in navigator, hadSw = hasSw && !!navigator.serviceWorker.controller;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('v')) { q.delete('v'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); }
+  } catch (e) {}
+  var busy = function () { var a = document.querySelector('audio'); return a && !a.paused && document.visibilityState === 'visible'; };
+  function fire(s, v) {
+    window.APP_VER_STATE = { s: s, latest: v || null };
+    try { document.dispatchEvent(new CustomEvent('4ever-versi', { detail: window.APP_VER_STATE })); } catch (e) {}
+  }
+  function hardReload(v) {
+    if (reloaded) return; reloaded = true;
+    var go = function () {
+      var q = new URLSearchParams(location.search); q.set('v', v || String(Date.now()));
+      location.replace(location.pathname + '?' + q.toString() + location.hash);
+    };
+    var p = [];
+    if (window.caches && v) p.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('4ever-musik-') === 0 && k !== '4ever-musik-' + v; }).map(function (k) { return caches.delete(k); })); }));
+    if (reg) p.push(reg.update().catch(function () {}));
+    Promise.all(p).then(go, go); setTimeout(go, 3000);
+  }
+  function banner(v) {
+    var b = document.getElementById('updBar');
+    if (!v) { if (b) b.parentNode.removeChild(b); return; }
+    if (!b) {
+      b = document.createElement('button'); b.id = 'updBar'; b.type = 'button';
+      b.style.cssText = 'position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:#c62828;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1.25 -apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;cursor:pointer';
+      b.onclick = function () { b.textContent = 'Memperbarui…'; hardReload(b.getAttribute('data-v')); };
+      document.body.appendChild(b);
+    }
+    b.setAttribute('data-v', v);
+    b.textContent = '⟳ Versi baru tersedia — ketuk untuk update';
+  }
+  function cekVersi(force) {
+    if (!force && Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    if (reg) reg.update().catch(function () {});
+    fetch('/app-version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok || r.headers.get('X-4ever-Offline') === '1') return null;
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.musik) { fire('unknown'); return; }
+      if (j.musik === APP_VERSION) { banner(null); fire('ok'); return; }
+      fire('old', j.musik);
+      var key = '4ever-upd-' + j.musik, tried = false;
+      try { tried = sessionStorage.getItem(key) === '1'; } catch (e) {}
+      if (!tried && !busy()) {
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        hardReload(j.musik);
+      } else banner(j.musik);
+    }).catch(function () { fire('unknown'); });
+  }
+  window.cekVersi4ever = cekVersi;
+  window.update4ever = function () { hardReload(window.APP_VER_STATE && window.APP_VER_STATE.latest); };
+  if (hasSw) {
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadSw) { hadSw = true; return; }
+      if (busy()) swPending = true; else hardReload();
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') cekVersi();
+    else if (swPending) hardReload();
+  });
+  window.addEventListener('online', function () { cekVersi(true); });
+  window.addEventListener('load', function () {
+    cekVersi(true);
+    setInterval(function () { cekVersi(true); }, 30 * 60 * 1000);
+    if (hasSw) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (r) { reg = r; r.update().catch(function () {}); }).catch(function () {});
+  });
+})();
+</script>
+<title>4ever Musik — Mode YouTube</title>
+<meta name="description" content="Nonton video musik resmi di 4ever Musik Mode YouTube — video official artis favoritmu plus lirik yang sinkron.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root { --bg:#ffffff; --panel:#f5f5f5; --panel2:#eeeeee; --txt:#111111; --sub:#666666; --green:#43a047; --red:#e53935; --yellow:#f9a825; --dyn:#ffffff; }
+  body { font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:linear-gradient(180deg,var(--dyn) 0%,var(--bg) 62vh); color:var(--txt); min-height:100vh; padding:0 16px 60px; transition:background 1s ease; }
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #e8e8e8; margin:0 -16px; }
+  .topbar-in { max-width:620px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:var(--red); }
+  .wrap { max-width:620px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:800; font-size:1.05rem; }
+  .brand .dot { width:30px; height:30px; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+  .brand small { color:var(--red); }
+  h1.greet { font-size:1.55rem; font-weight:800; margin-top:20px; letter-spacing:-.3px; }
+  .sub { color:var(--sub); font-size:.86rem; margin-top:5px; line-height:1.55; }
+  .dtpill { display:inline-block; margin-top:14px; background:var(--panel2); border-radius:16px; padding:7px 14px; font-size:.83rem; font-weight:600; }
+  .dtpill b { color:var(--red); font-variant-numeric:tabular-nums; }
+  .quote { margin-top:14px; background:#fff; border:1px solid #eee; border-radius:12px; padding:15px 16px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .quote .qlabel { color:var(--red); font-size:.72rem; font-weight:800; letter-spacing:1.6px; }
+  .quote .qtext { margin-top:7px; font-size:1.02rem; font-weight:700; line-height:1.5; }
+  .search { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #e0e0e0; box-shadow:0 2px 8px rgba(0,0,0,.06); border-radius:26px; padding:0 8px 0 16px; margin-top:20px; }
+  .search span { color:#555; }
+  .search input { flex:1; border:none; outline:none; padding:13px 0; font-size:.98rem; color:#111; font-family:inherit; background:transparent; min-width:0; }
+  .search button { border:none; background:var(--red); color:#fff; font-weight:700; border-radius:20px; padding:9px 16px; font-size:.9rem; cursor:pointer; font-family:inherit; }
+  .chips { display:flex; gap:8px; margin-top:14px; overflow-x:auto; padding-bottom:4px; }
+  .chip { flex:none; padding:8px 14px; border-radius:20px; border:none; background:var(--panel2); color:var(--txt); font-family:inherit; font-size:.85rem; font-weight:600; cursor:pointer; }
+  .chip.on { background:var(--red); color:#fff; }
+  /* now playing */
+  .np-card { margin-top:20px; display:none; background:#fff; border:1px solid #eee; border-radius:16px; padding:14px; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+  .framewrap { position:relative; padding-top:56.25%; border-radius:10px; overflow:hidden; background:#000; }
+  .framewrap iframe, .framewrap #ytPlayer { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .nowt { margin-top:14px; font-weight:800; font-size:1.08rem; line-height:1.35; }
+  .nowc { color:var(--sub); font-size:.86rem; margin-top:3px; }
+  .ctrls { display:flex; align-items:center; justify-content:center; gap:26px; margin-top:14px; }
+  .cb { background:none; border:none; color:#222; font-size:1.55rem; cursor:pointer; }
+  .cb svg { width:28px; height:28px; display:block; }
+  .cb.main svg { width:26px; height:26px; }
+  .cb.main { display:flex; align-items:center; justify-content:center; width:62px; height:62px; border-radius:50%; background:var(--red); color:#fff; font-size:1.45rem; box-shadow:0 8px 20px rgba(229,57,53,.4); }
+  .qrow { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .qrow .qlabel { color:var(--sub); font-size:.82rem; font-weight:600; }
+  .qchip { padding:7px 13px; border-radius:18px; border:1px solid #e0e0e0; background:transparent; color:var(--txt); font-family:inherit; font-size:.8rem; font-weight:600; cursor:pointer; }
+  .qchip.on { background:var(--red); border-color:var(--red); color:#fff; }
+  .qnote { color:#888; font-size:.74rem; text-align:center; margin-top:8px; line-height:1.5; }
+  /* lirik */
+  .lyr-card { margin-top:16px; background:#fff; border:1px solid #eee; border-radius:16px; padding:16px; display:none; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+  .lyr-head { display:flex; align-items:center; justify-content:space-between; }
+  .lyr-head .t { font-weight:800; font-size:.95rem; }
+  .lyr-head .src { color:#999; font-size:.7rem; }
+  .lyr-body { margin-top:12px; max-height:320px; overflow-y:auto; scroll-behavior:smooth; padding-right:4px; }
+  .lyr-line { color:#888; font-size:1rem; font-weight:600; line-height:1.45; padding:5px 6px; border-radius:7px; cursor:pointer; transition:color .25s, background .25s; }
+  .lyr-line.on { color:var(--red); background:rgba(229,57,53,.08); }
+  .lyr-plain { color:#444; font-size:.95rem; line-height:1.75; white-space:pre-wrap; }
+  .lyr-msg { color:var(--sub); font-size:.9rem; line-height:1.6; }
+  /* hasil: baris lagu */
+  .sec-title { font-size:1.15rem; font-weight:800; margin:24px 0 6px; }
+  .row { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:transparent; border:none; border-radius:9px; padding:8px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .row:hover { background:var(--panel); }
+  .row.playing { background:#fdecea; }
+  .row img { width:54px; height:54px; border-radius:6px; object-fit:cover; flex:none; background:#eee; }
+  .row .meta { flex:1; min-width:0; }
+  .row .tt { font-weight:600; font-size:.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row.playing .tt { color:var(--red); }
+  .row .ar { color:var(--sub); font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+  .row .eq { flex:none; display:none; gap:2.5px; align-items:flex-end; height:16px; }
+  .row.playing .eq { display:flex; }
+  .row .eq i { width:3.5px; background:var(--red); border-radius:2px; animation:eq 0.9s ease-in-out infinite; }
+  .row .eq i:nth-child(2) { animation-delay:.25s; } .row .eq i:nth-child(3) { animation-delay:.5s; }
+  @keyframes eq { 0%,100% { height:6px; } 50% { height:16px; } }
+  .empty { color:var(--sub); margin-top:22px; line-height:1.6; font-size:.92rem; text-align:center; }
+  .back { display:inline-block; margin-top:28px; color:var(--sub); text-decoration:none; font-size:.88rem; }
+  footer { color:#999; font-size:.75rem; padding:18px 0 4px; }
+</style>
+<link rel="stylesheet" href="/assets/site-demo.css">
+<link rel="stylesheet" href="/assets/musik-demo.css">
+<link rel="stylesheet" href="/assets/ed-footer.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/index.html">Beranda</a>
+    <a href="https://4ever.ai.id/musik-yt.html" class="on">Mode YouTube</a>
+    <a href="https://4ever.ai.id/musik.html">Mode Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+  </nav>
+</div></div>
+<div class="wrap">
+  <div class="ed-hero-top"><span class="br">4ever Musik · Mode YouTube</span><span class="ed-when"><span data-clock>—</span><span data-wx>Memuat cuaca…</span><span>2567 lagu</span></span></div>
+  <h1 class="greet" id="greet">Selamat malam</h1>
+  <p class="sub">cari lagu apa pun, putar langsung, liriknya jalan sendiri. ♪</p>
+  <div><span class="dtpill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span id="tgl">…</span> &nbsp;•&nbsp; <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <b id="jam">--:--:--</b> WIB</span></div>
+  <div class="quote"><div class="qlabel">❝ KATA HARI INI</div><div class="qtext" id="qtext">…</div></div>
+
+  <div class="modes yt-modes">
+    <span class="modepill on">▶ Mode YouTube</span>
+    <a class="modepill" href="https://4ever.ai.id/musik.html">♪ Mode Musik</a>
+  </div>
+  <div class="search">
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input id="q" type="search" placeholder="Cari lagu / artis apa hari ini?" enterkeyhint="search">
+    <button id="searchBtn">Cari</button>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip on" id="oaChip">♪ Audio Resmi: ON</button>
+    <button class="chip" data-q="lagu indonesia terbaru 2026">Indo Terbaru</button>
+    <button class="chip" data-q="For Revenge">♪ For Revenge</button>
+    <button class="chip" data-q="Hindia">☾ Hindia</button>
+    <button class="chip" data-q="Pamungkas">♪ Pamungkas</button>
+    <button class="chip" data-q="Denny Caknan">♪ Denny Caknan</button>
+    <button class="chip" data-q="dangdut koplo terbaru">♪ Dangdut Koplo</button>
+    <button class="chip" data-q="sholawat">Sholawat</button>
+    <button class="chip" data-q="dj remix indonesia">♪ DJ Remix Indo</button>
+    <button class="chip" data-q="lagu barat terbaru">Barat Terbaru</button>
+    <button class="chip" data-q="musik viral tiktok">Viral TikTok</button>
+    <button class="chip" data-q="Amnesia Al Ghazali">♪ Amnesia</button>
+  </div>
+
+  <div class="np-card" id="playerBox">
+    <div class="framewrap"><div id="ytPlayer"></div></div>
+    <div class="nowt" id="nowTitle">—</div>
+    <div class="nowc" id="nowChannel">—</div>
+    <div class="ctrls">
+      <button class="cb" id="prevBtn" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="2.5" height="14" rx="1"/><path d="M19 6.2v11.6a1 1 0 0 1-1.55.83L9.2 12.83a1 1 0 0 1 0-1.66l8.25-5.8A1 1 0 0 1 19 6.2z"/></svg></button>
+      <button class="cb main" id="playBtn" aria-label="Putar"></button>
+      <button class="cb" id="nextBtn" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.5" y="5" width="2.5" height="14" rx="1"/><path d="M5 6.2v11.6a1 1 0 0 0 1.55.83l8.25-5.8a1 1 0 0 0 0-1.66l-8.25-5.8A1 1 0 0 0 5 6.2z"/></svg></button>
+    </div>
+    <div class="qrow">
+      <span class="qlabel">Kualitas:</span>
+      <button class="qchip" data-qq="tiny">Hemat</button>
+      <button class="qchip" data-qq="medium">Sedang</button>
+      <button class="qchip" data-qq="default">Otomatis</button>
+    </div>
+    <p class="qnote" id="qNote"></p>
+    <div class="lyr-card" id="lyrCard">
+      <div class="lyr-head"><span class="t">♪ Lirik</span><span class="src">sumber: LRCLIB</span></div>
+      <div class="lyr-body" id="lyrBody"><p class="lyr-msg">lagi nyari liriknya…</p></div>
+    </div>
+  </div>
+
+  <div class="sec-title" id="resTitle">Mau dengerin apa?</div>
+  <div id="results"><p class="empty">ketik lagu/artis di atas, atau pencet salah satu tombol cepatnya.</p></div>
+
+  <a class="back" href="https://4ever.ai.id/index.html">← kembali ke 4ever.ai.id</a>
+  <a class="ed-live" href="https://4ever.ai.id/" aria-label="Kembali ke beranda 4ever.ai.id"><div class="track" aria-hidden="true"><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span></div></a>
+  <footer class="ed-foot">
+    <p class="f-mono f-mute f-label">[ Mampir lagi ]</p>
+    <p class="f-cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="f-cols">
+      <div><p class="f-mono f-mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="f-legal f-mono f-mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Cuaca memakai lokasi perkiraan (dibulatkan ±100 m, hanya jika kamu mengizinkan; kalau tidak, perkiraan dari IP) yang dikirim ke Open-Meteo, OpenStreetMap Nominatim &amp; BigDataCloud — tidak disimpan oleh 4ever.ai.id.</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </footer>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const ICP = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+};
+function setPlayIcon(playing) {
+  const b = document.getElementById('playBtn');
+  b.innerHTML = playing ? ICP.pause : ICP.play;
+  b.setAttribute('aria-label', playing ? 'Jeda' : 'Putar');
+}
+setPlayIcon(false);
+const WORKER = 'https://musik-yt.instayul01.workers.dev';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }
+
+/* salam + jam + kata hari ini */
+(function () {
+  const h = new Date().getHours();
+  document.getElementById('greet').textContent = h < 11 ? 'Selamat pagi ☀' : h < 15 ? 'Selamat siang ☀' : h < 19 ? 'Selamat sore ☁' : 'Selamat malam ☾';
+})();
+const KATA_HARI = [
+  'musik adalah cara hati berbicara tanpa harus berkata-kata.',
+  'hari seberat apa pun terasa lebih ringan kalau ada lagu yang tepat.',
+  'putar lagunya, naikkan volumenya, istirahatkan pikiranmu sebentar.',
+  'setiap lagu punya kenangan, setiap kenangan punya lagunya.',
+  'hidup itu seperti playlist — kadang sedih, kadang semangat, tetap diputar sampai habis.',
+  'nggak perlu alasan buat dengerin lagu favoritmu hari ini.',
+  'lagu yang bagus bisa mengubah hari biasa jadi hari yang berkesan.',
+  'kalau kata-kata nggak cukup, biar musik yang bicara.',
+  'semangat itu kadang datang dari intro lagu yang tepat.',
+  'dengerin musik itu istirahat paling murah dan paling menyenangkan.',
+  'satu lagu bisa jadi teman di perjalanan pulang yang panjang.',
+  'musik menyatukan orang-orang yang bahkan nggak saling kenal.',
+  'jangan lupa bahagia — sesederhana memutar lagu kesukaanmu.',
+  'di setiap nada, selalu ada cerita yang menunggu didengar.',
+  'lagu lama bukan berarti ketinggalan — kadang justru yang paling ngena.',
+  'kalau harimu berantakan, rapikan dengan lagu yang kamu suka.',
+  'musik adalah bahasa yang dimengerti semua orang.',
+  'mulai harimu dengan lagu yang bikin kamu senyum.',
+  'volume boleh kecil, asal hati ikut nyanyi.',
+  'setiap orang punya satu lagu yang selalu bisa bikin tenang.',
+  'teruslah berputar seperti lagu favorit — nggak pernah bosan didengar.'
+];
+function bagianJakarta() {
+  const parts = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+  const o = {}; parts.forEach(x => o[x.type] = x.value);
+  return o;
+}
+function tickJam() {
+  const o = bagianJakarta();
+  document.getElementById('tgl').textContent = o.weekday + ', ' + o.day + ' ' + o.month + ' ' + o.year;
+  document.getElementById('jam').textContent = (o.hour === '24' ? '00' : o.hour) + ':' + o.minute + ':' + o.second;
+}
+(function () {
+  const now = new Date();
+  const jkt = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+  const hariKe = Math.floor(Date.UTC(jkt.getFullYear(), jkt.getMonth(), jkt.getDate()) / 86400000);
+  document.getElementById('qtext').textContent = '"' + KATA_HARI[hariKe % KATA_HARI.length] + '"';
+  tickJam(); setInterval(tickJam, 1000);
+})();
+
+/* warna dinamis dari thumbnail — tema terang: warna dicampur putih (tint terang saja) */
+function applyDyn(rgb) {
+  if (!rgb) { document.documentElement.style.setProperty('--dyn', '#ffffff'); return; }
+  const dk = rgb.map(v => Math.round(v * .35 + 165));
+  document.documentElement.style.setProperty('--dyn', 'rgb(' + dk.join(',') + ')');
+}
+function setDynColor(url) {
+  if (!url) { applyDyn(null); return; }
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas'); const S = 24; c.width = S; c.height = S;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0, S, S);
+      const d = x.getImageData(0, 0, S, S).data;
+      let r = 0, g = 0, b = 0, w = 0, ar = 0, ag = 0, ab = 0, n = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        const R = d[i], G = d[i + 1], B = d[i + 2];
+        const mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+        const sat = mx ? (mx - mn) / mx : 0;
+        const wt = sat * sat + 0.15;
+        r += R * wt; g += G * wt; b += B * wt; w += wt;
+        ar += R; ag += G; ab += B; n++;
+      }
+      /* warna paling hidup (berbobot saturasi); kalau thumbnail nyaris abu-abu, pakai rata-rata */
+      const vivid = [r / w, g / w, b / w];
+      const mx2 = Math.max(vivid[0], vivid[1], vivid[2]), mn2 = Math.min(vivid[0], vivid[1], vivid[2]);
+      const vsat = mx2 ? (mx2 - mn2) / mx2 : 0;
+      applyDyn(vsat > 0.18 ? vivid.map(v => Math.round(v)) : [Math.round(ar / n), Math.round(ag / n), Math.round(ab / n)]);
+    } catch (e) { applyDyn(null); }
+  };
+  img.onerror = () => applyDyn(null);
+  img.src = url;
+}
+
+/* ---------- pemutar YouTube (API resmi) ---------- */
+let items = [];
+let curIdx = -1;
+let player = null;
+let apiReady = false;
+let pendingIdx = -1;
+window.onYouTubeIframeAPIReady = function () {
+  player = new YT.Player('ytPlayer', {
+    host: 'https://www.youtube-nocookie.com',
+    playerVars: { autoplay: 0, rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin },
+    events: {
+      onReady: () => { apiReady = true; applyQuality(); if (pendingIdx >= 0) { const i = pendingIdx; pendingIdx = -1; playAt(i); } },
+      onStateChange: e => {
+        if (!window.YT) return;
+        if (e.data === YT.PlayerState.PLAYING) { setPlayIcon(true); startSync(); applyQuality(); }
+        if (e.data === YT.PlayerState.PAUSED) { setPlayIcon(false); stopSync(); }
+        if (e.data === YT.PlayerState.ENDED) { if (curIdx >= 0 && curIdx < items.length - 1) playAt(curIdx + 1); }
+        syncCurrentFromPlayer();
+      },
+      onError: () => { if (curIdx >= 0 && items[curIdx]) fallbackIframe(items[curIdx]); }
+    }
+  });
+};
+function syncCurrentFromPlayer() {
+  if (!player || !player.getVideoData) return;
+  try {
+    const vd = player.getVideoData();
+    if (!vd || !vd.video_id) return;
+    const i = items.findIndex(x => x.id === vd.video_id);
+    if (i >= 0 && i !== curIdx) { curIdx = i; markPlaying(); if (items[i]) { updateNow(items[i]); fetchLyrics(items[i]); } }
+  } catch (e) {}
+}
+function updateNow(it) {
+  document.getElementById('nowTitle').textContent = it.title;
+  document.getElementById('nowChannel').textContent = '▶ ' + it.channel;
+  setDynColor(it.thumb);
+}
+let iframeMode = false;
+let playWatchdog = null;
+function fallbackIframe(it) {
+  iframeMode = true;
+  stopSync();
+  const holder = document.getElementById('ytPlayer');
+  holder.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + it.id + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+}
+function playAt(i) {
+  if (i < 0 || i >= items.length) return;
+  curIdx = i;
+  const it = items[i];
+  document.getElementById('playerBox').style.display = 'block';
+  updateNow(it);
+  markPlaying();
+  fetchLyrics(it, it.metaTitle ? { artist: it.metaArtist, title: it.metaTitle } : null);
+  document.getElementById('playerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (iframeMode) { fallbackIframe(it); return; }
+  if (apiReady && player && player.loadVideoById) {
+    player.loadVideoById({ videoId: it.id, startSeconds: 0, suggestedQuality: qPref() });
+    if (playWatchdog) clearTimeout(playWatchdog);
+    playWatchdog = setTimeout(() => {
+      try {
+        const st = player.getPlayerState();
+        if (st !== 1 && st !== 3) fallbackIframe(it);
+      } catch (e) { fallbackIframe(it); }
+    }, 6000);
+  } else if (window.YT) {
+    pendingIdx = i;
+  } else {
+    fallbackIframe(it);
+  }
+}
+let resultsMode = 'yt';
+let spItems = [];
+let spCurIdx = -1;
+function markPlaying() {
+  const active = resultsMode === 'deezer' ? spCurIdx : curIdx;
+  document.querySelectorAll('.row').forEach(c => c.classList.toggle('playing', +c.getAttribute('data-i') === active));
+}
+document.getElementById('playBtn').onclick = () => {
+  if (!player || !player.getPlayerState) return;
+  if (player.getPlayerState() === 1) player.pauseVideo(); else player.playVideo();
+};
+document.getElementById('nextBtn').onclick = () => playAt(curIdx + 1);
+document.getElementById('prevBtn').onclick = () => playAt(curIdx - 1);
+
+/* ---------- kualitas / hemat kuota ---------- */
+const Q_LS = 'musik_yt_kualitas';
+function qPref() { try { return localStorage.getItem(Q_LS) || 'default'; } catch (e) { return 'default'; } }
+function applyQuality() {
+  const q = qPref();
+  if (player && player.setPlaybackQuality) { try { player.setPlaybackQuality(q); } catch (e) {} }
+}
+function renderQ() {
+  const q = qPref();
+  document.querySelectorAll('[data-qq]').forEach(c => c.classList.toggle('on', c.getAttribute('data-qq') === q));
+  const notes = {
+    tiny: 'mode hemat: video dipaksa 144p — perkiraan ±100–180 MB/jam (paling irit buat YouTube; suaranya tetep jernih)',
+    medium: 'mode sedang: 360p — perkiraan ±300–600 MB/jam',
+    default: 'mode otomatis: YouTube milih sendiri sesuai sinyal — bisa sampai ±1 GB/jam lebih di HD'
+  };
+  document.getElementById('qNote').textContent = notes[q] || '';
+}
+document.querySelectorAll('[data-qq]').forEach(c => c.addEventListener('click', () => {
+  try { localStorage.setItem(Q_LS, c.getAttribute('data-qq')); } catch (e) {}
+  applyQuality(); renderQ(); renderOA();
+}));
+
+/* ---------- lirik (LRCLIB) ---------- */
+let lrcLines = [];
+let lastLrcIdx = -2;
+let syncTimer = null;
+function parseTitle(raw) {
+  let t = String(raw || '').replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/\|.*$/, ' ');
+  t = t.replace(/\s+/g, ' ').trim();
+  const parts = t.split(' - ');
+  let artist = '', title = t;
+  if (parts.length >= 2) { artist = parts[0].trim(); title = parts.slice(1).join(' - ').trim(); }
+  title = title.replace(/\b(official|lyrics?|video|audio|mv|music video|hd|4k|klip)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  return { artist, title };
+}
+function parseLRC(txt) {
+  const out = [];
+  String(txt || '').split('\n').forEach(line => {
+    const m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\]\s?(.*)/);
+    if (m) out.push({ t: (+m[1]) * 60 + (+m[2]), text: m[3] || '♪' });
+  });
+  return out.sort((a, b) => a.t - b.t);
+}
+async function fetchLyrics(it, exact) {
+  const card = document.getElementById('lyrCard');
+  const body = document.getElementById('lyrBody');
+  card.style.display = 'block';
+  body.innerHTML = '<p class="lyr-msg">lagi nyari liriknya…</p>';
+  lrcLines = []; lastLrcIdx = -2; stopSync();
+  const { artist, title } = exact && exact.title ? exact : parseTitle(it.title);
+  const queries = [];
+  if (artist && title) queries.push('track_name=' + encodeURIComponent(title) + '&artist_name=' + encodeURIComponent(artist));
+  if (title) queries.push('track_name=' + encodeURIComponent(title));
+  queries.push('q=' + encodeURIComponent(it.title));
+  let found = null;
+  for (const qs of queries) {
+    try {
+      const arr = await getJSON('https://lrclib.net/api/search?' + qs);
+      if (arr && arr.length) {
+        found = arr.find(x => x.syncedLyrics) || arr.find(x => x.plainLyrics) || null;
+        if (found) break;
+      }
+    } catch (e) {}
+  }
+  if (!found) { body.innerHTML = '<p class="lyr-msg">lirik buat lagu ini belum ketemu.<br>coba lagu lain ya.</p>'; return; }
+  if (found.syncedLyrics) {
+    lrcLines = parseLRC(found.syncedLyrics);
+    body.innerHTML = lrcLines.map((l, i) => '<div class="lyr-line" data-li="' + i + '" data-t="' + l.t + '">' + esc(l.text) + '</div>').join('');
+    body.querySelectorAll('.lyr-line').forEach(el => el.addEventListener('click', () => {
+      if (player && player.seekTo) { player.seekTo(+el.getAttribute('data-t'), true); player.playVideo(); }
+    }));
+    startSync();
+  } else {
+    body.innerHTML = '<div class="lyr-plain">' + esc(found.plainLyrics) + '</div>';
+  }
+}
+function startSync() {
+  stopSync();
+  if (iframeMode || !lrcLines.length) return;
+  syncTimer = setInterval(() => {
+    if (!player || !player.getCurrentTime) return;
+    let cur = 0;
+    try { cur = player.getCurrentTime(); } catch (e) { return; }
+    let idx = -1;
+    for (let i = 0; i < lrcLines.length; i++) { if (lrcLines[i].t <= cur) idx = i; else break; }
+    if (idx !== lastLrcIdx) {
+      lastLrcIdx = idx;
+      const body = document.getElementById('lyrBody');
+      body.querySelectorAll('.lyr-line').forEach(el => el.classList.toggle('on', +el.getAttribute('data-li') === idx));
+      const on = body.querySelector('.lyr-line.on');
+      if (on) on.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, 300);
+}
+function stopSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = null; } }
+
+/* ---------- pencarian (lewat Worker) ---------- */
+const resultsBox = document.getElementById('results');
+const OA_LS = 'musik_oa_mode';
+function oaOn() { try { return localStorage.getItem(OA_LS) !== '0'; } catch (e) { return true; } }
+function renderOA() { document.getElementById('oaChip').textContent = oaOn() ? '♪ Audio Resmi: ON' : '♪ Audio Resmi: OFF'; document.getElementById('oaChip').classList.toggle('on', oaOn()); }
+document.getElementById('oaChip').addEventListener('click', () => { try { localStorage.setItem(OA_LS, oaOn() ? '0' : '1'); } catch (e) {} renderOA(); });
+async function doSearch(q) {
+  q = (q || '').trim();
+  if (!q) return;
+  document.querySelectorAll('[data-q]').forEach(c => c.classList.toggle('on', c.getAttribute('data-q') === q));
+  document.getElementById('resTitle').textContent = 'Hasil buat "' + q + '"';
+  resultsBox.innerHTML = '<p class="empty">lagi nyari…</p>';
+  /* 1) katalog Deezer dulu (resmi: judul rapi + cover asli) */
+  try {
+    const sj = await getJSON(WORKER + '/?dz=' + encodeURIComponent(q));
+    if (sj.items && sj.items.length) {
+      resultsMode = 'deezer';
+      spItems = sj.items;
+      spCurIdx = -1;
+      resultsBox.innerHTML = spItems.map((it, i) =>
+        '<button class="row" data-i="' + i + '"><img src="' + esc(it.cover) + '" alt="" loading="lazy">' +
+        '<span class="meta"><span class="tt">' + esc(it.title) + '</span><span class="ar" style="display:block">♪ ' + esc(it.artists) + (it.album ? ' • ' + esc(it.album) : '') + '</span></span>' +
+        '<span class="eq"><i></i><i></i><i></i></span></button>').join('');
+      resultsBox.querySelectorAll('.row').forEach(c => c.addEventListener('click', () => playCatalogTrack(+c.getAttribute('data-i'))));
+      return;
+    }
+  } catch (e) {}
+  /* 2) cadangan: pencarian YouTube langsung */
+  try {
+    resultsMode = 'yt';
+    spCurIdx = -1;
+    let j = await getJSON(WORKER + '/?q=' + encodeURIComponent(oaOn() ? q + ' official audio' : q));
+    if (oaOn() && (!j.items || j.items.length < 4)) j = await getJSON(WORKER + '/?q=' + encodeURIComponent(q));
+    items = (j.items || []).map(x => ({ id: x.id, title: x.title || '', channel: x.channel || '', thumb: x.thumb || '' }));
+    if (!items.length) { resultsBox.innerHTML = '<p class="empty">nggak ketemu. coba kata kunci lain ya.</p>'; return; }
+    resultsBox.innerHTML = items.map((it, i) =>
+      '<button class="row" data-i="' + i + '"><img src="' + esc(it.thumb) + '" alt="" loading="lazy">' +
+      '<span class="meta"><span class="tt">' + esc(it.title) + '</span><span class="ar" style="display:block">▶ ' + esc(it.channel) + '</span></span>' +
+      '<span class="eq"><i></i><i></i><i></i></span></button>').join('');
+    resultsBox.querySelectorAll('.row').forEach(c => c.addEventListener('click', () => playAt(+c.getAttribute('data-i'))));
+  } catch (e) {
+    resultsBox.innerHTML = '<p class="empty">✕ server musiknya lagi nggak bisa dihubungi / kuota harian habis.<br>coba lagi nanti ya.</p>';
+  }
+}
+/* lagu katalog dipilih -> cocokkan ke video resmi YouTube -> putar */
+async function playCatalogTrack(idx) {
+  const sp = spItems[idx];
+  if (!sp) return;
+  spCurIdx = idx;
+  markPlaying();
+  document.getElementById('playerBox').style.display = 'block';
+  document.getElementById('nowTitle').textContent = sp.title;
+  document.getElementById('nowChannel').textContent = '♪ ' + sp.artists + ' • lagi nyocokin ke YouTube…';
+  document.getElementById('playerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const base = sp.artists + ' - ' + sp.title;
+  try {
+    let j = await getJSON(WORKER + '/?q=' + encodeURIComponent(base + (oaOn() ? ' official audio' : '')));
+    if (!j.items || !j.items.length) j = await getJSON(WORKER + '/?q=' + encodeURIComponent(base));
+    items = (j.items || []).map(x => ({ id: x.id, title: x.title || '', channel: x.channel || '', thumb: x.thumb || '' }));
+    if (!items.length) {
+      document.getElementById('nowChannel').textContent = '♪ ' + sp.artists + ' • ✕ videonya nggak ketemu di YouTube';
+      return;
+    }
+    /* saring official: channel Topic / VEVO / label / nama channel = artis didahulukan, upload fans kesingkir */
+    const artisUtama = sp.artists.split(',')[0].trim().toLowerCase();
+    const skorOfficial = it => {
+      const ch = (it.channel || '').toLowerCase();
+      const tt = (it.title || '').toLowerCase();
+      let v = 0;
+      if (ch === artisUtama) v += 5;
+      if (ch.endsWith(' - topic')) v += 5;
+      if (ch.includes('vevo')) v += 4;
+      if (artisUtama && ch.includes(artisUtama)) v += 3;
+      if (tt.includes('official audio')) v += 2;
+      if (tt.includes('official')) v += 1;
+      return v;
+    };
+    items = items.map((it, i) => ({ it, i, v: skorOfficial(it) })).sort((a, b) => b.v - a.v || a.i - b.i).map(x => x.it);
+    const ytChannelResmi = items[0].channel;
+    items[0].title = base;
+    items[0].channel = sp.artists;
+    if (sp.cover) items[0].thumb = sp.cover;
+    items[0].metaArtist = sp.artists.split(',')[0].trim();
+    items[0].metaTitle = sp.title;
+    playAt(0);
+    document.getElementById('nowChannel').textContent = '♪ ' + sp.artists + ' • ▶ ' + ytChannelResmi + ' ✓ versi resmi';
+  } catch (e) {
+    document.getElementById('nowChannel').textContent = '♪ ' + sp.artists + ' • ✕ servernya lagi bermasalah, coba lagi';
+  }
+}
+document.getElementById('searchBtn').onclick = () => doSearch(document.getElementById('q').value);
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
+document.querySelectorAll('[data-q]').forEach(c => c.addEventListener('click', () => { document.getElementById('q').value = c.getAttribute('data-q'); doSearch(c.getAttribute('data-q')); }));
+renderQ();
+renderOA();
+/* handoff kata kunci dari Mode Audio: #q=... (jalan sekali saat load) */
+(function () {
+  const m = location.hash.match(/[#&]q=([^&]+)/);
+  if (m) { const q = decodeURIComponent(m[1]); document.getElementById('q').value = q; doSearch(q); }
+})();
+</script>
+<script src="/assets/site-demo.js" defer></script>
+<script src="/assets/ed-footer.js" defer></script>
+</body>
+</html>

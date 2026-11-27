@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6449037107513086" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="https://4ever.ai.id/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/assets/visitor-counter.js" defer></script>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="4ever Musik">
+<script>
+/* PWA: versi player + paksa update.
+   - APP_VERSION harus sama dengan "musik" di /app-version.json dan VERSION di sw.js
+     (naikkan ketiganya tiap rilis player).
+   - Tiap app dibuka / balik dari background / online lagi: cek
+     /app-version.json (no-store) + reg.update(). Kalau server lebih baru:
+     hapus cache 4ever-musik-*, muat ulang sekali otomatis (kalau tidak
+     sedang memutar lagu); kalau masih beda / sedang memutar: banner merah
+     "Versi baru tersedia — ketuk untuk update".
+   - SW baru mengambil alih (skipWaiting + clients.claim) -> reload sekali. */
+var APP_VERSION = '2026-11-24.4';
+(function () {
+  var reg = null, reloaded = false, lastCheck = 0, swPending = false;
+  var hasSw = 'serviceWorker' in navigator, hadSw = hasSw && !!navigator.serviceWorker.controller;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('v')) { q.delete('v'); var s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); }
+  } catch (e) {}
+  var busy = function () { var a = document.querySelector('audio'); return a && !a.paused && document.visibilityState === 'visible'; };
+  function fire(s, v) {
+    window.APP_VER_STATE = { s: s, latest: v || null };
+    try { document.dispatchEvent(new CustomEvent('4ever-versi', { detail: window.APP_VER_STATE })); } catch (e) {}
+  }
+  function hardReload(v) {
+    if (reloaded) return; reloaded = true;
+    var go = function () {
+      var q = new URLSearchParams(location.search); q.set('v', v || String(Date.now()));
+      location.replace(location.pathname + '?' + q.toString() + location.hash);
+    };
+    var p = [];
+    if (window.caches && v) p.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('4ever-musik-') === 0 && k !== '4ever-musik-' + v; }).map(function (k) { return caches.delete(k); })); }));
+    if (reg) p.push(reg.update().catch(function () {}));
+    Promise.all(p).then(go, go); setTimeout(go, 3000);
+  }
+  function banner(v) {
+    var b = document.getElementById('updBar');
+    if (!v) { if (b) b.parentNode.removeChild(b); return; }
+    if (!b) {
+      b = document.createElement('button'); b.id = 'updBar'; b.type = 'button';
+      b.style.cssText = 'position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:#c62828;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1.25 -apple-system,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;cursor:pointer';
+      b.onclick = function () { b.textContent = 'Memperbarui…'; hardReload(b.getAttribute('data-v')); };
+      document.body.appendChild(b);
+    }
+    b.setAttribute('data-v', v);
+    b.textContent = '⟳ Versi baru tersedia — ketuk untuk update';
+  }
+  function cekVersi(force) {
+    if (!force && Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    if (reg) reg.update().catch(function () {});
+    fetch('/app-version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok || r.headers.get('X-4ever-Offline') === '1') return null;
+      return r.json();
+    }).then(function (j) {
+      if (!j || !j.musik) { fire('unknown'); return; }
+      if (j.musik === APP_VERSION) { banner(null); fire('ok'); return; }
+      fire('old', j.musik);
+      var key = '4ever-upd-' + j.musik, tried = false;
+      try { tried = sessionStorage.getItem(key) === '1'; } catch (e) {}
+      if (!tried && !busy()) {
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+        hardReload(j.musik);
+      } else banner(j.musik);
+    }).catch(function () { fire('unknown'); });
+  }
+  window.cekVersi4ever = cekVersi;
+  window.update4ever = function () { hardReload(window.APP_VER_STATE && window.APP_VER_STATE.latest); };
+  if (hasSw) {
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadSw) { hadSw = true; return; }
+      if (busy()) swPending = true; else hardReload();
+    });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') cekVersi();
+    else if (swPending) hardReload();
+  });
+  window.addEventListener('online', function () { cekVersi(true); });
+  window.addEventListener('load', function () {
+    cekVersi(true);
+    setInterval(function () { cekVersi(true); }, 30 * 60 * 1000);
+    if (hasSw) navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (r) { reg = r; r.update().catch(function () {}); }).catch(function () {});
+  });
+})();
+</script>
+<meta name="description" content="4ever.ai.id — musik gratis full lagu tanpa langganan di rumah digital Muhammad Nur Afis Siswanto: dengerin musik Indonesia, Barat, dan Jawa, plus tools gratis, live TV Indonesia, game Afis & Dita, dan artikel panduan.">
+<link rel="canonical" href="https://4ever.ai.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4ever.ai.id">
+<meta property="og:title" content="4ever.ai.id — Musik Gratis, Tools & Artikel | Muhammad Nur Afis Siswanto">
+<meta property="og:description" content="Musik gratis full lagu tanpa langganan di rumah digital Muhammad Nur Afis Siswanto: musik, tools gratis, live TV Indonesia, game Afis &amp; Dita, dan berita hari ini.">
+<meta property="og:url" content="https://4ever.ai.id/">
+<meta property="og:image" content="https://4ever.ai.id/post-terbaru-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://4ever.ai.id/#website",
+      "url": "https://4ever.ai.id/",
+      "name": "4ever.ai.id",
+      "alternateName": "4ever",
+      "description": "Website pribadi Muhammad Nur Afis Siswanto: tools gratis, musik gratis tanpa iklan, live TV Indonesia, game, artikel, dan katalog promo Shopee.",
+      "inLanguage": "id",
+      "publisher": { "@id": "https://4ever.ai.id/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://4ever.ai.id/#organization",
+      "name": "4ever.ai.id",
+      "alternateName": "4ever",
+      "url": "https://4ever.ai.id/",
+      "founder": { "@id": "https://4ever.ai.id/#person" },
+      "sameAs": [
+        "https://www.tiktok.com/@noorpyz",
+        "https://www.youtube.com/@muhammadnurafissiswanto8865",
+        "https://www.instagram.com/noorpyz",
+        "https://www.threads.com/@cariuang.918281",
+        "https://www.facebook.com/Apisuuuu",
+        "https://x.com/apisuu07",
+        "https://github.com/noorpyz-star"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://4ever.ai.id/#person",
+      "name": "Muhammad Nur Afis Siswanto",
+      "alternateName": "Afis",
+      "image": "https://4ever.ai.id/post-terbaru-1.jpg",
+      "url": "https://4ever.ai.id/profil.html",
+      "jobTitle": "Kreator digital",
+      "homeLocation": { "@type": "Place", "name": "Tegal, Jawa Tengah, Indonesia" },
+      "sameAs": [
+        "https://www.tiktok.com/@noorpyz",
+        "https://www.youtube.com/@muhammadnurafissiswanto8865",
+        "https://www.instagram.com/noorpyz",
+        "https://www.threads.com/@cariuang.918281",
+        "https://www.facebook.com/Apisuuuu",
+        "https://x.com/apisuu07",
+        "https://github.com/noorpyz-star"
+      ]
+    }
+  ]
+}
+</script>
+<title>4ever.ai.id — Musik Gratis, Tools & Artikel | Muhammad Nur Afis Siswanto</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;800&display=swap");
+  :root { --bg: #f4f3ef; --ink: #111110; --mute: #77756f; --rule: #d9d7d0; --card: #fbfaf7;
+    --pad: clamp(18px, 4.5vw, 56px); --ease: cubic-bezier(.2,.7,.1,1);
+    --sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(64px + env(safe-area-inset-top)); }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.55; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; filter: grayscale(1) contrast(1.04); }
+  ::selection { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5; }
+  .mute { color: var(--mute); }
+  .br::before { content: "[ "; color: var(--mute); } .br::after { content: " ]"; color: var(--mute); }
+  .wrap { padding: 0 var(--pad); }
+
+  /* top bar */
+  .topbar { position: sticky; top: 0; z-index: 50; background: #000; color: #fff; padding-top: env(safe-area-inset-top); }
+  .topbar-in { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 14px var(--pad); }
+  .tb-logo { display: inline-flex; align-items: center; gap: 6px; flex: none; color: #fff; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .tb-logo .heart { width: .85em; height: .85em; flex: none; filter: none; }
+  .topbar nav { margin-left: auto; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 18px; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { color: rgba(255,255,255,.62); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .topbar nav a:hover, .topbar nav a.on { color: #fff; }
+
+  /* hero */
+  .hero { min-height: calc(100svh - 48px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 28px; padding-bottom: clamp(28px, 5vw, 56px); }
+  .hero-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: auto; padding-bottom: clamp(40px, 8vw, 80px); }
+  .hero-old-h1 { font-weight: 500; text-transform: uppercase; font-size: clamp(64px, 31vw, 280px); line-height: .82; letter-spacing: -.055em; margin-left: -.04em; }
+  .hero .h1 .ln { display: block; }
+  .hero .h1 .dot { color: var(--mute); }
+  @media (min-width: 900px) { .hero .h1 { font-size: 17.6vw; display: flex; white-space: nowrap; } }
+  .hero-foot { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: clamp(26px, 4vw, 48px); padding-top: 18px; border-top: 1px solid var(--rule); }
+  @media (min-width: 820px) { .hero-foot { grid-template-columns: 1.3fr 1fr; } }
+  .hero-foot .tag { font-size: clamp(18px, 2.3vw, 28px); line-height: 1.2; letter-spacing: -.02em; max-width: 26ch; text-transform: uppercase; font-weight: 400; }
+  .scope { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-content: start; }
+  .scope ul { list-style: none; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .btn { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 15px 20px; border: 1px solid var(--ink); display: inline-flex; gap: 10px; align-items: center; transition: background .4s, color .4s; }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn.solid:hover { background: transparent; color: var(--ink); }
+  .btn:not(.solid):hover { background: var(--ink); color: var(--bg); }
+  .proof { margin-top: 16px; }
+
+  /* cover */
+  .cover { position: relative; height: clamp(420px, 92vh, 980px); overflow: hidden; background: #1a1a19; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(1) contrast(1.06) brightness(.92); }
+  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.45)); }
+  .cover .cap { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; z-index: 2; display: flex; justify-content: space-between; color: #f4f3ef; gap: 12px; }
+
+  /* sections */
+  .sec { padding-top: clamp(96px, 14vw, 200px); }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 26px; }
+  @media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 2fr; gap: 40px; } }
+  .grid2.block { margin-top: clamp(56px, 8vw, 110px); }
+  .lbl { margin-bottom: 18px; }
+  .data { border-top: 1px solid var(--ink); }
+  .data div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  .data dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
+  .data dd span { display: block; font-size: 14px; }
+  .lead { font-size: clamp(22px, 3.1vw, 42px); line-height: 1.18; letter-spacing: -.03em; font-weight: 400; max-width: 30ch; }
+  .lead b { font-weight: 500; }
+  .body { color: #3d3c38; max-width: 56ch; font-size: 17px; margin-top: 26px; }
+  h2.big { font-size: clamp(44px, 8.4vw, 132px); line-height: .9; letter-spacing: -.055em; font-weight: 500; text-transform: uppercase; margin-bottom: clamp(36px, 6vw, 80px); }
+  h2.big em { font-style: normal; color: var(--mute); }
+
+  /* marquee */
+  .live { display: block; margin-top: clamp(60px, 9vw, 120px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; white-space: nowrap; }
+  .live .track { display: inline-flex; animation: marquee 26s linear infinite; }
+  .live .track span { font-size: clamp(42px, 9vw, 130px); font-weight: 500; letter-spacing: -.05em; text-transform: uppercase; padding: 10px 0; line-height: 1; }
+  .live .track i { display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--ink); margin: 0 .45em; vertical-align: .14em; }
+  .live:hover .track { animation-play-state: paused; }
+  .live:hover { background: var(--ink); color: var(--bg); }
+  .live:hover .track i { background: var(--bg); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* rows (cards → editorial index) */
+  .rows { border-top: 1px solid var(--ink); counter-reset: row; }
+  a.link-btn, a.musik-cta { display: grid; grid-template-columns: 46px 1fr auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); transition: padding .5s var(--ease), background .5s; }
+  a.link-btn:hover, a.musik-cta:hover { padding-left: 12px; padding-right: 12px; background: #ebe9e3; }
+  .rows .ic { width: 46px; height: 46px; border: 1px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+  .rows .ic svg { width: 22px; height: 22px; display: block; }
+  .tt, .tt2 { display: block; font-size: clamp(19px, 2.6vw, 28px); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
+  .ds, .ds2 { display: block; color: var(--mute); font-size: 14px; margin-top: 4px; line-height: 1.45; }
+  .arr { font-size: 22px; font-weight: 300; transition: transform .4s var(--ease); }
+  a:hover .arr { transform: translateX(4px); }
+  a.musik-cta { background: var(--ink); color: var(--bg); padding-left: 14px; padding-right: 14px; border-bottom-color: #2e2e2c; }
+  a.musik-cta:hover { background: #2a2a28; }
+  a.musik-cta .ic { border-color: var(--bg); }
+  a.musik-cta .ds2 { color: #b9b7b0; }
+  .numbered a.link-btn { grid-template-columns: 34px 46px 1fr auto; }
+  .numbered a.link-btn::before { counter-increment: row; content: counter(row, decimal-leading-zero); font-family: var(--mono); font-size: 11px; color: var(--mute); }
+  @media (max-width: 520px) {
+    a.link-btn, a.musik-cta { grid-template-columns: 40px 1fr auto; gap: 12px; }
+    .rows .ic { width: 40px; height: 40px; }
+    .numbered a.link-btn { grid-template-columns: 40px 1fr auto; }
+    .numbered a.link-btn::before { display: none; }
+  }
+
+  /* love card (mode Dita) */
+  #loveWrap { margin-top: clamp(40px, 6vw, 80px); }
+  .love-card { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 24px 0; }
+  .love-card .big { font-size: clamp(56px, 12vw, 160px); font-weight: 500; letter-spacing: -.06em; line-height: .9; }
+  .love-card .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; margin: 12px 0 0; }
+  .love-card .sub { color: #3d3c38; margin-top: 10px; max-width: 50ch; }
+
+  /* kunci Dita */
+  .dita #ditaLock { border-top: 1px solid var(--ink); padding: 28px 0; max-width: 520px; }
+  .dita #ditaLock svg { stroke: var(--ink); }
+  .dita #ditaLock svg circle { fill: var(--ink); }
+  .dita #ditaLock > div:nth-child(2) { font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.03em; margin-top: 12px; }
+  .dita #ditaLock p { color: var(--mute); margin-top: 6px; }
+  .dita #ditaPass { width: 100%; margin-top: 16px; padding: 14px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: inherit; font-size: 1.1rem; text-align: center; letter-spacing: 5px; border-radius: 0; }
+  .dita #ditaPass:focus { outline: none; border-color: var(--ink); }
+  .dita #ditaOpen, .dita #ditaBack { width: 100%; margin-top: 10px; padding: 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border-radius: 0; }
+  .dita #ditaBack { background: transparent; color: var(--ink); margin-top: 18px; }
+  .dita #ditaErr { color: #b42318; font-size: .9rem; margin-top: 9px; min-height: 1.2em; }
+  .dita #ditaLinks { border-top: 1px solid var(--ink); }
+
+  /* 02 */
+  .pair { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: clamp(50px, 8vw, 110px); }
+  @media (min-width: 720px) { .pair { grid-template-columns: 1.15fr .85fr; gap: 16px; align-items: end; } }
+  .ph { position: relative; overflow: hidden; background: #ddd; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ph.tall { aspect-ratio: 3/4; }
+  figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; }
+  .comp { aspect-ratio: 4/5; color: #f4f3ef; background: radial-gradient(120% 80% at 80% 10%, #3a3a37 0%, #121211 60%); display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+  .comp .glyph { font-size: clamp(90px, 18vw, 230px); font-weight: 500; letter-spacing: -.07em; line-height: .8; }
+
+  /* 04 */
+  .stats { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); }
+  .stat { padding: 26px 0 30px; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+  .stat .n { font-size: clamp(88px, 21vw, 300px); font-weight: 500; letter-spacing: -.07em; line-height: .82; font-variant-numeric: tabular-nums; }
+  .stat .n sup { font-size: .32em; vertical-align: .95em; letter-spacing: -.03em; margin-left: .04em; }
+  .stat .d { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .stat .d p { max-width: 30ch; color: #3d3c38; }
+  @media (min-width: 900px) { .stats { grid-template-columns: 1fr 1fr; column-gap: 40px; } .stat .n { font-size: clamp(120px, 14vw, 230px); } }
+
+  /* 05 */
+  blockquote { font-size: clamp(26px, 4.4vw, 62px); line-height: 1.08; letter-spacing: -.04em; font-weight: 400; max-width: 22ch; }
+  blockquote::before { content: "\201C"; color: var(--mute); } blockquote::after { content: "\201D"; color: var(--mute); }
+  .sign { margin-top: 26px; display: flex; gap: 14px; align-items: center; }
+  .sign img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  figure.wide { margin-top: clamp(50px, 8vw, 110px); }
+  figure.wide .ph { aspect-ratio: 16/9; }
+  figure.wide .ph img { object-position: 50% 35%; }
+
+  /* footer */
+  .foot { margin-top: clamp(100px, 15vw, 220px); background: var(--ink); color: var(--bg); padding: clamp(50px, 8vw, 90px) 0 calc(24px + env(safe-area-inset-bottom)); overflow: hidden; }
+  /* halaman berakhir di warna terang: Safari iOS mewarnai area overscroll/toolbar bawah
+     dari warna tepi bawah halaman, jadi tanpa ini area di bawah footer tampil hitam polos */
+  html { background: var(--bg); }
+  body::after { content: ""; display: block; height: calc(20px + env(safe-area-inset-bottom)); background: var(--bg); }
+  .foot { padding-bottom: 24px; }
+  ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+  .foot .cta { font-size: clamp(30px, 5.2vw, 76px); line-height: 1; letter-spacing: -.045em; font-weight: 400; max-width: 18ch; }
+  .foot .cta a { border-bottom: 1px solid currentColor; }
+  .foot .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: clamp(50px, 8vw, 100px); }
+  @media (min-width: 900px) { .foot .cols { grid-template-columns: repeat(4, 1fr); } }
+  .foot .cols ul { list-style: none; margin-top: 10px; }
+  .foot .cols li { padding: 3px 0; }
+  .foot .cols a:hover { color: #9c9a93; }
+  .foot .mute { color: #8a8882; }
+  .foot .wordmark { margin-top: clamp(50px, 8vw, 100px); font-size: 18.4vw; line-height: .8; letter-spacing: -.06em; font-weight: 500; text-transform: uppercase; white-space: nowrap; margin-left: -.04em; }
+  .foot .legal { margin-top: 26px; padding-top: 16px; border-top: 1px solid #2e2e2c; display: grid; gap: 10px; }
+  @media (min-width: 900px) { .foot .legal { grid-template-columns: 1fr auto; } }
+
+
+  /* teks gaya halaman error 404 */
+  .e404 { position: relative; display: block; font-family: var(--mono); font-weight: 800; text-transform: uppercase; white-space: nowrap;
+    font-size: min(12.2vw, 172px); line-height: .95; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .e404::before, .e404::after { content: attr(data-text); position: absolute; inset: 0; -webkit-text-stroke: 0; pointer-events: none; }
+  .e404::before { color: var(--ink); clip-path: inset(0 0 58% 0); transform: translate(-.02em, 0); animation: g1 3.2s steps(1) infinite; }
+  .e404::after { color: #3b82f6; opacity: .85; clip-path: inset(62% 0 0 0); transform: translate(.025em, 0); animation: g2 2.7s steps(1) infinite; }
+  .e404.on-dark { -webkit-text-stroke-color: var(--bg); }
+  .e404.on-dark::before { color: var(--bg); }
+  @keyframes g1 { 0%, 100% { clip-path: inset(0 0 58% 0); transform: translate(-.02em, 0); } 33% { clip-path: inset(12% 0 70% 0); transform: translate(.03em, 0); } 66% { clip-path: inset(40% 0 38% 0); transform: translate(-.04em, 0); } }
+  @keyframes g2 { 0%, 100% { clip-path: inset(62% 0 0 0); transform: translate(.025em, 0); } 40% { clip-path: inset(78% 0 6% 0); transform: translate(-.03em, 0); } 75% { clip-path: inset(50% 0 30% 0); transform: translate(.04em, 0); } }
+  .wx { margin-top: 12px; }
+  .hero-404 { width: max-content; max-width: 100%; margin: 0 auto; font-size: 26vw; line-height: .9; text-align: center; }
+  .hero-404 .e404 { display: block; font-size: 1em; line-height: .92; -webkit-text-stroke-width: 3px; }
+  @media (min-width: 700px) { .hero-404 { font-size: 14.6vw; } .hero-404 .e404 { display: inline-block; } }
+  .hero-when { display: flex; flex-direction: column; gap: 4px; }
+  .hero-when .wx { margin-top: 0; }
+  @media (min-width: 700px) { .hero-when { text-align: right; } }
+  .foot .foot-404 { margin-top: clamp(50px, 8vw, 100px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .e404::before, .e404::after { display: none; }
+  }
+
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/" aria-label="4EVER beranda">4EVER<svg class="heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3b82f6" d="M12 21.2s-7.6-4.7-9.7-9.4C.9 8.5 3 4.8 6.6 4.8c2.2 0 3.7 1.3 5.4 3.4 1.7-2.1 3.2-3.4 5.4-3.4 3.6 0 5.7 3.7 4.3 7-2.1 4.7-9.7 9.4-9.7 9.4z"/></svg></a>
+  <nav>
+    <a href="https://4ever.ai.id/" class="on">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+
+<main id="top">
+  <section class="hero wrap" aria-label="4ever.ai.id">
+    <div class="hero-top">
+      <span class="mono br">Music &amp; Content Hub</span>
+      <div class="hero-when"><span class="mono mute" id="clockPill">…</span><p class="wx mono" data-wx aria-live="polite">Memuat cuaca…</p></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="hero-foot">
+      <div>
+        <h1 class="tag">Rumah digital gratis — musik, TV, game &amp; tools tanpa langganan.</h1>
+        <div class="ctas">
+          <a class="btn solid" href="https://4ever.ai.id/musik.html">Dengerin musik gratis <span>↗</span></a>
+          <a class="btn" id="toLayanan" href="#layanan">Lihat semua layanan <span>↓</span></a>
+        </div>
+        <p class="proof mono mute"><span data-song-count>2593</span> lagu · 17 game · 28 tools · tanpa akun · tanpa langganan</p>
+      </div>
+      <div class="scope">
+        <span class="mono mute">Isi</span>
+        <ul class="mono">
+          <li>Musik gratis</li>
+          <li>TV gratis</li>
+          <li>Game Berdua</li>
+          <li>Tools gratis</li>
+          <li>Artikel &amp; berita</li>
+          <li>Katalog promo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <figure class="cover" aria-label="Foto Muhammad Nur Afis Siswanto">
+    <img src="foto-profil-hd.jpg" alt="Muhammad Nur Afis Siswanto duduk di batang pohon di bawah langit cerah" fetchpriority="high" width="1200" height="1600">
+    <figcaption class="cap mono"><span>Muhammad Nur Afis Siswanto</span><span>Pendiri 4ever.ai.id</span></figcaption>
+  </figure>
+
+  <section class="wrap sec" id="data">
+    <div class="grid2">
+      <p class="mono br lbl">Project data</p>
+      <dl class="data">
+        <div><dt>Client</dt><dd>4ever.ai.id <span class="mute">Muhammad Nur Afis Siswanto · Tegal, Jawa Tengah</span></dd></div>
+        <div><dt>Released</dt><dd>2026</dd></div>
+        <div><dt>Project type</dt><dd>Music &amp; Content Hub</dd></div>
+        <div><dt>Technology</dt><dd>GitHub Pages <span class="mute">HTML, CSS &amp; JavaScript statis · Cloudflare Workers · PWA</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <a class="live" href="https://4ever.ai.id/musik.html" aria-label="Dengerin musik gratis di 4ever.ai.id">
+    <div class="track" aria-hidden="true">
+      <span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span>
+      <span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span>
+    </div>
+  </a>
+
+  <section class="wrap sec" id="gambaran">
+    <div class="grid2">
+      <p class="mono br lbl">01 — Gambaran</p>
+      <div>
+        <p class="lead">Website resmi <b>4ever.ai.id</b> — rumah digital Afis. Musik gratis tanpa iklan yang bisa diputar sambil bikin playlist, tools gratis, artikel, live TV Indonesia, dan game yang bisa dimainkan bareng jarak jauh.</p>
+        <p class="body">Ditambah katalog token Muse AI, katalog promo Shopee, jadwal posting, plus halaman-halaman spesial buat Ibu Dita. Semuanya dalam satu tempat, ringan dibuka di HP, dan bisa dipakai tanpa daftar akun.</p>
+      </div>
+    </div>
+
+    <div class="grid2 block">
+      <p class="mono mute lbl">Pilihan utama</p>
+      <div class="rows">
+  <a class="musik-cta" href="https://4ever.ai.id/token-muse-ai.html">
+    <span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.8 9.8h4.4M9.8 14.2h4.4"/></svg></span>
+    <span><span class="tt2">Katalog Token Muse AI</span><span class="ds2">token AI mulai Rp3.000 — paket 1B, 5B, 15B, 31B</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="musik-cta" href="https://4ever.ai.id/katalog.html">
+    <span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3.5h2.2l2.4 11.4h9.9l2-8.4H6.2"/></svg></span>
+    <span><span class="tt2">Katalog Promo Shopee</span><span class="ds2">barang murah tiap hari — harga coret + link beli langsung</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/jadwal-posting.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+    <span><span class="tt">Jadwal Posting</span><span class="ds">jadwal posting promo ke Threads, Facebook &amp; channel WA — tiap 15 menit, barengan</span></span>
+    <span class="arr">›</span>
+  </a>
+      </div>
+    </div>
+
+  <div id="loveWrap" style="display:none">
+  <div class="love-card">
+    <div class="big">hari ke-<span id="loveDays">–</span></div>
+    <div class="lbl">AFIS &amp; DITA BERSAMA</div>
+    <div class="sub">sejak 28 Maret 2026 — dan <b><span id="loveLeft">–</span> hari lagi</b> menuju anniversary ke-1 (28 Maret 2027)</div>
+  </div>
+  </div>
+
+    <div id="umumSections">
+    <div class="grid2 block" id="layanan">
+      <p class="mono mute lbl">Semua layanan</p>
+      <div class="rows numbered">
+    <a class="link-btn featured" href="https://4ever.ai.id/musik.html">
+    <span class="ic"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 18.1V6.2l9.9-2v11.6"/><circle cx="6.9" cy="18.1" r="2.7"/><circle cx="16.8" cy="15.8" r="2.7"/></svg></span>
+    <span><span class="tt">Musik Gratis — Tanpa Iklan</span><span class="ds">putar lagu full + bikin playlist, kayak spotify</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/tools.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="4.3" y="13.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="13.3" width="6.4" height="6.4" rx="1.8"/></svg></span>
+    <span><span class="tt">Tools Lainnya — 28 Tools Gratis!</span><span class="ds">fancy text • caption &amp; hashtag • jadwal sholat • cuaca • kompres foto • QR code • kalkulator diskon &amp; komisi • password generator • hitung umur • konverter • kurs • undi giveaway — semuanya dalam SATU page</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/ai-chat.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 11.6a7.9 7.9 0 0 1-11.6 7L4 20l1.4-4.5a7.9 7.9 0 1 1 15-3.9z"/><path d="M9 11.6h.01M12.5 11.6h.01M16 11.6h.01"/></svg></span>
+    <span><span class="tt">AI Chat Gratis</span><span class="ds">tanya AI terbaru, gratis — gemini, gpt-oss, nemotron, gemma &amp; lainnya, tanpa login</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/email-generator.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4.5 7.6L12 13l7.5-5.4"/></svg></span>
+    <span><span class="tt">Email Generator</span><span class="ds">bikin alamat email @netplix.my.id — nama acak / kata acak / custom, sekali klik copy</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/tv-gratis.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="7.4" width="18.8" height="13" rx="2"/><polyline points="17 2.6 12 7.4 7 2.6"/></svg></span>
+    <span><span class="tt">TV Gratis — Live TV Indonesia</span><span class="ds">nonton live tv resmi gratis: kompas, metro, tvone, indosiar (ada bola!), sctv, rcti+, trans7 — satu page</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/game-hub-afis-dita.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5h12a4 4 0 0 1 4 4c0 1.7-1.2 2.9-2.8 2.9-.9 0-1.6-.4-2.2-1.2H7c-.6.8-1.3 1.2-2.2 1.2C3.2 16.4 2 15.2 2 13.5a4 4 0 0 1 4-4z"/><path d="M7.5 11.5v3M6 13h3"/><circle cx="16.8" cy="12.2" r=".6" fill="currentColor"/><circle cx="18.8" cy="13.8" r=".6" fill="currentColor"/></svg></span>
+    <span><span class="tt">Game Berdua</span><span class="ds">main bareng pasanganmu: 17 game gratis — ular tangga, tic tac toe, kuis, tebak kata, snake, 2048 — online tanpa gantian HP</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/game-lainnya.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg></span>
+    <span><span class="tt">Main Game Online</span><span class="ds">66 game HTML5 — balapan, aksi, puzzle, olahraga, masak — langsung main di sini</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/berita.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
+    <span><span class="tt">Berita Hari Ini</span><span class="ds">kabar terbaru hari ini — dirangkum dari sumber terpercaya</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/artikel.html">
+    <span class="ic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
+    <span><span class="tt">Artikel — Panduan Praktis</span><span class="ds">Shopee Affiliate • website gratis • BSU 2026 • musik gratis yang legal</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/profil.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.2 4.2-4.8 7.5-4.8"/></svg></span>
+    <span><span class="tt">Profil Afis</span><span class="ds">Muhammad Nur Afis Siswanto • TikTok, YouTube, Instagram &amp; Facebook</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://wa.me/6283895952782">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5.8A2.8 2.8 0 0 0 17.2 3H6.8A2.8 2.8 0 0 0 4 5.8v7.4A2.8 2.8 0 0 0 6.8 16h.7v4.2L11.3 16h5.9A2.8 2.8 0 0 0 20 13.2z"/><circle cx="8.4" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="9.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+    <span><span class="tt">WhatsApp Aku</span><span class="ds">chat langsung ke Afis</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/kontak.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+    <span><span class="tt">Halaman Kontak</span><span class="ds">WhatsApp, email, Instagram &amp; TikTok — semua cara menghubungi Afis</span></span>
+    <span class="arr">›</span>
+  </a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="dita">
+    <div class="grid2">
+      <p class="mono br lbl">Buat Ibu Dita</p>
+      <div class="dita">
+  <div class="love" id="ditaLock">
+    <div><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#e53935" stroke-width="1.7" stroke-linecap="round"><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/><circle cx="12" cy="14.6" r="1.3" fill="#e53935" stroke="none"/><path d="M12 15.6v1.8"/></svg></div>
+    <div>Area Khusus Ibu Dita</div>
+    <p>bagian ini dikunci.<br>masukkan <b>tanggal jadian</b> buat membuka isinya</p>
+    <input id="ditaPass" type="password" inputmode="numeric" maxlength="12" placeholder="••••••••" autocomplete="off">
+    <button id="ditaOpen">♥ Buka</button>
+    <div id="ditaErr"></div>
+  </div>
+  <div id="ditaLinks" style="display:none">
+  <a class="link-btn" href="https://4ever.ai.id/kata-kata-hari-ini-dita.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C6.9 16.4 3.6 13.2 3.6 9.5c0-2.8 2.1-4.9 4.7-4.9 1.6 0 3.1.8 3.7 2 .6-1.2 2.1-2 3.7-2 2.6 0 4.7 2.1 4.7 4.9 0 3.7-3.3 6.9-8.4 10.8z"/></svg></span>
+    <span><span class="tt">Kata Kata Hari Ini</span><span class="ds">kata romantis buat Ibu Dita, bisa diganti-ganti</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/ultah-dita-permatasari.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15"/><path d="M5.5 20.5v-5h13v5"/><path d="M5.5 17.8h13"/><path d="M8.2 15.5v-2.6h7.6v2.6"/><path d="M12 12.9v-2.2"/><circle cx="12" cy="9.2" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+    <span><span class="tt">Kejutan Ulang Tahun Dita</span><span class="ds">page ultah hitam-pink, ada game + kupon cinta</span></span>
+    <span class="arr">›</span>
+  </a>
+  <a class="link-btn" href="https://4ever.ai.id/undangan-pernikahan-muhammad-dita.html">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.8" r="5.3"/><path d="M12 3.4l2.9 3.4-2.9 3.4-2.9-3.4z"/><path d="M9.1 6.8h5.8"/></svg></span>
+    <span><span class="tt">Undangan Pernikahan Online</span><span class="ds">undangan digital Afis &amp; Dita — hitam abu + pohon gold</span></span>
+    <span class="arr">›</span>
+  </a>
+    <button id="ditaBack">← Kembali ke Halaman Awal</button>
+  </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tentangSection">
+  <section class="wrap sec" id="kenapa-gratis">
+    <p class="mono br lbl">02 — Kenapa Gratis</p>
+    <h2 class="big">Hiburan tanpa<br><em>tembok bayar</em></h2>
+    <div class="grid2">
+      <div></div>
+      <div>
+        <p class="lead">Ide dasarnya: hal-hal kecil yang bikin hari lebih enak — lagu, tontonan, game, alat bantu — seharusnya bisa dinikmati tanpa kartu kredit.</p>
+        <p class="body">Tidak ada langganan, tidak ada akun wajib, tidak ada paywall. Situs ini dirawat secara mandiri; biaya domain dan server terbantu lewat iklan Google AdSense dan katalog promo Shopee affiliate — kamu tetap bayar harga normal, kami dapat komisi kecil.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="ph tall"><img src="post-terbaru-1.jpg" alt="Afis di atas skuter di depan kedai" loading="lazy"></div>
+        <figcaption class="mono"><span>Keseharian</span><span class="mute">Dokumentasi pribadi</span></figcaption>
+      </figure>
+      <figure>
+        <div class="comp">
+          <span class="mono">Rp 0 / bulan</span>
+          <span class="glyph">0,–</span>
+          <span class="mono mute">Tanpa langganan · Tanpa akun</span>
+        </div>
+        <figcaption class="mono"><span>Biaya untuk kamu</span><span class="mute">Selamanya</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="angka">
+    <p class="mono br lbl">04 — Angka</p>
+    <h2 class="big">4ever,<br><em>dalam angka</em></h2>
+    <div class="stats">
+      <div class="stat"><span class="n" data-song-count>2593</span><div class="d"><span class="mono">Lagu</span><p>Lagu original terverifikasi di pemutar musik — bisa diputar penuh, gratis.</p></div></div>
+      <div class="stat"><span class="n">17</span><div class="d"><span class="mono">Game</span><p>Game Berdua: 7 game dua pemain, 6 arcade, dan 4 puzzle — langsung jalan di browser.</p></div></div>
+      <div class="stat"><span class="n">20<sup>+</sup></span><div class="d"><span class="mono">Artikel</span><p>Panduan, tips, dan resep yang ditulis dengan bahasa sehari-hari.</p></div></div>
+      <div class="stat"><span class="n">12</span><div class="d"><span class="mono">Berita</span><p>Ringkasan berita ekonomi, kripto, olahraga, dan politik.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="penutup">
+    <div class="grid2">
+      <p class="mono br lbl">05 — Penutup</p>
+      <div>
+        <blockquote>Rumah digital ini dibuat pelan-pelan, satu halaman demi satu halaman — supaya siapa pun bisa mampir dan pulang dengan sesuatu yang menyenangkan.</blockquote>
+        <div class="sign">
+          <img src="foto-afis.jpg" alt="Foto Muhammad Nur Afis Siswanto" loading="lazy" width="44" height="44">
+          <div><p style="font-weight:500">Muhammad Nur Afis Siswanto</p><p class="mono mute">Pembuat 4ever.ai.id · Tegal</p></div>
+        </div>
+        <p class="body">4ever.ai.id — rumah digital Muhammad Nur Afis Siswanto dari Tegal. Musik gratis, tools gratis, live TV Indonesia, game, artikel, dan katalog promo Shopee — semuanya gratis dalam satu tempat.</p>
+      </div>
+    </div>
+    <figure class="wide">
+      <div class="ph"><img src="post-terbaru-2.jpg" alt="Dokumentasi Afis" loading="lazy"></div>
+      <figcaption class="mono"><span>4ever.ai.id</span><span class="mute">Rumah digital gratis</span></figcaption>
+    </figure>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="mono mute" style="margin-bottom:18px">[ Mampir lagi ]</p>
+    <p class="cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="cols">
+      <div><p class="mono mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="mono mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="mono mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="mono mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404 foot-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="legal mono mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Cuaca memakai lokasi GPS (dibulatkan ±100 m, hanya jika kamu mengizinkan; kalau tidak, ditampilkan cuaca Tegal) yang dikirim ke Open-Meteo &amp; OpenStreetMap Nominatim — hanya tersimpan di browsermu, tidak oleh 4ever.ai.id.</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// tombol sosmed yang link-nya belum diisi: kasih tau dulu
+document.querySelectorAll('a.sosmed').forEach(a => {
+  a.addEventListener('click', e => {
+    if (a.getAttribute('href') === '#') { e.preventDefault(); alert('Link ' + a.dataset.net + '-nya menyusul ya 🙏'); }
+  });
+});
+
+// penghitung hari bersama Afis & Dita
+(function () {
+  const start = new Date('2026-03-28T00:00:00+07:00').getTime();
+  const anniv = new Date('2027-03-28T00:00:00+07:00').getTime();
+  const now = Date.now();
+  document.getElementById('loveDays').textContent = Math.max(1, Math.floor((now - start) / 86400000) + 1);
+  document.getElementById('loveLeft').textContent = Math.max(0, Math.ceil((anniv - now) / 86400000));
+})();
+
+// jam realtime WIB di hub
+(function () {
+  function tick() {
+    const now = new Date();
+    const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+    const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+    document.getElementById('clockPill').textContent = tgl + ' • ' + jam + ' WIB';
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// kunci area Ibu Dita (tanggal jadian) — pas kebuka, section umum ngumpet
+function ditaUnlock() {
+  document.getElementById('ditaLock').style.display = 'none';
+  document.getElementById('ditaLinks').style.display = 'block';
+  document.getElementById('loveWrap').style.display = 'block';
+  document.getElementById('umumSections').style.display = 'none';
+  document.getElementById('tentangSection').style.display = 'none';
+}
+function ditaBackHome() {
+  try { sessionStorage.removeItem('hub_dita'); } catch (e) {}
+  document.getElementById('ditaLock').style.display = '';
+  document.getElementById('ditaLinks').style.display = 'none';
+  document.getElementById('loveWrap').style.display = 'none';
+  document.getElementById('umumSections').style.display = '';
+  document.getElementById('tentangSection').style.display = '';
+  document.getElementById('ditaPass').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('ditaBack').onclick = ditaBackHome;
+function ditaTry() {
+  const v = document.getElementById('ditaPass').value.replace(/\D/g, '');
+  if (v === '28032026') {
+    try { sessionStorage.setItem('hub_dita', '1'); } catch (e) {}
+    ditaUnlock();
+  } else {
+    document.getElementById('ditaErr').textContent = 'salah 🥺 itu bukan tanggal jadian kita...';
+    document.getElementById('ditaPass').value = '';
+    document.getElementById('ditaPass').focus();
+  }
+}
+document.getElementById('ditaOpen').onclick = ditaTry;
+document.getElementById('ditaPass').addEventListener('keydown', e => { if (e.key === 'Enter') ditaTry(); });
+try { if (sessionStorage.getItem('hub_dita') === '1') ditaUnlock(); } catch (e) {}
+</script>
+<script src="/assets/site-demo.js"></script>
+<script>
+// tombol "Lihat semua layanan": ke daftar layanan, atau ke 01 saat daftar disembunyikan (mode Dita)
+(function () {
+  var b = document.getElementById('toLayanan'), u = document.getElementById('umumSections');
+  if (b && u) b.addEventListener('click', function () { b.setAttribute('href', getComputedStyle(u).display === 'none' ? '#gambaran' : '#layanan'); });
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.hero-404').forEach(function (el) {
+    // lebar tinta huruf (tanpa sisa letter-spacing) dipaskan persis ke lebar area konten
+    function ink(node) { var r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect().width; }
+    function fit() {
+      var box = el.parentNode, cs = getComputedStyle(box);
+      var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var spans = el.querySelectorAll('.e404'), stroke = 3;
+      el.style.fontSize = '100px';
+      spans.forEach(function (s) { s.style.fontSize = ''; });
+      if (avail <= 0) return;
+      if (el.classList.contains('foot-404')) {
+        var fw = el.scrollWidth;
+        if (fw > 0) el.style.fontSize = Math.floor(100 * avail * 0.985 / fw * 10) / 10 + 'px';
+        return;
+      }
+      var stacked = spans.length > 1 && spans[1].offsetTop > spans[0].offsetTop + 1;
+      if (stacked) {
+        spans.forEach(function (s) {
+          var w = ink(s.firstChild);
+          if (w > 0) s.style.fontSize = Math.floor((avail - stroke) / w * 1e4) / 1e4 + 'em';
+        });
+      } else {
+        var w = ink(el);
+        if (w > 0) el.style.fontSize = Math.floor(100 * (avail - stroke) / w * 10) / 10 + 'px';
+      }
+    }
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  });
+})();
+</script>
+<script>
+/* jumlah lagu live dari katalog.json; angka di HTML = cadangan kalau gagal */
+window.addEventListener('load', function () {
+  fetch('katalog.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      document.querySelectorAll('[data-song-count]').forEach(function (el) { el.textContent = String(list.length); });
+    })
+    .catch(function () {});
+});
+</script>
+</body>
+</html>

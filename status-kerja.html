@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<link rel="canonical" href="https://4ever.ai.id/status-kerja.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papan Status Kerja — 4ever</title>
+<meta name="description" content="Papan status kerja 4ever: lini kerja yang sudah live, sedang jalan, dan masih menunggu.">
+<meta name="theme-color" content="#e53935">
+<link rel="icon" href="/icon-192.png">
+<style>
+  :root {
+    --merah: #e53935; --kuning: #fdd835; --hijau: #43a047;
+    --bg: #fffbea; --kartu: #ffffff; --tinta: #2b2118; --redup: #7a6f63; --garis: #f0e4c8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--tinta);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 14px calc(28px + env(safe-area-inset-bottom)); }
+  header {
+    background: linear-gradient(135deg, var(--merah) 0%, #fb8c00 55%, var(--kuning) 100%);
+    color: #fff; border-radius: 0 0 26px 26px; padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
+    margin: 0 -14px 14px; position: relative; overflow: hidden;
+  }
+  .kepala { display: flex; align-items: flex-end; gap: 10px; }
+  .kepala > div { flex: 1; min-width: 0; }
+  h1 { margin: 0; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; text-shadow: 0 1px 0 rgba(0,0,0,.18); }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .95; }
+  .maskot { width: 118px; height: 78px; flex: none; }
+  .ringkas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .ringkas div { background: rgba(255,255,255,.93); color: var(--tinta); border-radius: 14px; padding: 8px 6px; text-align: center; }
+  .ringkas b { display: block; font-size: 21px; line-height: 1.1; }
+  .ringkas span { font-size: 11px; font-weight: 600; }
+  .r-live b { color: var(--hijau); } .r-jalan b { color: #ef6c00; } .r-tunggu b { color: var(--merah); }
+  .bar-atas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12.5px; color: var(--redup); }
+  .bar-atas .sisa { flex: 1; min-width: 150px; }
+  button.muat {
+    font: inherit; font-size: 12.5px; font-weight: 700; border: 0; border-radius: 999px; padding: 8px 14px;
+    background: var(--tinta); color: #fff; cursor: pointer;
+  }
+  button.muat:focus-visible, a:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
+  .saring { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .saring button {
+    font: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    border: 2px solid var(--garis); background: #fff; color: var(--tinta); border-radius: 999px; padding: 6px 12px;
+  }
+  .saring button[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .kartu {
+    background: var(--kartu); border: 2px solid var(--garis); border-left-width: 7px; border-radius: 18px;
+    padding: 12px 13px; box-shadow: 0 3px 0 rgba(0,0,0,.04);
+  }
+  .kartu.s-live, .kartu.s-selesai { border-left-color: var(--hijau); }
+  .kartu.s-jalan { border-left-color: var(--kuning); }
+  .kartu.s-menunggu { border-left-color: var(--merah); }
+  .atas { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; }
+  .kartu h2 { margin: 0; font-size: 15.5px; line-height: 1.25; overflow-wrap: anywhere; }
+  .badge { flex: none; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .s-live .badge, .s-selesai .badge { background: #e3f4e4; color: #1b5e20; }
+  .s-jalan .badge { background: #fff4c2; color: #6d4c00; }
+  .s-menunggu .badge { background: #fde3e2; color: #9c1c18; }
+  .prog { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; }
+  .trek { flex: 1; height: 10px; border-radius: 999px; background: #f3ead2; overflow: hidden; }
+  .isi { height: 100%; border-radius: 999px; background: var(--hijau); transition: width .5s; }
+  .s-jalan .isi { background: linear-gradient(90deg, #fb8c00, var(--kuning)); }
+  .s-menunggu .isi { background: var(--merah); }
+  .isi.tanpa-angka {
+    width: 100%; opacity: .75;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 8px, transparent 8px 16px);
+    background-size: 46px 100%; animation: gerak 1.2s linear infinite;
+  }
+  .s-jalan .isi.tanpa-angka { background-color: var(--kuning); }
+  .s-menunggu .isi.tanpa-angka { background-color: #f3b3b0; animation: none; }
+  @keyframes gerak { to { background-position: 46px 0; } }
+  @media (prefers-reduced-motion: reduce) { .isi.tanpa-angka { animation: none; } .isi { transition: none; } }
+  .persen { flex: none; min-width: 42px; text-align: right; font-size: 12.5px; font-weight: 800; }
+  .desk { margin: 0; font-size: 13.5px; color: #4a4037; overflow-wrap: anywhere; }
+  .bawah { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 9px; }
+  .bawah a {
+    font-size: 12.5px; font-weight: 700; color: #b71c1c; text-decoration: none;
+    background: #fff1d6; border-radius: 999px; padding: 5px 10px;
+  }
+  .waktu { font-size: 11.5px; color: var(--redup); margin-left: auto; }
+  .pesan { background: #fff; border: 2px dashed var(--garis); border-radius: 18px; padding: 18px; text-align: center; color: var(--redup); }
+  .pesan.galat { border-color: #f3b3b0; color: #9c1c18; }
+  footer { margin-top: 18px; text-align: center; font-size: 12px; color: var(--redup); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kepala">
+      <div>
+        <h1>Papan Status Kerja</h1>
+        <p>Semua lini kerja 4ever: mana yang sudah live, mana yang masih jalan.</p>
+      </div>
+      <svg class="maskot" viewBox="0 0 118 78" role="img" aria-label="Maskot Afis dan Dita">
+        <ellipse cx="59" cy="74" rx="50" ry="4" fill="rgba(0,0,0,.15)"/>
+        <!-- Afis -->
+        <rect x="16" y="46" width="28" height="26" rx="10" fill="#43a047"/>
+        <circle cx="30" cy="30" r="19" fill="#ffd9b3"/>
+        <path d="M11 29c0-13 8-20 19-20s19 7 19 20c-5-7-10-9-19-9s-14 2-19 9z" fill="#2b2118"/>
+        <circle cx="23" cy="33" r="2.4" fill="#2b2118"/><circle cx="37" cy="33" r="2.4" fill="#2b2118"/>
+        <circle cx="19" cy="38" r="3" fill="#ff8a80" opacity=".7"/><circle cx="41" cy="38" r="3" fill="#ff8a80" opacity=".7"/>
+        <path d="M25 40q5 4 10 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Dita -->
+        <rect x="74" y="46" width="28" height="26" rx="10" fill="#e53935"/>
+        <path d="M66 34c0-16 9-25 22-25s22 9 22 25v14c0 5-4 8-8 8H74c-4 0-8-3-8-8z" fill="#fdd835"/>
+        <circle cx="88" cy="32" r="15" fill="#ffd9b3"/>
+        <circle cx="82" cy="33" r="2.4" fill="#2b2118"/><circle cx="94" cy="33" r="2.4" fill="#2b2118"/>
+        <circle cx="78" cy="38" r="3" fill="#ff8a80" opacity=".7"/><circle cx="98" cy="38" r="3" fill="#ff8a80" opacity=".7"/>
+        <path d="M83 40q5 4 10 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M59 22c-3-5-10-1-6 4l6 6 6-6c4-5-3-9-6-4z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="ringkas" aria-live="polite">
+      <div class="r-live"><b id="nLive">–</b><span>✅ Live / Selesai</span></div>
+      <div class="r-jalan"><b id="nJalan">–</b><span>🔄 Lagi jalan</span></div>
+      <div class="r-tunggu"><b id="nTunggu">–</b><span>⏳ Menunggu</span></div>
+    </div>
+  </header>
+
+  <div class="bar-atas">
+    <span class="sisa" id="info" role="status">Memuat data…</span>
+    <button class="muat" id="muat" type="button">Muat ulang</button>
+  </div>
+  <div class="saring" id="saring" role="group" aria-label="Saring status">
+    <button type="button" data-f="semua" aria-pressed="true">Semua</button>
+    <button type="button" data-f="live" aria-pressed="false">✅ Live / Selesai</button>
+    <button type="button" data-f="jalan" aria-pressed="false">🔄 Lagi jalan</button>
+    <button type="button" data-f="menunggu" aria-pressed="false">⏳ Menunggu</button>
+  </div>
+
+  <main class="grid" id="grid"><div class="pesan">Memuat data…</div></main>
+
+  <footer>Data dari <code>status-kerja.json</code> · diperbarui otomatis tiap 60 detik · <a href="/">4ever.ai.id</a></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const JEDA = 60000;
+  const STATUS = {
+    live: { label: '✅ LIVE', grup: 'live' },
+    selesai: { label: '✅ SELESAI', grup: 'live' },
+    jalan: { label: '🔄 LAGI JALAN', grup: 'jalan' },
+    menunggu: { label: '⏳ MENUNGGU', grup: 'menunggu' }
+  };
+  const ALIAS = { 'lagi jalan': 'jalan', belum: 'menunggu', done: 'selesai' };
+  const grid = document.getElementById('grid');
+  const info = document.getElementById('info');
+  let data = null, saring = 'semua', terakhirMuat = 0, sedangMuat = false, galat = false;
+
+  function el(tag, cls, teks) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (teks != null) e.textContent = teks;
+    return e;
+  }
+  function kunciStatus(s) {
+    const k = String(s || '').trim().toLowerCase();
+    return STATUS[k] ? k : (ALIAS[k] || 'menunggu');
+  }
+  // Only same-site relative paths and https links are rendered; anything else is dropped.
+  function urlAman(u) {
+    if (typeof u !== 'string' || !u.trim()) return null;
+    try {
+      const x = new URL(u, location.href);
+      return x.protocol === 'https:' || x.origin === location.origin ? x.href : null;
+    } catch (e) { return null; }
+  }
+  function waktu(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d)) return '';
+    return d.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+  }
+  function lalu(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d)) return '';
+    const m = Math.floor((Date.now() - d.getTime()) / 60000);
+    if (m < 1) return 'baru saja';
+    if (m < 60) return m + ' menit lalu';
+    if (m < 1440) return Math.floor(m / 60) + ' jam lalu';
+    return Math.floor(m / 1440) + ' hari lalu';
+  }
+
+  function kartu(it) {
+    const st = kunciStatus(it.status);
+    const k = el('article', 'kartu s-' + st);
+    const atas = el('div', 'atas');
+    atas.append(el('h2', null, it.nama || 'Tanpa nama'), el('span', 'badge', STATUS[st].label));
+    k.append(atas);
+
+    const p = Number(it.progress);
+    const adaAngka = it.progress != null && it.progress !== '' && isFinite(p);
+    const prog = el('div', 'prog');
+    const trek = el('div', 'trek');
+    const isi = el('div', 'isi');
+    trek.setAttribute('role', 'progressbar');
+    trek.setAttribute('aria-label', 'Progress ' + (it.nama || ''));
+    if (adaAngka) {
+      const v = Math.max(0, Math.min(100, Math.round(p)));
+      isi.style.width = v + '%';
+      trek.setAttribute('aria-valuemin', '0');
+      trek.setAttribute('aria-valuemax', '100');
+      trek.setAttribute('aria-valuenow', String(v));
+      prog.append(trek, el('span', 'persen', v + '%'));
+    } else {
+      isi.classList.add('tanpa-angka');
+      trek.setAttribute('aria-valuetext', 'belum ada angka');
+      prog.append(trek, el('span', 'persen', '—'));
+    }
+    trek.append(isi);
+    k.append(prog);
+
+    if (it.deskripsi) k.append(el('p', 'desk', it.deskripsi));
+
+    const bawah = el('div', 'bawah');
+    (Array.isArray(it.links) ? it.links : []).forEach(function (l) {
+      const u = urlAman(l && l.url);
+      if (!u) return;
+      const a = el('a', null, (l.label || 'Buka') + ' ↗');
+      a.href = u;
+      a.rel = 'noopener';
+      bawah.append(a);
+    });
+    const w = waktu(it.diupdate);
+    if (w) {
+      const t = el('span', 'waktu', 'Diupdate ' + w + ' · ' + lalu(it.diupdate));
+      bawah.append(t);
+    }
+    if (bawah.childNodes.length) k.append(bawah);
+    return k;
+  }
+
+  function render() {
+    if (!data) return;
+    const lini = Array.isArray(data.lini) ? data.lini.filter(function (x) { return x && typeof x === 'object'; }) : [];
+    const n = { live: 0, jalan: 0, menunggu: 0 };
+    lini.forEach(function (it) { n[STATUS[kunciStatus(it.status)].grup]++; });
+    document.getElementById('nLive').textContent = n.live;
+    document.getElementById('nJalan').textContent = n.jalan;
+    document.getElementById('nTunggu').textContent = n.menunggu;
+
+    const tampil = lini.filter(function (it) { return saring === 'semua' || STATUS[kunciStatus(it.status)].grup === saring; });
+    grid.replaceChildren();
+    if (!tampil.length) grid.append(el('div', 'pesan', lini.length ? 'Tidak ada lini kerja dengan status ini.' : 'Belum ada lini kerja.'));
+    else tampil.forEach(function (it) { grid.append(kartu(it)); });
+  }
+
+  function tulisInfo() {
+    if (!data) return;
+    const sisa = Math.max(0, Math.ceil((terakhirMuat + JEDA - Date.now()) / 1000));
+    const d = waktu(data.diperbarui);
+    info.textContent = (galat ? 'Gagal memuat data terbaru, menampilkan data terakhir. ' : '') +
+      (d ? 'Data per ' + d + ' · ' : '') + 'cek lagi ' + sisa + ' dtk';
+  }
+
+  async function muat() {
+    if (sedangMuat) return;
+    sedangMuat = true;
+    try {
+      const r = await fetch('status-kerja.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (!j || !Array.isArray(j.lini)) throw new Error('format');
+      // An unchanged refresh must not rebuild the cards under a focused link.
+      const sama = data && JSON.stringify(j) === JSON.stringify(data);
+      data = j; galat = false;
+      if (!(sama && grid.contains(document.activeElement))) render();
+    } catch (e) {
+      galat = true;
+      if (!data) {
+        grid.replaceChildren(el('div', 'pesan galat', 'Data belum bisa dimuat. Cek koneksi, nanti dicoba lagi otomatis.'));
+        info.textContent = 'Gagal memuat data.';
+      }
+    } finally {
+      terakhirMuat = Date.now();
+      sedangMuat = false;
+      tulisInfo();
+    }
+  }
+
+  document.getElementById('muat').addEventListener('click', muat);
+  document.getElementById('saring').addEventListener('click', function (ev) {
+    const b = ev.target.closest('button[data-f]');
+    if (!b) return;
+    saring = b.dataset.f;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    render();
+  });
+  setInterval(function () {
+    if (document.hidden) return;
+    if (Date.now() - terakhirMuat >= JEDA) muat(); else tulisInfo();
+  }, 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Date.now() - terakhirMuat >= JEDA) muat();
+  });
+  muat();
+})();
+</script>
+</body>
+</html>

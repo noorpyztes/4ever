@@ -1,0 +1,5 @@
+/* strip jam + cuaca untuk halaman yang belum memakai site-demo.css */
+.ed-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; box-sizing: border-box; width: 100%;
+  padding: 9px clamp(16px, 4vw, 40px); background: #f4f3ef; color: #111110; border-bottom: 1px solid rgba(17, 17, 16, .15);
+  font: 500 11px/1.45 ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ed-strip [data-wx] { color: #5f5e5a; overflow-wrap: anywhere; }

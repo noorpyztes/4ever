@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO RGB v4 — 4ever.ai.id (Transparan / Kaca)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #1c1c2e;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Gradasi RGB terang yang mengalir — jadi "dinding" di balik kaca transparan */
+    background: linear-gradient(125deg, #bfe9ff, #e3d4ff, #ffd3e8, #c8f0ff, #e8ccff, #ffc9de);
+    background-size: 400% 400%;
+    animation: flowbg 18s ease infinite;
+    background-attachment: fixed;
+  }
+  @keyframes flowbg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  /* Orbs warna blur biar gradasi makin nyatu */
+  .orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: .55; pointer-events: none; z-index: 0; }
+  .orb.o1 { width: 380px; height: 380px; background: #00c6ff; top: -100px; left: -80px; animation: drift1 16s ease-in-out infinite alternate; }
+  .orb.o2 { width: 340px; height: 340px; background: #ff2e93; top: 40%; right: -120px; animation: drift2 20s ease-in-out infinite alternate; }
+  .orb.o3 { width: 320px; height: 320px; background: #7b2ff7; bottom: -120px; left: 28%; animation: drift1 24s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(50px, 30px) scale(1.12); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.08); } to { transform: translate(-60px, -25px) scale(.95); } }
+  .demo-badge {
+    position: relative; z-index: 2;
+    text-align: center; padding: 9px;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93, #7b2ff7, #00c6ff);
+    background-size: 300% 100%;
+    animation: rgbmove 6s linear infinite;
+    color: #fff; font-weight: 800; letter-spacing: 2px; font-size: 13px;
+  }
+  @keyframes rgbmove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  header { position: relative; z-index: 1; text-align: center; padding: 52px 16px 30px; }
+  .logo {
+    font-size: 60px; font-weight: 900; letter-spacing: 5px; line-height: 1;
+    background: linear-gradient(90deg, #0090ff, #7b2ff7, #ff2e93, #0090ff);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rgbmove 5s linear infinite;
+    filter: drop-shadow(0 2px 14px rgba(123,47,247,.35));
+  }
+  header p { color: #44445e; margin: 12px auto 0; font-size: 15px; max-width: 480px; line-height: 1.6; }
+  .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
+  h2 {
+    margin: 38px 0 14px; font-size: 21px;
+    background: linear-gradient(90deg, #0090ff, #7b2ff7, #ff2e93);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .grad-line { height: 3px; border: 0; border-radius: 3px; margin: 0 0 18px;
+    background: linear-gradient(90deg, transparent, #00c6ff, #7b2ff7, #ff2e93, transparent); }
+  /* KACA TRANSPARAN — gradasi halaman tembus lewat kartu */
+  .glass {
+    background: rgba(255,255,255,.45);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,.65);
+    box-shadow: 0 8px 30px rgba(123,47,247,.16), inset 0 1px 0 rgba(255,255,255,.8);
+    border-radius: 20px;
+    transition: transform .25s, box-shadow .25s, background .25s;
+  }
+  .glass:hover { transform: translateY(-4px); background: rgba(255,255,255,.6); box-shadow: 0 16px 38px rgba(123,47,247,.28), inset 0 1px 0 rgba(255,255,255,.9); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .card { padding: 20px 14px; text-align: center; cursor: pointer; position: relative; overflow: hidden; }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93);
+  }
+  .card .paket { font-size: 12px; color: #5a5a78; letter-spacing: 2px; font-weight: 700; }
+  .card .harga {
+    font-size: 27px; font-weight: 900; margin: 10px 0 4px;
+    background: linear-gradient(90deg, #0090ff, #7b2ff7, #ff2e93);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .card .per { font-size: 12px; color: #6a6a8a; }
+  .card .picked { display: none; margin-top: 10px; font-size: 12px; font-weight: 800; color: #0a9d4e; }
+  .card.selected {
+    background: rgba(255,255,255,.65);
+    box-shadow: 0 0 0 2px #ff2e93, 0 0 32px rgba(255,46,147,.4), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .card.selected .picked { display: block; }
+  .card.featured::after {
+    content: "⭐ PALING HEMAT"; position: absolute; top: 10px; right: -34px; transform: rotate(38deg);
+    font-size: 9px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+    padding: 4px 40px; color: #fff;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93);
+  }
+  .btn {
+    display: inline-block; margin-top: 14px; padding: 11px 26px; border-radius: 999px;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93);
+    background-size: 250% 100%; color: #fff; font-weight: 800; font-size: 14px;
+    text-decoration: none; border: 0; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,46,147,.4);
+    transition: background-position .5s, transform .2s, box-shadow .2s;
+  }
+  .btn:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(123,47,247,.5); }
+  .btn.ghost {
+    background: rgba(255,255,255,.5); color: #7b2ff7;
+    border: 1.5px solid rgba(255,255,255,.8);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 16px rgba(123,47,247,.15);
+  }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .tile { padding: 22px; position: relative; overflow: hidden; }
+  .tile::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93);
+  }
+  .tile b { font-size: 17px; color: #1c1c2e; }
+  .tile span { display: block; color: #44445e; font-size: 13px; margin-top: 7px; line-height: 1.6; }
+  .tile .tag {
+    display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .5px;
+    padding: 5px 12px; border-radius: 999px; color: #fff;
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff2e93);
+  }
+  .price { color: #ff2e93; font-weight: 800; }
+  .marquee {
+    overflow: hidden; white-space: nowrap; margin: 34px -16px 0; padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,.6); border-bottom: 1px solid rgba(255,255,255,.6);
+    background: rgba(255,255,255,.35);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .marquee span {
+    display: inline-block; padding-left: 100%;
+    animation: scroll 22s linear infinite; font-weight: 700; letter-spacing: 1px; font-size: 14px;
+    background: linear-gradient(90deg, #0090ff, #7b2ff7, #ff2e93, #0090ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 28px 16px 36px; color: #55556e; font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,.6);
+  }
+  footer a { color: #ff2e93; text-decoration: none; }
+  .hint { text-align: center; color: #55556e; font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="demo-badge">✦ DEMO TEMA RGB v4 — TRANSPARAN / KACA ✦ (bukan tampilan asli situs)</div>
+<header>
+  <div class="logo">4EVER</div>
+  <p>Musik gratis, tools gratis, live TV, game &amp; promo Shopee — semuanya dalam satu tempat.</p>
+  <a class="btn" href="#">▶ Buka Musik Gratis</a>
+  &nbsp;<a class="btn ghost" href="#">🛍️ Katalog Promo</a>
+</header>
+<div class="wrap">
+  <h2>💎 Katalog Token Muse AI</h2>
+  <hr class="grad-line">
+  <div class="grid">
+    <div class="card glass" onclick="pilih(this)"><div class="paket">PAKET 1B</div><div class="harga">Rp3.000</div><div class="per">Rp3.000 / miliar token</div><div class="picked">✓ Dipilih</div></div>
+    <div class="card glass" onclick="pilih(this)"><div class="paket">PAKET 5B</div><div class="harga">Rp14.500</div><div class="per">Rp2.900 / miliar token</div><div class="picked">✓ Dipilih</div></div>
+    <div class="card glass" onclick="pilih(this)"><div class="paket">PAKET 15B</div><div class="harga">Rp43.500</div><div class="per">Rp2.900 / miliar token</div><div class="picked">✓ Dipilih</div></div>
+    <div class="card glass featured selected" onclick="pilih(this)"><div class="paket">PAKET 31B</div><div class="harga">Rp80.000</div><div class="per">Rp2.581 / miliar — paling hemat</div><div class="picked">✓ Dipilih</div></div>
+  </div>
+  <p class="hint">👆 Ketuk salah satu paket buat milih — border-nya nyala gradasi RGB.</p>
+
+  <div class="marquee"><span>🎵 MUSIK GRATIS &nbsp;•&nbsp; 📺 TV GRATIS &nbsp;•&nbsp; 🎮 GAME BERDUA &nbsp;•&nbsp; 🛍️ PROMO SHOPEE TIAP HARI &nbsp;•&nbsp; 🛠️ TOOLS GRATIS &nbsp;•&nbsp; 💎 TOKEN MUSE AI MULAI Rp3.000 &nbsp;•&nbsp; </span></div>
+
+  <h2>🛍️ Katalog Promo Shopee</h2>
+  <hr class="grad-line">
+  <div class="row">
+    <div class="tile glass"><b>Rak Sepatu Zigzag 3 Susun</b><span>Hemat tempat, bentuk Z — cuma <span class="price">Rp20.998</span>. Rating 4.87 ★ dari 1.500+ ulasan.</span><span class="tag">PROMO HARI INI</span></div>
+    <div class="tile glass"><b>Hijab Bergo Hamidah</b><span>Adem &amp; gampang dipakai — cuma <span class="price">Rp15.700</span>. Rating 4.81 ★ dari 84rb ulasan.</span><span class="tag">PALING LARIS</span></div>
+    <div class="tile glass"><b>Kaos Pria Distro Katun 24s</b><span>Mix brand, adem dipakai harian — cuma <span class="price">Rp25.000</span>.</span><span class="tag">DISKON 75%</span></div>
+  </div>
+
+  <h2>🎵 Musik Gratis — Tanpa Langganan</h2>
+  <hr class="grad-line">
+  <div class="row">
+    <div class="tile glass"><b>1.176 Lagu Original</b><span>Putar lagu full + bikin playlist, kayak Spotify. K-pop, hip-hop, Jawa, barat — semua original.</span></div>
+    <div class="tile glass"><b>📺 TV Gratis</b><span>Nonton live TV Indonesia resmi: Kompas, Metro, TVOne, Indosiar, SCTV, RCTI+, Trans7.</span></div>
+    <div class="tile glass"><b>🎮 Game Berdua 💙</b><span>17 game gratis buat dimainin bareng pasangan — ular tangga, tic tac toe, kuis, snake, 2048.</span></div>
+  </div>
+
+  <h2>🛠️ Tools Gratis</h2>
+  <hr class="grad-line">
+  <div class="row">
+    <div class="tile glass"><b>Email Generator</b><span>Bikin alamat email @netplix.my.id sekali pakai — nama acak / kata acak / custom.</span></div>
+    <div class="tile glass"><b>13 Tools Lainnya</b><span>Fancy text, caption &amp; hashtag, jadwal sholat, cuaca, kompres foto, QR code, kalkulator diskon &amp; komisi, dan banyak lagi.</span></div>
+  </div>
+</div>
+<footer>
+  © 2026 4ever.ai.id — dibuat dengan 💙 oleh Muhammad Nur Afis Siswanto, Tegal.<br>
+  <a href="https://4ever.ai.id/">← Balik ke situs asli</a> &nbsp;•&nbsp; Ini cuma demo tema RGB v4, belum diterapkan ke situs.
+</footer>
+<script>
+  function pilih(el) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+</script>
+</body>
+</html>

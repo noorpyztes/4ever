@@ -1,0 +1,15 @@
+name = "visitor-counter"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+[vars]
+ALLOWED_ORIGINS = "https://4ever.ai.id,https://www.4ever.ai.id"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "VisitorCounter"
+
+# SQLite-backed Durable Object: tersedia di paket Workers Free
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VisitorCounter"]

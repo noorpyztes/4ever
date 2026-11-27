@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6449037107513086" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Generator — 4ever.ai.id</title>
+<link rel="canonical" href="https://4ever.ai.id/email-generator.html">
+<meta name="description" content="Buat email sekali pakai gratis @netplix.my.id dan alias Gmail — tanpa daftar, langsung pakai.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    background: #ffffff;
+    color: #222; min-height: 100vh; text-align: center;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 44px 20px 40px; }
+  h1 { color: #1a1a1a; font-size: 1.5rem; }
+  .sub { color: #e53935; letter-spacing: 2px; font-size: .8rem; margin-top: 6px; }
+  .desc { color: #777; font-size: .92rem; line-height: 1.6; margin: 14px 4px 4px; }
+  .field {
+    width: 100%; padding: 13px 15px; border-radius: 11px; border: 1px solid #ccc;
+    background: #ffffff; color: #222; font-size: 1rem; font-family: inherit; margin-top: 10px;
+  }
+  .btn {
+    width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 11px; cursor: pointer;
+    background: linear-gradient(90deg, #43a047, #2e7d32); color: #fff;
+    font-size: 1.03rem; font-weight: bold; font-family: inherit;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: transparent; border: 1px solid #43a047; color: #2e7d32; }
+  label.lbl { color: #666; font-size: .85rem; display: block; margin-top: 14px; text-align: left; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > * { flex: 1; }
+  .mail-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 14px;
+    background: #ffffff; border: 1px solid #e0e0e0; border-radius: 10px; text-align: left;
+  }
+  .mail-row .addr { flex: 1; color: #1a1a1a; font-size: .97rem; word-break: break-all; }
+  .mini-btn {
+    border: 1px solid #43a047; background: transparent; color: #2e7d32; border-radius: 8px;
+    padding: 7px 12px; cursor: pointer; font-family: inherit; font-size: .85rem; white-space: nowrap;
+  }
+  .note {
+    margin-top: 22px; padding: 14px 16px; border: 1px solid #e0e0e0; border-radius: 12px;
+    background: #fafafa; color: #666; font-size: .85rem; line-height: 1.65; text-align: left;
+  }
+  .back { display: inline-block; margin-top: 26px; color: #2e7d32; text-decoration: none; }
+  .inbox-item {
+    margin-top: 10px; padding: 13px 15px; background: #ffffff; border: 1px solid #e0e0e0;
+    border-radius: 11px; text-align: left; cursor: pointer;
+  }
+  .inbox-item .sj { color: #1a1a1a; font-weight: bold; }
+  .inbox-item .fm { color: #777; font-size: .82rem; margin-top: 3px; word-break: break-all; }
+  .inbox-item .tm { color: #767676; font-size: .77rem; margin-top: 2px; }
+  #inList { max-height: 48vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  pre.mail-body { max-height: 42vh; overflow-y: auto; }
+  .kode-chip {
+    display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 8px;
+    background: #14260f; border: 1px solid #4caf50; color: #8be89b;
+    font-size: 1.12rem; font-weight: bold; letter-spacing: 3px;
+  }
+  pre.mail-body {
+    white-space: pre-wrap; word-break: break-word; color: #333; font-size: .9rem; line-height: 1.65;
+    background: #fafafa; border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px; margin-top: 12px; text-align: left;
+  }
+  footer { color: #767676; font-size: .78rem; padding: 22px 0 6px; }
+
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .topbar-in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .tb-logo { font-weight:900; font-size:1rem; letter-spacing:.02em; text-decoration:none; background-image:linear-gradient(90deg,#e53935,#f9a825,#43a047); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; flex:none; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:#e53935; }
+
+  /* --- Generator Alias Gmail (di bawah) --- */
+  #aliasSection h2.sec-title { color:#1a1a1a; font-size:1.22rem; }
+  #aliasSection .sec-sub { color:#777; font-size:.92rem; line-height:1.6; margin:8px 4px 4px; }
+  #aliasSection .card {
+    margin: 26px 0; padding: 20px 16px 20px 22px; border: 1px solid #e0e0e0; border-radius: 16px;
+    background: #ffffff; text-align: left; box-shadow: 0 4px 16px rgba(0,0,0,.05);
+    position: relative; overflow: hidden;
+  }
+  #aliasSection .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, #e53935, #f9a825 50%, #43a047); }
+  #aliasSection .card.kuning { background: #fffde7; border-color: #f9a825; box-shadow: 0 4px 16px rgba(249,168,37,.18); }
+  #aliasSection .card h2 { color: #1a1a1a; font-size: 1.12rem; margin-bottom: 6px; }
+  #aliasSection .card .d { color: #666; font-size: .87rem; line-height: 1.55; margin-bottom: 12px; }
+  #aliasSection label { color: #555; font-size: .85rem; }
+  #aliasSection .field:focus { outline: none; border-color: #e53935; box-shadow: 0 0 0 3px rgba(229,57,53,.12); }
+  #aliasSection .btn { background: #e53935; }
+  #aliasSection .btn.ghost { background: transparent; border: 1px solid #e53935; color: #e53935; }
+  #aliasSection .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #aliasSection .chip {
+    border: 1px solid #e0e0e0; background: #f5f5f5; color: #333; border-radius: 999px;
+    padding: 7px 13px; cursor: pointer; font-family: inherit; font-size: .85rem;
+  }
+  #aliasSection .chip.on { background: #e53935; border-color: #e53935; color: #fff; font-weight: bold; }
+  #aliasSection .row {
+    margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: #fafafa; border: 1px solid #e0e0e0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  #aliasSection .row .ft { flex: 1; font-size: .95rem; color: #222; word-break: break-all; }
+  #aliasSection .note { color: #666; font-size: .85rem; line-height: 1.6; margin-top: 12px; border: none; background: transparent; padding: 0; }
+  #aliasSection .note b { color: #d32f2f; }
+  #aliasSection #hasil { display: none; }
+  #aliasSection #hasil.show { display: block; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/ed-footer.css">
+<link rel="stylesheet" href="/assets/ed-strip.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+<div class="ed-strip"><span data-clock>—</span><span data-wx aria-live="polite">Memuat cuaca…</span></div>
+
+
+<div class="wrap">
+  <h1><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4.5 7.6L12 13l7.5-5.4"/></svg> Email Generator</h1>
+  <div class="sub">DOMAIN SENDIRI — 4EVER.AI.ID</div>
+  <p class="desc">Bikin alamat email pakai domain kamu sendiri. Pilih gaya alamatnya, pencet tombolnya — jadi! Tinggal copy.</p>
+
+  <div style="margin-top:26px;border-bottom:1px solid #333;padding-bottom:26px;">
+    <h2 style="color:#1a1a1a;font-size:1.22rem;"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><path d="M4 13.8l2.1-6.9A1.9 1.9 0 0 1 7.9 5.5h8.2a1.9 1.9 0 0 1 1.8 1.4L20 13.8v4.4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13.8h4.6l1.2 2.2h4.4l1.2-2.2H20"/></svg> Inbox — Email &amp; Kode Masuk</h2>
+    <p class="desc">inbox ini cuma nampilin email buat <b>alamat yang kamu pantau</b> — jadi selalu fresh, nggak ada kode numpuk punya siapa-siapa. email tersimpan 3 hari.</p>
+    <div id="inBox">
+      <button class="btn ghost" id="inRefresh"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><path d="M20 12a8 8 0 1 1-2.5-5.9"/><path d="M20 3.5V8h-4.5"/></svg> Muat Ulang</button>
+      <input class="field" id="inFilter" type="text" placeholder="alamat yang dipantau (keisi otomatis pas generate)">
+      <div id="inList"></div>
+      <div id="inDetail"></div>
+    </div>
+  </div>
+
+  <label class="lbl">Domain email (terkunci <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/><circle cx="12" cy="14.8" r="1.25" fill="currentColor" stroke="none"/></svg>):</label>
+  <div class="field" style="color:#2e7d32;font-weight:bold;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4.5 7.6L12 13l7.5-5.4"/></svg> @netplix.my.id</div>
+
+  <label class="lbl">Gaya alamat:</label>
+  <select class="field" id="modeIn">
+    <option value="nama">Nama orang (mis. budi.santoso82)</option>
+    <option value="kata">Kata acak (mis. kopi.senja417)</option>
+    <option value="custom">Kata saya sendiri + angka acak</option>
+  </select>
+
+  <div id="customBox" style="display:none">
+    <label class="lbl">Kata kamu (tanpa spasi):</label>
+    <input class="field" id="customIn" type="text" placeholder="contoh: afisganteng">
+  </div>
+
+  <label class="lbl">Jumlah alamat:</label>
+  <select class="field" id="qtyIn">
+    <option value="1">1 alamat</option>
+    <option value="5" selected>5 alamat</option>
+    <option value="10">10 alamat</option>
+    <option value="20">20 alamat</option>
+  </select>
+
+  <button class="btn" id="genBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4.5 7.6L12 13l7.5-5.4"/></svg> Buat Email</button>
+  <div id="results"></div>
+  <button class="btn ghost" id="copyAllBtn" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><path d="M9 4.8H7.2A1.7 1.7 0 0 0 5.5 6.5v12A1.7 1.7 0 0 0 7.2 20.2h9.6a1.7 1.7 0 0 0 1.7-1.7v-12A1.7 1.7 0 0 0 16.8 4.8H15"/><rect x="8.8" y="2.8" width="6.4" height="4.6" rx="1.3"/></svg> Salin Semua</button>
+
+  <div class="note">
+    ℹ️ <b style="color:#ddd">Catatan:</b> generator ini bikin <i>alamatnya</i>. Biar email yang masuk ke alamat-alamat itu beneran bisa kamu terima, domainnya perlu dipasang <b style="color:#ddd">email routing (catch-all)</b> — misalnya pakai Cloudflare Email Routing (gratis), nanti semua email ke *@netplix.my.id diteruskan ke email pribadi kamu.
+  </div>
+
+  <div id="aliasSection" style="margin-top:34px;border-top:1px solid #e0e0e0;padding-top:26px;">
+    <h2 class="sec-title">Generator Alias Gmail</h2>
+    <p class="sec-sub">Bikin alamat namamu+tag@gmail.com buat daftar di tiap situs — semua email tetap masuk ke inbox Gmail yang sama.</p>
+
+    <div class="card">
+      <h2>1. Nama Gmail-mu</h2>
+      <div class="d">Tulis nama sebelum @gmail.com. Kalau kepaste alamat lengkap pun tetap jalan, bagian @gmail.com-nya dibuang otomatis.</div>
+      <label for="nama">Nama Gmail</label>
+      <input class="field" id="nama" type="text" placeholder="misal: noorpyz" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="card">
+      <h2>2. Pilih tag-nya</h2>
+      <div class="d">Ketuk tag buat milih / batalin. Tag sendiri bisa ditambah di bawah.</div>
+      <div class="chips" id="chips"></div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <input class="field" id="tagbaru" type="text" placeholder="tag sendiri, misal: tokped" style="margin-top:0;" autocomplete="off" spellcheck="false">
+        <button class="btn ghost" id="tambahtag" style="width:auto; margin-top:0; padding:12px 18px;">Tambah</button>
+      </div>
+      <button class="btn" id="buat">Buat Alamatnya</button>
+    </div>
+
+    <div class="card" id="hasil">
+      <h2>3. Alamat alias-mu</h2>
+      <div class="d">Semua alamat ini masuk ke inbox Gmail yang sama. Tinggal salin yang mau dipakai buat daftar.</div>
+      <div id="daftar"></div>
+      <button class="btn ghost" id="salinsemua">Salin Semua</button>
+      <div class="note" id="pesan"></div>
+    </div>
+
+    <div class="card kuning">
+      <h2>Jujur dulu biar nggak salah paham</h2>
+      <div class="note">
+        <b>Ini bukan akun Gmail baru.</b> Akun Gmail cuma bisa dibuat lewat Google sendiri, pakai verifikasi HP. Yang dibuat halaman ini adalah <b>alias</b>: alamat <i>namamu+tag@gmail.com</i> yang resmi dari Gmail, dan semua emailnya tetap masuk ke inbox-mu yang sama.<br><br>
+        Kebanyakan situs menganggap tiap alias sebagai email beda, jadi cocok buat misahin daftar per situs. Catatan jujurnya: <b>sebagian kecil situs menolak alamat ber-tanda +</b> — kalau ditolak, pakai alamat netplix.my.id-mu saja.<br><br>
+        Halaman ini jalan 100% di browser, tanpa server, dan tidak mengirim namamu ke mana-mana.
+      </div>
+    </div>
+  </div>
+
+  <a class="back" href="https://4ever.ai.id/">← kembali ke halaman utama</a>
+  <footer class="ed-foot">
+    <p class="f-mono f-mute f-label">[ Mampir lagi ]</p>
+    <p class="f-cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="f-cols">
+      <div><p class="f-mono f-mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="f-legal f-mono f-mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const FIRST = ['budi','agus','joko','slamet','bambang','dedi','eko','rudi','andi','fajar','rizky','dimas','putri','sari','dewi','rina','ayu','fitri','nur','indah','wulan','ratna','bima','galih','ilham','yusuf','ahmad','sinta','maya','laras'];
+const LAST = ['santoso','saputra','wijaya','pratama','nugroho','hidayat','firmansyah','setiawan','rahmawati','lestari','anggraini','puspita','handoko','kusuma','permana','hakim','maulana','ramadhan','siregar','nasution'];
+const WORDS_A = ['kopi','senja','bulan','bintang','langit','hujan','pelangi','samudra','angin','cahaya','fajar','malam','biru','emas','santai','happy','super','mega','pro','oke'];
+const WORDS_B = ['time','zone','life','story','house','land','city','dream','world','play','aja','banget','nih','dong','yuk','gas','mantap','keren','asyik','selalu'];
+
+function rnd(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function pick(arr) { return arr[rnd(arr.length)]; }
+function num(max) { return rnd(max); }
+function clean(x) { return (x || '').toLowerCase().replace(/[^a-z0-9._-]/g, ''); }
+
+function makeOne(mode) {
+  if (mode === 'nama') {
+    const f = pick(FIRST), l = pick(LAST);
+    const style = rnd(4);
+    let local;
+    if (style === 0) local = f + '.' + l + (rnd(3) ? num(99) : '');
+    else if (style === 1) local = f + l + num(999);
+    else if (style === 2) local = f + '_' + l;
+    else local = f + '.' + l.charAt(0) + num(9);
+    return local;
+  }
+  if (mode === 'kata') {
+    return pick(WORDS_A) + '.' + pick(WORDS_B) + (rnd(2) ? num(999) : '');
+  }
+  const base = clean(document.getElementById('customIn').value) || 'email';
+  return base + num(9999);
+}
+
+let current = [];
+document.getElementById('modeIn').addEventListener('change', e => {
+  document.getElementById('customBox').style.display = e.target.value === 'custom' ? 'block' : 'none';
+});
+
+const CLIP_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-3px"><path d="M9 4.8H7.2A1.7 1.7 0 0 0 5.5 6.5v12A1.7 1.7 0 0 0 7.2 20.2h9.6a1.7 1.7 0 0 0 1.7-1.7v-12A1.7 1.7 0 0 0 16.8 4.8H15"/><rect x="8.8" y="2.8" width="6.4" height="4.6" rx="1.3"/></svg>';
+const TRASH_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-3px"><path d="M4.5 6.5h15"/><path d="M9 6V4.8A1.3 1.3 0 0 1 10.3 3.5h3.4A1.3 1.3 0 0 1 15 4.8V6"/><path d="M6.5 6.5l1 12.7A1.8 1.8 0 0 0 9.3 20.7h5.4a1.8 1.8 0 0 0 1.8-1.5l1-12.7"/><path d="M10 10.5v6M14 10.5v6"/></svg>';
+function copyText(t, btn) {
+  const done = () => { if (btn) { const o = btn.innerHTML; btn.innerHTML = '✅'; setTimeout(() => btn.innerHTML = o, 1400); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+  else {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done();
+  }
+}
+
+document.getElementById('genBtn').onclick = () => {
+  const dom = 'netplix.my.id';
+  const mode = document.getElementById('modeIn').value;
+  const qty = +document.getElementById('qtyIn').value;
+  const box = document.getElementById('results');
+  box.innerHTML = '';
+  current = [];
+  const seen = new Set();
+  for (let i = 0; i < qty; i++) {
+    let addr, guard = 0;
+    do { addr = makeOne(mode) + '@' + dom; guard++; } while (seen.has(addr) && guard < 30);
+    seen.add(addr); current.push(addr);
+    const row = document.createElement('div'); row.className = 'mail-row';
+    const span = document.createElement('span'); span.className = 'addr'; span.textContent = addr;
+    const b = document.createElement('button'); b.className = 'mini-btn'; b.innerHTML = CLIP_SVG + ' Salin';
+    b.onclick = () => copyText(addr, b);
+    row.appendChild(span); row.appendChild(b); box.appendChild(row);
+  }
+  document.getElementById('copyAllBtn').style.display = 'block';
+  if (!window.__autoGen) setWatchAddr(current[0]);
+};
+document.getElementById('copyAllBtn').onclick = e => copyText(current.join('\n'), e.target);
+window.__autoGen = true;
+document.getElementById('genBtn').click();
+window.__autoGen = false;
+
+// ---------- inbox (via Worker API, tanpa sandi) ----------
+const WAPI = 'https://netplix-inbox.instayul01.workers.dev';
+function wapi(path) {
+  return fetch(WAPI + path).then(r => r.json());
+}
+function fmtT(t) {
+  try { return new Date(t).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
+  catch (e) { return ''; }
+}
+function escH(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+let LAST_ITEMS = [];
+// Alamat polos dari header To — "Nama <a@b.id>" -> "a@b.id" (huruf kecil)
+function bareAddr(s) {
+  const m = String(s || '').match(/<([^<>@\s]+@[^<>@\s]+)>/);
+  return (m ? m[1] : String(s || '')).toLowerCase().trim();
+}
+// Teks bersih dari isi email mentah: buang header + tag HTML + decode quoted-printable
+function cleanText(raw) {
+  try {
+    const parts = String(raw || '').split(/\r?\n\r?\n/);
+    let t = parts.length > 1 ? parts.slice(1).join('\n') : String(raw || '');
+    t = t.replace(/=\r?\n/g, '');
+    const bytes = [];
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '=' && /^[0-9A-Fa-f]{2}$/.test(t.slice(i + 1, i + 3))) {
+        bytes.push(parseInt(t.slice(i + 1, i + 3), 16));
+        i += 2;
+      } else {
+        const c = t.charCodeAt(i);
+        if (c < 128) bytes.push(c);
+        else { const enc = new TextEncoder().encode(t[i]); for (const b of enc) bytes.push(b); }
+      }
+    }
+    try { t = new TextDecoder('utf-8').decode(new Uint8Array(bytes)); } catch (e) {}
+    return t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  } catch (e) { return ''; }
+}
+// Cari kode verifikasi di sisi halaman — buat email LAMA yg kesimpen
+// waktu Worker masih versi lama (code-nya null di API). Pola sama kayak
+// Worker v4: frasa verifikasi di teks bersih, BUKAN angka polos.
+function extractCodeClient(raw, subject) {
+  try {
+    const sj = String(subject || '');
+    let m;
+    m = String(raw || '').match(/(\d{6})\s+is your Instagram code/i);
+    if (m) return m[1];
+    m = String(raw || '').match(/Instagram code[^0-9]{0,20}(\d{6})/i);
+    if (m) return m[1];
+    m = sj.match(/(?:kode|code|otp|verifikasi|verification|pin)[^0-9]{0,30}(\d{4,8})/i);
+    if (m) return m[1];
+    m = sj.match(/(\d{5,6})/);
+    if (m) return m[1];
+    const t = cleanText(raw);
+    m = t.match(/(?:verification code|confirmation code|kode verifikasi|kode konfirmasi|kode aktivasi|activation code|your code|kode anda|one-time passcode|one time code|security code|kode keamanan|code to confirm|code to verify|\botp\b)[^0-9]{0,60}(\d{4,8})/i);
+    if (m) return m[1];
+  } catch (e) {}
+  return null;
+}
+function loadInbox() {
+  wapi('/api/list').then(d => {
+    LAST_ITEMS = d.items || [];
+    renderInbox();
+  }).catch(e => {
+    document.getElementById('inList').innerHTML = '<p style="color:#ff8f8f;margin-top:14px;">inbox belum tersambung — pastiin Worker udah di-deploy versi terbaru.</p>';
+  });
+}
+function renderInbox() {
+  const box = document.getElementById('inList');
+  document.getElementById('inDetail').innerHTML = '';
+  const q = (document.getElementById('inFilter').value || '').toLowerCase().trim();
+  if (!q) {
+    box.innerHTML = '<p style="color:#777;margin-top:26px;line-height:1.7;"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#e53935;vertical-align:-4px;flex:none"><path d="M4 13.8l2.1-6.9A1.9 1.9 0 0 1 7.9 5.5h8.2a1.9 1.9 0 0 1 1.8 1.4L20 13.8v4.4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13.8h4.6l1.2 2.2h4.4l1.2-2.2H20"/></svg><br>inbox kamu masih fresh.<br>generate alamat di bawah — kode buat alamat itu tampil di sini, cuma punya kamu.</p>';
+    return;
+  }
+  const cocok = LAST_ITEMS.filter(m => bareAddr(m.to) === q);
+  if (!cocok.length) {
+    box.innerHTML = '<p style="color:#888;margin-top:22px;line-height:1.7;">belum ada email masuk buat alamat itu...<br>kalau abis daftar, tunggu bentar terus tap Muat Ulang.</p>';
+    return;
+  }
+  box.innerHTML = '';
+  cocok.slice(0, 10).forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'inbox-item';
+    const code = m.code || extractCodeClient(m.body || '', m.subject);
+    div.innerHTML = '<div class="sj">' + escH(m.subject) + '</div>' +
+      '<div class="fm">dari: ' + escH(m.from) + '<br>ke: ' + escH(m.to) + '</div>' +
+      '<div class="tm">' + fmtT(m.time) + '</div>' +
+      (code ? '<span class="kode-chip">' + escH(code) + '</span>' : '');
+    div.onclick = () => openInboxMail(m.id);
+    box.appendChild(div);
+  });
+  if (cocok.length > 10) {
+    const note = document.createElement('p');
+    note.style.cssText = 'color:#777;font-size:.82rem;text-align:center;margin-top:10px;';
+    note.textContent = 'menampilkan 10 terbaru dari ' + cocok.length + ' email buat alamat ini — geser di dalam kotak buat lihat lainnya';
+    box.appendChild(note);
+  }
+}
+function openInboxMail(id) {
+  wapi('/api/read?id=' + encodeURIComponent(id)).then(m => {
+    const d = document.getElementById('inDetail');
+    const code = m.code || extractCodeClient(m.body || m.text || '', m.subject);
+    let html = '';
+    if (code) html += '<button class="btn" id="cpCode">' + CLIP_SVG + ' Salin Kode: ' + escH(code) + '</button>';
+    html += '<pre class="mail-body">' + escH(cleanText(m.body || m.text || '') || '(isi kosong)') + '</pre>';
+    html += '<button class="btn ghost" id="delMail">' + TRASH_SVG + ' Hapus email ini</button>';
+    d.innerHTML = html;
+    const cp = document.getElementById('cpCode');
+    if (cp) cp.onclick = () => copyText(code, cp);
+    document.getElementById('delMail').onclick = () => wapi('/api/delete?id=' + encodeURIComponent(id)).then(loadInbox);
+    d.scrollIntoView({ behavior: 'smooth' });
+  });
+}
+document.getElementById('inRefresh').onclick = loadInbox;
+document.getElementById('inFilter').addEventListener('input', e => {
+  localStorage.setItem('netplix_watch', e.target.value.trim());
+  renderInbox();
+});
+function setWatchAddr(addr) {
+  if (!addr) return;
+  document.getElementById('inFilter').value = addr;
+  localStorage.setItem('netplix_watch', addr);
+  loadInbox();
+}
+const savedWatch = localStorage.getItem('netplix_watch') || '';
+if (savedWatch) document.getElementById('inFilter').value = savedWatch;
+loadInbox();
+setInterval(loadInbox, 30000);
+</script>
+
+<script>
+// ---------- Generator Alias Gmail ----------
+  var PRESET = ['shopee','tiktok','youtube','facebook','instagram','belanja','promo','daftar','kerja','game'];
+  var aktif = {};
+  PRESET.forEach(function(t){ aktif[t] = true; });
+
+  var chipsEl = document.getElementById('chips');
+  function gambarChips(){
+    chipsEl.innerHTML = '';
+    Object.keys(aktif).forEach(function(t){
+      var b = document.createElement('button');
+      b.className = 'chip' + (aktif[t] ? ' on' : '');
+      b.textContent = '+' + t;
+      b.onclick = function(){ aktif[t] = !aktif[t]; gambarChips(); };
+      chipsEl.appendChild(b);
+    });
+  }
+  gambarChips();
+
+  function bersihNama(v){
+    v = (v || '').trim().toLowerCase();
+    v = v.replace(/@gmail\.com$/i, '').replace(/@.*$/, '');
+    v = v.replace(/[^a-z0-9._]/g, '');
+    return v;
+  }
+  function bersihTag(v){
+    v = (v || '').trim().toLowerCase().replace(/^\+/, '');
+    v = v.replace(/[^a-z0-9._-]/g, '');
+    return v;
+  }
+
+  document.getElementById('tambahtag').onclick = function(){
+    var t = bersihTag(document.getElementById('tagbaru').value);
+    if (t && !(t in aktif)) { aktif[t] = true; }
+    document.getElementById('tagbaru').value = '';
+    gambarChips();
+  };
+  document.getElementById('tagbaru').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('tambahtag').click(); }
+  });
+
+  function salin(teks, tombol){
+    function ok(){ var lama = tombol.textContent; tombol.textContent = 'Tersalin!'; setTimeout(function(){ tombol.textContent = lama; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(teks).then(ok).catch(function(){ ok(); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = teks; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); ok();
+    }
+  }
+
+  var daftarEl = document.getElementById('daftar');
+  var alamatJadi = [];
+  document.getElementById('buat').onclick = function(){
+    var nama = bersihNama(document.getElementById('nama').value);
+    document.getElementById('nama').value = nama;
+    var tags = Object.keys(aktif).filter(function(t){ return aktif[t]; });
+    if (!nama) { alert('Isi dulu nama Gmail-mu.'); return; }
+    if (!tags.length) { alert('Pilih minimal satu tag.'); return; }
+    alamatJadi = tags.map(function(t){ return nama + '+' + t + '@gmail.com'; });
+    daftarEl.innerHTML = '';
+    alamatJadi.forEach(function(a){
+      var r = document.createElement('div');
+      r.className = 'row';
+      var s = document.createElement('span'); s.className = 'ft'; s.textContent = a;
+      var b = document.createElement('button'); b.className = 'mini-btn'; b.textContent = 'Salin';
+      b.onclick = function(){ salin(a, b); };
+      r.appendChild(s); r.appendChild(b); daftarEl.appendChild(r);
+    });
+    document.getElementById('pesan').textContent = alamatJadi.length + ' alamat dibuat dari ' + nama + '@gmail.com — semuanya masuk ke inbox yang sama.';
+    document.getElementById('hasil').className = 'card show';
+    document.getElementById('hasil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  document.getElementById('salinsemua').onclick = function(){
+    if (alamatJadi.length) salin(alamatJadi.join('\n'), this);
+  };
+</script>
+<script src="/assets/ed-footer.js" defer></script>
+<script src="/assets/site-demo.js" defer></script>
+</body>
+</html>

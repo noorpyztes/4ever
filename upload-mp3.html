@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="https://4ever.ai.id/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Halaman 4ever.ai.id untuk meng-upload lagu MP3 ke player 4ever Musik.">
+<title>Upload MP3 — 4ever.ai.id</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site-demo.css">
+<link rel="stylesheet" href="/assets/ed-footer.css">
+<style>
+  .up-form { display: grid; gap: 18px; margin-top: 28px; }
+  .up-drop { display: block; border: 1px dashed var(--ed-ink, #111110); padding: 28px 18px; text-align: center; cursor: pointer; }
+  .up-drop:focus-within { outline: 2px solid var(--ed-blue, #3b82f6); outline-offset: 3px; }
+  .up-drop b { display: block; font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
+  .up-drop small { display: block; margin-top: 6px; color: var(--ed-mute, #6b6a66); font-size: 13px; }
+  .up-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .up-lbl { display: block; font-family: var(--ed-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ed-mute, #6b6a66); margin-bottom: 6px; }
+  .up-in { width: 100%; box-sizing: border-box; border: 1px solid var(--ed-ink, #111110); background: transparent; color: inherit; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 0; }
+  .up-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ed-ink, #111110); }
+  .up-item { border-bottom: 1px solid var(--ed-rule, rgba(17,17,16,.15)); padding: 14px 0; display: grid; gap: 8px; }
+  .up-item .fn { font-family: var(--ed-mono, ui-monospace, monospace); font-size: 11px; color: var(--ed-mute, #6b6a66); overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 10px; }
+  .up-item .fn button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+  .up-item .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .up-item .two { grid-template-columns: 1fr; } }
+  .up-bar { height: 4px; background: var(--ed-rule, rgba(17,17,16,.15)); overflow: hidden; }
+  .up-bar i { display: block; height: 100%; width: 0; background: var(--ed-ink, #111110); transition: width .2s; }
+  .up-st { font-size: 13px; color: var(--ed-mute, #6b6a66); }
+  .up-item.ok .up-st { color: #1d7a3e; }
+  .up-item.err .up-st { color: #c62828; }
+  .up-item.ok .up-bar i { background: #1d7a3e; }
+  .up-item.err .up-bar i { background: #c62828; }
+  .up-go { justify-self: start; border: 1px solid var(--ed-ink, #111110); background: var(--ed-ink, #111110); color: #fff; font-family: var(--ed-mono, ui-monospace, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 14px 22px; border-radius: 0; cursor: pointer; }
+  .up-go:disabled { opacity: .45; cursor: not-allowed; }
+  .up-msg { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+
+
+<div class="wrap">
+  <div class="ed-hero-top"><span class="br">Upload MP3</span><span class="ed-when"><span data-clock>—</span><span data-wx>Memuat cuaca…</span></span></div>
+  <h1>Upload Lagu</h1>
+  <p>Halaman untuk memasukkan lagu MP3 ke player 4ever Musik, khusus lagu yang tidak ada di sumber gratis. Lagu yang berhasil di-upload langsung muncul di section <b>Upload</b> di halaman <a href="https://4ever.ai.id/musik.html">Musik</a>.</p>
+
+  <form class="up-form" id="upForm" novalidate>
+    <label class="up-drop" for="upFiles">
+      <b>Pilih file MP3</b>
+      <small>Bisa banyak sekaligus · hanya .mp3 · maks 15 MB per file</small>
+      <input type="file" id="upFiles" accept=".mp3,audio/mpeg" multiple>
+    </label>
+    <p class="up-msg" id="upMsg" role="status" aria-live="polite"></p>
+    <ul class="up-list" id="upList" hidden></ul>
+    <button class="up-go" id="upGo" type="submit" disabled>Upload</button>
+  </form>
+
+  <h2>Catatan</h2>
+  <ul>
+    <li>Judul dan artis diisi otomatis dari nama file. Format <i>Artis - Judul.mp3</i> paling pas, dan keduanya tetap bisa diedit sebelum upload.</li>
+    <li>File di-upload satu per satu. Kalau ada yang gagal, sisanya tetap jalan dan yang gagal bisa di-upload ulang.</li>
+    <li>Upload hanya lagu yang boleh kamu sebarkan, karena file diputar publik dari player.</li>
+  </ul>
+  <div style="text-align:center;"><a class="back" href="https://4ever.ai.id/musik.html">← Kembali ke Musik</a></div>
+</div>
+
+  <a class="ed-live" href="https://4ever.ai.id/musik.html" aria-label="Dengerin musik gratis di 4ever.ai.id"><div class="track" aria-hidden="true"><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span><span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span></div></a>
+  <footer class="ed-foot">
+    <p class="f-mono f-mute f-label">[ Mampir lagi ]</p>
+    <p class="f-cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <div class="f-cols">
+      <div><p class="f-mono f-mute">Hiburan</p><ul>
+        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
+        <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
+        <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Baca &amp; belanja</p><ul>
+        <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
+        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
+        <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Situs</p><ul>
+        <li><a href="https://4ever.ai.id/tools.html">Tools gratis</a></li>
+        <li><a href="https://4ever.ai.id/profil.html">Profil</a></li>
+        <li><a href="https://4ever.ai.id/faq.html">FAQ</a></li>
+        <li><a href="https://4ever.ai.id/kontak.html">Kontak</a></li>
+      </ul></div>
+      <div><p class="f-mono f-mute">Legal</p><ul>
+        <li><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a></li>
+        <li><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li>
+        <li><a href="https://wa.me/6283895952782">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404 on-dark" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404 on-dark" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
+    <div class="f-legal f-mono f-mute">
+      <span>© 2026 4ever.ai.id — dibuat dengan 💙</span>
+      <span>Cuaca memakai lokasi GPS (dibulatkan ±100 m, hanya jika kamu mengizinkan; kalau tidak, ditampilkan cuaca Tegal) yang dikirim ke Open-Meteo &amp; OpenStreetMap Nominatim — hanya tersimpan di browsermu, tidak oleh 4ever.ai.id.</span>
+      <span>Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</span>
+    </div>
+  </footer>
+</div>
+<script>
+/* URL endpoint POST /upload Worker upload-mp3. DIISI ADMIN setelah deploy
+   (lihat upload-mp3/README.md). */
+const UPLOAD_URL = 'https://upload-mp3.instayul01.workers.dev/upload';
+const MAX_BYTES = 15 * 1024 * 1024;
+const filesIn = document.getElementById('upFiles'), list = document.getElementById('upList'),
+  msg = document.getElementById('upMsg'), go = document.getElementById('upGo');
+let jobs = [], busy = false;
+function guess(name) {
+  let base = name.replace(/\.mp3$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const m = base.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  return m ? { artist: m[1].trim(), title: m[2].trim() } : { artist: '', title: base };
+}
+function readDuration(file) {
+  return new Promise(res => {
+    const a = new Audio(), u = URL.createObjectURL(file);
+    const done = d => { URL.revokeObjectURL(u); res(isFinite(d) ? Math.round(d) : 0); };
+    a.preload = 'metadata';
+    a.onloadedmetadata = () => done(a.duration);
+    a.onerror = () => done(0);
+    setTimeout(() => done(0), 8000);
+    a.src = u;
+  });
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function field(lbl, val, ph) {
+  const w = el('label'); w.appendChild(el('span', 'up-lbl', lbl));
+  const i = el('input', 'up-in'); i.value = val; i.placeholder = ph; i.maxLength = 120; w.appendChild(i);
+  return { w, i };
+}
+function refresh() {
+  const todo = jobs.filter(j => !j.done);
+  go.disabled = busy || !todo.length;
+  list.hidden = !jobs.length;
+}
+filesIn.addEventListener('change', () => {
+  const bad = [];
+  [...filesIn.files].forEach(f => {
+    if (!/\.mp3$/i.test(f.name)) { bad.push(f.name + ' (bukan .mp3)'); return; }
+    if (f.size > MAX_BYTES) { bad.push(f.name + ' (lebih dari 15 MB)'); return; }
+    if (jobs.some(j => j.file.name === f.name && j.file.size === f.size && !j.done)) return;
+    const g = guess(f.name), li = el('li', 'up-item');
+    const fn = el('div', 'fn'); fn.appendChild(el('span', '', f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB'));
+    const rm = el('button', '', 'hapus'); rm.type = 'button'; fn.appendChild(rm); li.appendChild(fn);
+    const two = el('div', 'two'), t = field('Judul', g.title, 'Judul lagu'), a = field('Artis', g.artist, 'Nama artis');
+    two.appendChild(t.w); two.appendChild(a.w); li.appendChild(two);
+    const bar = el('div', 'up-bar'), fill = el('i'); bar.appendChild(fill); li.appendChild(bar);
+    const st = el('div', 'up-st', 'Siap di-upload'); li.appendChild(st);
+    const job = { file: f, li, t: t.i, a: a.i, fill, st, rm, done: false, dur: readDuration(f) };
+    rm.onclick = () => { if (busy) return; jobs = jobs.filter(j => j !== job); li.remove(); refresh(); };
+    jobs.push(job); list.appendChild(li);
+  });
+  msg.textContent = bad.length ? 'Dilewati: ' + bad.join(', ') : '';
+  filesIn.value = '';
+  refresh();
+});
+function send(job, dur) {
+  return new Promise(resolve => {
+    const fd = new FormData();
+    fd.append('file', job.file, job.file.name);
+    fd.append('title', job.t.value.trim());
+    fd.append('artist', job.a.value.trim());
+    if (dur) fd.append('duration', String(dur));
+    const x = new XMLHttpRequest();
+    x.open('POST', UPLOAD_URL);
+    x.upload.onprogress = e => { if (e.lengthComputable) job.fill.style.width = Math.round(e.loaded / e.total * 95) + '%'; };
+    x.onload = () => { let r = null; try { r = JSON.parse(x.responseText); } catch (e) {} resolve({ status: x.status, r }); };
+    x.onerror = () => resolve({ status: 0, r: null });
+    x.ontimeout = () => resolve({ status: 0, r: null });
+    x.timeout = 10 * 60 * 1000;
+    x.send(fd);
+  });
+}
+document.getElementById('upForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  if (/DIISI-ADMIN/.test(UPLOAD_URL)) { msg.textContent = 'Worker upload belum diatur admin (UPLOAD_URL masih placeholder).'; return; }
+  const todo = jobs.filter(j => !j.done);
+  const empty = todo.find(j => !j.t.value.trim() || !j.a.value.trim());
+  if (empty) { msg.textContent = 'Judul dan artis wajib diisi untuk tiap lagu.'; (empty.t.value.trim() ? empty.a : empty.t).focus(); return; }
+  busy = true; refresh(); msg.textContent = 'Meng-upload ' + todo.length + ' lagu…';
+  let ok = 0;
+  for (const job of todo) {
+    job.li.classList.remove('err'); job.st.textContent = 'Meng-upload…'; job.fill.style.width = '2%';
+    job.t.disabled = job.a.disabled = true;
+    const { status, r } = await send(job, await job.dur);
+    if (status === 201 && r && r.ok) {
+      job.done = true; ok++;
+      job.li.classList.add('ok'); job.fill.style.width = '100%'; job.rm.hidden = true;
+      job.st.textContent = '✓ ' + r.song.title + ' — ' + r.song.artist + ' · sudah masuk player';
+    } else {
+      job.li.classList.add('err'); job.fill.style.width = '100%';
+      job.t.disabled = job.a.disabled = false;
+      job.st.textContent = 'Gagal: ' + ((r && r.error) || (status ? 'HTTP ' + status : 'koneksi terputus'));
+    }
+  }
+  busy = false; refresh();
+  msg.textContent = ok + ' dari ' + todo.length + ' lagu berhasil di-upload.';
+});
+</script>
+<script src="/assets/site-demo.js" defer></script>
+<script src="/assets/ed-footer.js" defer></script>
+</body>
+</html>

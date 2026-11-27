@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Berdua — Game Gratis Buat Pasangan | 4ever.ai.id</title>
+<link rel="canonical" href="https://4ever.ai.id/game-hub-afis-dita.html">
+<meta name="description" content="Main game berdua gratis di 4ever.ai.id — Snake, 2048, Tetris, Memory, dan 17 game seru lainnya.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; background: #ffffff; color: #222; padding-bottom: 40px; }
+  .banner { position: relative; text-align: center; padding: 28px 16px 20px; background: linear-gradient(180deg, #fdecea, #ffffff); }
+  .banner img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #e53935; box-shadow: 0 0 30px rgba(229,57,53,.25); }
+  .banner .hero-ico { width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 4px solid #e53935; box-shadow: 0 0 30px rgba(229,57,53,.25); background: linear-gradient(135deg, #e53935, #f9a825); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .banner h1 { margin: 14px 0 2px; font-size: 24px; }
+  .banner p { margin: 0; color: #666; font-size: 14px; }
+  .banner .names { display: flex; justify-content: center; gap: 16px; margin-top: 14px; }
+  .banner .names span { display: flex; align-items: center; gap: 8px; background: #f5f5f5; padding: 6px 12px 6px 6px; border-radius: 999px; font-size: 14px; }
+  .banner .names img { width: 30px; height: 30px; border: 2px solid #e53935; }
+  .filter { display: flex; justify-content: center; gap: 8px; padding: 16px 16px 4px; flex-wrap: wrap; max-width: 640px; margin: 0 auto; }
+  .filter button { font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid #ddd; background: #f5f5f5; cursor: pointer; font-weight: 700; color: #444; }
+  .filter button.on { background: #e53935; color: #fff; border-color: #e53935; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; max-width: 640px; margin: 0 auto; }
+  .card { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 16px; padding: 16px 12px; text-align: center; text-decoration: none; color: #1a1a1a; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .card:active { transform: scale(.97); }
+  .card .ico { font-size: 38px; }
+  .card h2 { font-size: 16px; margin: 8px 0 4px; }
+  .card p { font-size: 12.5px; color: #666; margin: 0 0 10px; line-height: 1.4; }
+  .card .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .tag.berdua { background: #fce4ec; color: #d81b60; }
+  .tag.arcade { background: #fff8e1; color: #f57f17; }
+  .tag.puzzle { background: #e8f5e9; color: #2e7d32; }
+  .card .btn { display: inline-block; background: #e53935; color: #fff; font-weight: 700; font-size: 13px; padding: 8px 18px; border-radius: 999px; }
+  .card.wide { grid-column: 1 / -1; }
+  .info { max-width: 560px; margin: 0 auto; padding: 0 16px; font-size: 13px; color: #666; line-height: 1.7; }
+  .info b { color: #1a1a1a; }
+  .info code { background: #fff8e1; padding: 1px 6px; border-radius: 6px; color: #8d6e00; font-size: 12px; }
+  .kosong { grid-column: 1 / -1; text-align: center; color: #888; font-size: 14px; padding: 24px 0; display: none; }
+
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid #eee; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+  .topbar-in { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:12px; padding:10px 16px; }
+  .tb-logo { font-weight:900; font-size:1rem; letter-spacing:.02em; text-decoration:none; background-image:linear-gradient(90deg,#e53935,#f9a825,#43a047); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; flex:none; }
+  .topbar nav { margin-left:auto; display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; }
+  .topbar nav::-webkit-scrollbar { display:none; }
+  .topbar nav a { color:#666; text-decoration:none; font-size:.83rem; font-weight:600; white-space:nowrap; }
+  .topbar nav a:hover { color:#111; }
+  .topbar nav a.on { color:#e53935; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4EVER</a>
+  <nav>
+    <a href="https://4ever.ai.id/">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html" class="on">Game</a>
+  </nav>
+</div></div>
+
+<div class="banner">
+  <div class="hero-ico">🎮</div>
+  <h1>Game Berdua 💙</h1>
+  <p>Main bareng pasanganmu, dari mana aja. 17 game — pilih gamenya!</p>
+</div>
+
+<div class="filter" id="filter">
+  <button data-cat="semua" class="on">🎮 Semua</button>
+  <button data-cat="berdua">👫 Berdua</button>
+  <button data-cat="arcade">🕹️ Arcade</button>
+  <button data-cat="puzzle">🧩 Puzzle</button>
+</div>
+
+<div class="grid" id="grid">
+  <!-- BERDUA -->
+  <a class="card" data-cat="berdua" href="game-ular-tangga.html">
+    <div class="ico">🐍🎲</div>
+    <h2>Ular Tangga</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Balapan sampai kotak 100. Awas tangga licin &amp; ular!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-tictactoe.html">
+    <div class="ico">❌⭕</div>
+    <h2>Tic Tac Toe</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Rebutan 3 sejajar. Cepat, seru, panas-panasan.</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-kuis-pasangan.html">
+    <div class="ico">💘</div>
+    <h2>Kuis Pasangan</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Seberapa kenal kamu? Jawab bareng, lihat skor kecocokannya.</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-tebak-kata.html">
+    <div class="ico">🔤</div>
+    <h2>Tebak Kata Duel</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Kata rahasia 5 huruf. Gantian nebak, siapa duluan dia menang.</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-balapan-motor.html">
+    <div class="ico">🏍️💥</div>
+    <h2>Balapan Motor</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Balapan 1500 m berdua. Pilih motor &amp; tempat, awas nabrak!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-connect4.html">
+    <div class="ico">🔴🟡</div>
+    <h2>Connect Four</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Jatuhkan koin bergantian. 4 sejajar menang!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="berdua" href="game-suit.html">
+    <div class="ico">✊</div>
+    <h2>Suit Batu Gunting Kertas</h2>
+    <span class="tag berdua">👫 Berdua</span>
+    <p>Suit vs komputer atau berdua. Siapa duluan sampai 5 menang!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <!-- ARCADE -->
+  <a class="card" data-cat="arcade" href="game-ular.html">
+    <div class="ico">🐍</div>
+    <h2>Ular</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Snake klasik. Makan apelnya, makin cepat makin seru!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="arcade" href="game-flappy.html">
+    <div class="ico">🐤</div>
+    <h2>Flappy</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Ketuk layar biar terbang. Lewati semua pipanya!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="arcade" href="game-breakout.html">
+    <div class="ico">🧱</div>
+    <h2>Breakout</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Pantulkan bola, hancurkan semua bata. 3 nyawa!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="arcade" href="game-whack.html">
+    <div class="ico">🔨</div>
+    <h2>Whack-a-Mole</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Pukul tikus tanahnya! 60 detik, seberapa banyak bisa?</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="arcade" href="game-tangkap-buah.html">
+    <div class="ico">🍎</div>
+    <h2>Tangkap Buah</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Geser keranjang, tangkap buah jatuh. Awas bom!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="arcade" href="game-tetris.html">
+    <div class="ico">🧩</div>
+    <h2>Tetris</h2>
+    <span class="tag arcade">🕹️ Arcade</span>
+    <p>Susun balok sampai baris penuh. Makin lama makin cepat!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <!-- PUZZLE -->
+  <a class="card" data-cat="puzzle" href="game-2048.html">
+    <div class="ico">🔢</div>
+    <h2>2048</h2>
+    <span class="tag puzzle">🧩 Puzzle</span>
+    <p>Gabungkan angka yang sama sampai 2048!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="puzzle" href="game-memory.html">
+    <div class="ico">🃏</div>
+    <h2>Memory Match</h2>
+    <span class="tag puzzle">🧩 Puzzle</span>
+    <p>Balik kartu, cari 8 pasangan yang sama.</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="puzzle" href="game-minesweeper.html">
+    <div class="ico">💣</div>
+    <h2>Minesweeper</h2>
+    <span class="tag puzzle">🧩 Puzzle</span>
+    <p>Buka semua kotak tanpa kena bom. 3 level!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <a class="card" data-cat="puzzle" href="game-simon.html">
+    <div class="ico">🎵</div>
+    <h2>Simon Says</h2>
+    <span class="tag puzzle">🧩 Puzzle</span>
+    <p>Ingat urutan warna &amp; bunyi, lalu ulangi!</p>
+    <span class="btn">▶ Main</span>
+  </a>
+  <div class="card wide">
+    <div class="ico">🌐</div>
+    <h2>Main Online Berdua (Jarak Jauh 💙)</h2>
+    <p>Di tiap game berdua pilih <b style="color:#1a1a1a">Online</b>: satu buat room, satu gabung pakai kode 4 huruf — langsung main dari HP masing-masing, <b style="color:#1a1a1a">tanpa gantian HP dan tanpa deploy apa-apa</b>. Bisa juga <b style="color:#1a1a1a">1 HP gantian</b> kalau lagi bareng.</p>
+  </div>
+  <div class="kosong" id="kosong">Tidak ada game di kategori ini.</div>
+</div>
+
+<div class="info">
+  <b>17 game gratis, tanpa download:</b> 7 game berdua, 6 arcade, 4 puzzle. Semua jalan langsung di HP &amp; laptop — tanpa aplikasi, tanpa daftar.<br><br>
+  <b>Mode online:</b> game berdua (Ular Tangga, Tic Tac Toe, Kuis Pasangan, Tebak Kata, Balapan Motor) bisa dimainkan dari HP masing-masing. Satu pemain membuat room, pemain lain bergabung dengan kode 4 huruf — koneksinya langsung HP-ke-HP, tanpa akun dan tanpa aplikasi tambahan.
+</div>
+
+<script>
+document.querySelectorAll("#filter button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#filter button").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    const cat = btn.dataset.cat;
+    let tampil = 0;
+    document.querySelectorAll("#grid .card[data-cat]").forEach(card => {
+      const cocok = cat === "semua" || card.dataset.cat === cat;
+      card.style.display = cocok ? "" : "none";
+      if (cocok) tampil++;
+    });
+    document.getElementById("kosong").style.display = tampil ? "none" : "block";
+  };
+});
+</script>
+<footer class="site-footer"><nav class="sf-links" aria-label="Tautan situs"><a href="https://4ever.ai.id/profil.html">Tentang / Profil</a><a href="https://4ever.ai.id/faq.html">FAQ</a><a href="https://4ever.ai.id/kontak.html">Kontak</a><a href="https://wa.me/6283895952782" target="_blank" rel="noopener">WhatsApp</a><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></nav><p class="sf-copy">© 2026 4ever.ai.id — dibuat dengan 💙 oleh Muhammad Nur Afis Siswanto, Tegal.</p><p class="sf-aff">Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p></footer>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="https://4ever.ai.id/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="4ever.ai.id — rumah digital Muhammad Nur Afis Siswanto: tools gratis (download video TikTok/FB/IG, email generator, 13 tools), musik gratis, live TV Indonesia, game Afis & Dita, dan halaman spesial buat Ibu Dita.">
+<link rel="canonical" href="https://4ever.ai.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="4ever.ai.id">
+<meta property="og:title" content="4ever.ai.id — Afis">
+<meta property="og:description" content="Rumah digital Muhammad Nur Afis Siswanto: tools gratis, musik, live TV Indonesia, game Afis &amp; Dita, dan berita hari ini.">
+<meta property="og:url" content="https://4ever.ai.id/">
+<meta property="og:image" content="https://4ever.ai.id/foto-afis-dita.jpg">
+<meta name="twitter:card" content="summary">
+<title>4ever.ai.id — Afis</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; background: #0b0b0b; color: #f5f5f5; min-height: 100vh; overflow-x: hidden; background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px); background-size: 44px 44px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px 48px; position: relative; z-index: 2; }
+  .sparkle { position: fixed; top: -30px; pointer-events: none; z-index: 1; opacity: .45; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(300deg); } }
+  body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(11,11,11,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #222; }
+  .topbar-in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .tb-logo { font-weight: 900; font-size: 1.05rem; letter-spacing: .02em; text-decoration: none; color: #fff; flex: none; }
+  .tb-logo b { color: #e53935; }
+  .preview-tag { font-size: .6rem; letter-spacing: 2px; color: #fff; background: #e53935; font-weight: 900; padding: 3px 7px; border-radius: 4px; flex: none; }
+  .topbar nav { margin-left: auto; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a { color: #767676; text-decoration: none; font-size: .83rem; font-weight: 600; white-space: nowrap; }
+  .topbar nav a:hover { color: #fff; }
+  .topbar nav a.on { color: #e53935; }
+
+  .hero { padding: 48px 0 4px; position: relative; }
+  .hero::before { content: ''; position: absolute; left: 50%; top: 20px; width: 340px; height: 340px; transform: translateX(-50%); background: radial-gradient(circle, rgba(229,57,53,.38) 0%, rgba(229,57,53,0) 65%); filter: blur(10px); pointer-events: none; }
+  .badge { display: inline-block; border: 1px solid #e53935; color: #e53935; font-size: .66rem; font-weight: 800; letter-spacing: 3px; padding: 8px 13px; border-radius: 999px; }
+  .mega { font-size: clamp(4.4rem, 24vw, 7rem); font-weight: 900; letter-spacing: -.04em; line-height: .92; margin: 22px 0 0; background-image: linear-gradient(90deg, #e53935, #f9a825, #43a047, #e53935, #f9a825, #43a047); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: warnaJalan 5s linear infinite; }
+  @keyframes warnaJalan { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+  .mega .heart { color: #e53935; -webkit-text-fill-color: #e53935; display: inline-block; font-size: .55em; vertical-align: .18em; animation: detak 1.2s ease-in-out infinite; }
+  @keyframes detak { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+  .hero-line { font-size: clamp(1.55rem, 7.5vw, 2.1rem); font-weight: 800; line-height: 1.18; letter-spacing: -.01em; margin-top: 20px; }
+  .kw-r { color: #e53935; } .kw-y { color: #f9a825; } .kw-g { color: #2e7d32; }
+  .hero-sub { color: #767676; font-size: .95rem; line-height: 1.65; margin-top: 14px; }
+  .hero-sub b { color: #f5f5f5; }
+  .cta-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { flex: 1; min-width: 150px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 16px 14px; border-radius: 14px; font-weight: 800; font-size: .98rem; text-decoration: none; text-align: center; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  .btn-red { background: #e53935; color: #fff; box-shadow: 0 8px 28px rgba(229,57,53,.45); }
+  .btn-red:active { transform: scale(.96); box-shadow: 0 4px 16px rgba(229,57,53,.4); }
+  .btn-ghost { border: 1px solid #3a3a3a; color: #fff; background: #141414; }
+  .btn-ghost:active { transform: scale(.96); }
+  .clock-pill { display: inline-block; margin-top: 18px; padding: 9px 16px; border-radius: 999px; border: 1px solid #333; color: #767676; background: #141414; font-size: .88rem; letter-spacing: .5px; }
+  .stats { display: flex; margin-top: 22px; border-top: 1px solid #232323; border-bottom: 1px solid #232323; }
+  .stats div { flex: 1; padding: 14px 4px; text-align: center; }
+  .stats div + div { border-left: 1px solid #232323; }
+  .stats b { display: block; font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.1; }
+  .stats b.red { color: #e53935; }
+  .stats span { display: block; font-size: .66rem; letter-spacing: 1.5px; text-transform: uppercase; color: #767676; margin-top: 4px; }
+  .marquee { margin: 30px -20px 0; overflow: hidden; background: #e53935; padding: 11px 0; transform: rotate(-1.2deg) scale(1.03); }
+  .marquee-track { display: inline-flex; white-space: nowrap; animation: jalan 20s linear infinite; }
+  .marquee-track span { font-weight: 900; font-size: .95rem; letter-spacing: 2px; color: #fff; padding-right: 12px; }
+  @keyframes jalan { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .sec { margin-top: 48px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; border-top: 2px solid #f5f5f5; padding-top: 18px; position: relative; }
+  .sec-ghost { position: absolute; right: 0; top: -8px; font-size: 4.4rem; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.13); pointer-events: none; }
+  .sec-num { color: #e53935; font-weight: 900; font-size: .9rem; letter-spacing: 2px; flex: none; }
+  .sec-title { font-size: clamp(1.9rem, 9vw, 2.6rem); font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; }
+  .sec-desc { color: #767676; font-size: .88rem; line-height: 1.65; margin: 12px 0 6px; }
+
+  .row { display: flex; align-items: center; gap: 14px; padding: 20px 6px; border-top: 1px solid #232323; text-decoration: none; color: #f5f5f5; transition: background .15s ease, padding .15s ease; position: relative; }
+  .row::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, #e53935, #f9a825, #43a047); opacity: 0; transition: opacity .15s ease; }
+  .row:hover::before, .row:active::before { opacity: 1; }
+  .row:last-child { border-bottom: 1px solid #232323; }
+  .row:hover, .row:active { background: #e53935; padding-left: 14px; padding-right: 14px; }
+  .row:hover .ds, .row:active .ds { color: #ffd9d9; }
+  .row:hover .ic, .row:active .ic { border-color: #fff; color: #fff; }
+  .row:hover .arr, .row:active .arr { color: #fff; }
+  .row .ic { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a3a; border-radius: 13px; color: #e53935; }
+  .row .ic svg { width: 26px; height: 26px; display: block; }
+  .row .tt { font-weight: 800; font-size: 1.18rem; display: block; line-height: 1.25; }
+  .row.big .tt { font-size: 1.45rem; }
+  .row .ds { color: #767676; font-size: .85rem; display: block; margin-top: 3px; line-height: 1.5; }
+  .row .arr { margin-left: auto; color: #e53935; font-size: 1.4rem; font-weight: 700; flex: none; transition: transform .15s ease; }
+  .row:hover .arr, .row:active .arr { transform: translateX(6px); }
+
+  .lock { margin-top: 16px; border: 1px solid #e53935; background: #141414; border-radius: 18px; padding: 24px 20px; text-align: center; }
+  .lock h3 { font-size: 1.15rem; font-weight: 800; margin-top: 10px; }
+  .lock p { color: #767676; font-size: .88rem; line-height: 1.6; margin-top: 8px; }
+  .lock input { width: 100%; margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid #3a3a3a; background: #0b0b0b; color: #fff; font-size: 1.1rem; text-align: center; letter-spacing: 5px; font-family: inherit; }
+  .lock button { width: 100%; margin-top: 10px; padding: 14px; border: none; border-radius: 12px; background: #e53935; color: #fff; font-size: 1rem; font-weight: 800; font-family: inherit; cursor: pointer; }
+  .lock .err { color: #ff6b6b; font-size: .86rem; margin-top: 10px; min-height: 1.1em; }
+  .love-card { margin: 16px 0 4px; padding: 24px 18px; border-radius: 18px; border: 1px solid #e53935; background: #1a0e0e; text-align: center; }
+  .love-card .big { font-size: 2.1rem; font-weight: 900; color: #fff; }
+  .love-card .lbl { color: #e53935; letter-spacing: 2px; font-size: .78rem; margin-top: 4px; font-weight: 800; }
+  .love-card .sub { color: #767676; font-size: .88rem; margin-top: 10px; line-height: 1.6; }
+  .back-btn { width: 100%; margin-top: 16px; padding: 13px; border-radius: 12px; border: 1px solid #e53935; background: transparent; color: #ff8a80; font-size: .98rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+
+  .info-card { margin: 10px 0; padding: 20px; border-radius: 16px; border: 1px solid #2a2a2a; background: #141414; color: #767676; font-size: .92rem; line-height: 1.75; }
+  .info-card b { color: #fff; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease, background .15s ease, padding .15s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+  footer { color: #666; font-size: .78rem; padding: 30px 0 8px; text-align: center; line-height: 1.9; }
+  footer a { color: #767676; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-logo" href="https://4ever.ai.id/">4<b>EVER</b></a><span class="preview-tag">PREVIEW</span>
+  <nav>
+    <a href="https://4ever.ai.id/" class="on">Beranda</a>
+    <a href="https://4ever.ai.id/profil.html">Profil</a>
+    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    <a href="https://4ever.ai.id/tools.html">Tools</a>
+    <a href="https://4ever.ai.id/artikel.html">Artikel</a>
+    <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
+    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">MUSIK GRATIS — TANPA IKLAN</span>
+    <h1 class="mega">4EVER<span class="heart">♥</span></h1>
+    <p class="hero-line">Rumah digital Afis — <span class="kw-r">tools</span> <span class="kw-y">gratis</span>, <span class="kw-r">musik</span>, TV &amp; <span class="kw-g">game</span>.</p>
+    <p class="hero-sub"><b>Muhammad Nur Afis Siswanto</b> — @4EVER.AI.ID. Website resmi 4ever.ai.id: tools gratis buat bikin email, artikel, musik gratis tanpa iklan, live TV Indonesia, game yang bisa dimainkan bareng jarak jauh, plus halaman-halaman spesial buat Ibu Dita. Semuanya dalam satu tempat.</p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="https://4ever.ai.id/musik.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 18.1V6.2l9.9-2v11.6"/><circle cx="6.9" cy="18.1" r="2.7"/><circle cx="16.8" cy="15.8" r="2.7"/></svg> Buka Musik Gratis</a>
+      <a class="btn btn-ghost" href="https://4ever.ai.id/katalog.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3.5h2.2l2.4 11.4h9.9l2-8.4H6.2"/></svg> Katalog Promo Shopee</a>
+    </div>
+    <div><span class="clock-pill" id="clockPill">…</span></div>
+    <div class="stats">
+      <div><b class="red">416</b><span>lagu original</span></div>
+      <div><b>13</b><span>tools gratis</span></div>
+      <div><b>6</b><span>game</span></div>
+      <div><b class="red">LIVE</b><span>TV Indonesia</span></div>
+    </div>
+    <a class="row" href="https://4ever.ai.id/jadwal-posting.html" style="margin-top:18px;">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
+      <span><span class="tt">Jadwal Posting</span><span class="ds">jadwal posting promo ke Threads, Facebook &amp; channel WA — tiap 15 menit, barengan</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>MUSIK GRATIS ✦ TOOLS ✦ LIVE TV ✦ GAME ✦ BUAT IBU DITA ✦ MUSIK GRATIS ✦ TOOLS ✦ LIVE TV ✦ GAME ✦ BUAT IBU DITA ✦&nbsp;</span><span>MUSIK GRATIS ✦ TOOLS ✦ LIVE TV ✦ GAME ✦ BUAT IBU DITA ✦ MUSIK GRATIS ✦ TOOLS ✦ LIVE TV ✦ GAME ✦ BUAT IBU DITA ✦&nbsp;</span></div></div>
+
+  <div id="loveWrap" style="display:none">
+  <div class="love-card">
+    <div class="big"><span style="color:#e53935">♥</span> hari ke-<span id="loveDays">–</span></div>
+    <div class="lbl">AFIS &amp; DITA BERSAMA</div>
+    <div class="sub">sejak 28 Maret 2026 — dan <b style="color:#f5f5f5"><span id="loveLeft">–</span> hari lagi</b> menuju anniversary ke-1 (28 Maret 2027)</div>
+  </div>
+  </div>
+
+  <div id="umumSections">
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Musik</h2><span class="sec-ghost">01</span></div>
+    <p class="sec-desc">Musik gratis tanpa iklan — putar lagu full, bikin playlist, kayak Spotify.</p>
+    <a class="row big" href="https://4ever.ai.id/musik.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 18.1V6.2l9.9-2v11.6"/><circle cx="6.9" cy="18.1" r="2.7"/><circle cx="16.8" cy="15.8" r="2.7"/></svg></span>
+      <span><span class="tt">Musik Gratis — Tanpa Iklan</span><span class="ds">putar lagu full + bikin playlist, kayak spotify</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Tools</h2><span class="sec-ghost">02</span></div>
+    <p class="sec-desc">Kumpulan tools gratis buatan Afis — semuanya bisa dipakai langsung di browser, tanpa install dan tanpa daftar. Bikin alamat email sekali pakai, kompres foto, sampai 13 tools kecil lainnya dalam satu halaman.</p>
+    <a class="row" href="https://4ever.ai.id/tools.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="4.3" y="13.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="13.3" width="6.4" height="6.4" rx="1.8"/></svg></span>
+      <span><span class="tt">Tools Lainnya — 13 Tools Gratis!</span><span class="ds">fancy text • caption &amp; hashtag • jadwal sholat • cuaca • kompres foto • QR code • kalkulator diskon &amp; komisi • password generator • hitung umur • konverter • kurs • undi giveaway — semuanya dalam SATU page</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://4ever.ai.id/email-generator.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.8" width="16.8" height="12.4" rx="2"/><path d="M4.5 7.6L12 13l7.5-5.4"/></svg></span>
+      <span><span class="tt">Email Generator</span><span class="ds">bikin alamat email @netplix.my.id — nama acak / kata acak / custom, sekali klik copy</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">TV</h2><span class="sec-ghost">03</span></div>
+    <p class="sec-desc">Live TV Indonesia dari saluran resmi — gratis, langsung di browser.</p>
+    <a class="row" href="https://4ever.ai.id/tv-gratis.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="7.4" width="18.8" height="13" rx="2"/><polyline points="17 2.6 12 7.4 7 2.6"/></svg></span>
+      <span><span class="tt">TV Gratis — Live TV Indonesia</span><span class="ds">nonton live tv resmi gratis: kompas, metro, tvone, indosiar (ada bola!), sctv, rcti+, trans7 — satu page</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Game</h2><span class="sec-ghost">04</span></div>
+    <p class="sec-desc">Main bareng jarak jauh — tanpa gantian HP.</p>
+    <a class="row" href="https://4ever.ai.id/game-hub-afis-dita.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5h12a4 4 0 0 1 4 4c0 1.7-1.2 2.9-2.8 2.9-.9 0-1.6-.4-2.2-1.2H7c-.6.8-1.3 1.2-2.2 1.2C3.2 16.4 2 15.2 2 13.5a4 4 0 0 1 4-4z"/><path d="M7.5 11.5v3M6 13h3"/><circle cx="16.8" cy="12.2" r=".6" fill="currentColor"/><circle cx="18.8" cy="13.8" r=".6" fill="currentColor"/></svg></span>
+      <span><span class="tt">Game Afis &amp; Dita</span><span class="ds">main bareng jarak jauh: ular tangga, tic tac toe, kuis pasangan, tebak kata — online tanpa gantian HP</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">—</span><h2 class="sec-title">Lainnya</h2></div>
+    <a class="row" href="https://4ever.ai.id/berita.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
+      <span><span class="tt">Berita Hari Ini</span><span class="ds">kabar terbaru hari ini — dirangkum dari sumber terpercaya</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://4ever.ai.id/artikel.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
+      <span><span class="tt">Artikel — Panduan Praktis</span><span class="ds">Shopee Affiliate • website gratis • BSU 2026 • musik gratis yang legal</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://4ever.ai.id/profil.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.2 4.2-4.8 7.5-4.8s6.1 1.6 7.5 4.8"/></svg></span>
+      <span><span class="tt">Profil Afis</span><span class="ds">Muhammad Nur Afis Siswanto • TikTok, YouTube, Instagram &amp; Facebook</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://wa.me/6283895952782">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5.8A2.8 2.8 0 0 0 17.2 3H6.8A2.8 2.8 0 0 0 4 5.8v7.4A2.8 2.8 0 0 0 6.8 16h.7v4.2L11.3 16h5.9A2.8 2.8 0 0 0 20 13.2z"/><circle cx="8.4" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="9.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <span><span class="tt">WhatsApp Aku</span><span class="ds">chat langsung ke Afis — punya pertanyaan atau saran tools baru?</span></span>
+      <span class="arr">›</span>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">—</span><h2 class="sec-title">Tentang</h2></div>
+    <div class="info-card">
+      <b>4ever</b> dibaca <i>"forever"</i> — selamanya. Website ini rumah digitalnya <b>Muhammad Nur Afis Siswanto</b>: tempat ngumpulnya halaman-halaman spesial buat <b>Ibu Dita</b>, link sosial media, dan karya-karya Afis. Kayak namanya, semoga semuanya di sini buat selamanya.
+      <br><br>
+      Di 4ever.ai.id kamu bisa memakai berbagai tools gratis — generator email, 13 tools serbaguna, artikel panduan, musik gratis yang bisa diputar sambil bikin playlist, sampai live TV Indonesia dari saluran resmi. Ada juga game yang bisa dimainkan bareng dari jarak jauh, seperti ular tangga, tic tac toe, kuis pasangan, dan tebak kata.
+      <br><br>
+      Semua halaman di situs ini dibuat dan dirawat langsung oleh Afis dari Tegal, Jawa Tengah. Kalau ada saran, ide tools baru, atau sekadar mau menyapa, hubungi Afis lewat WhatsApp di atas. Terima kasih sudah mampir!
+    </div>
+  </section>
+  </div>
+
+  <section class="sec" id="ditaSection">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Buat Ibu Dita</h2><span class="sec-ghost">05</span></div>
+    <div class="lock" id="ditaLock">
+      <div><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#e53935" stroke-width="1.7" stroke-linecap="round"><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2.2"/><path d="M8.4 10.4V7.8a3.6 3.6 0 0 1 7.2 0v2.6"/><circle cx="12" cy="14.6" r="1.3" fill="#e53935" stroke="none"/><path d="M12 15.6v1.8"/></svg></div>
+      <h3>Area Khusus Ibu Dita</h3>
+      <p>bagian ini dikunci.<br>masukkan <b style="color:#f5f5f5">tanggal jadian</b> buat membuka isinya</p>
+      <input id="ditaPass" type="password" inputmode="numeric" maxlength="12" placeholder="••••••••" autocomplete="off">
+      <button id="ditaOpen">♥ Buka</button>
+      <div id="ditaErr" class="err"></div>
+    </div>
+    <div id="ditaLinks" style="display:none">
+    <a class="row" href="https://4ever.ai.id/kata-kata-hari-ini-dita.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C6.9 16.4 3.6 13.2 3.6 9.5c0-2.8 2.1-4.9 4.7-4.9 1.6 0 3.1.8 3.7 2 .6-1.2 2.1-2 3.7-2 2.6 0 4.7 2.1 4.7 4.9 0 3.7-3.3 6.9-8.4 10.8z"/></svg></span>
+      <span><span class="tt">Kata Kata Hari Ini</span><span class="ds">kata romantis buat Ibu Dita, bisa diganti-ganti</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://4ever.ai.id/ultah-dita-permatasari.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15"/><path d="M5.5 20.5v-5h13v5"/><path d="M5.5 17.8h13"/><path d="M8.2 15.5v-2.6h7.6v2.6"/><path d="M12 12.9v-2.2"/><circle cx="12" cy="9.2" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+      <span><span class="tt">Kejutan Ulang Tahun Dita</span><span class="ds">page ultah hitam-pink, ada game + kupon cinta</span></span>
+      <span class="arr">›</span>
+    </a>
+    <a class="row" href="https://4ever.ai.id/undangan-pernikahan-muhammad-dita.html">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.8" r="5.3"/><path d="M12 3.4l2.9 3.4-2.9 3.4-2.9-3.4z"/><path d="M9.1 6.8h5.8"/></svg></span>
+      <span><span class="tt">Undangan Pernikahan Online</span><span class="ds">undangan digital Afis &amp; Dita — hitam abu + pohon gold</span></span>
+      <span class="arr">›</span>
+    </a>
+      <button id="ditaBack" class="back-btn">← Kembali ke Halaman Awal</button>
+    </div>
+  </section>
+
+  <footer class="site-footer on-dark"><nav class="sf-links" aria-label="Tautan situs"><a href="https://4ever.ai.id/profil.html">Tentang / Profil</a><a href="https://4ever.ai.id/faq.html">FAQ</a><a href="https://4ever.ai.id/kontak.html">Kontak</a><a href="https://wa.me/6283895952782" target="_blank" rel="noopener">WhatsApp</a><a href="https://4ever.ai.id/kebijakan-privasi.html">Kebijakan Privasi</a><a href="https://4ever.ai.id/syarat-ketentuan.html">Syarat &amp; Ketentuan</a></nav><p class="sf-copy">© 2026 4ever.ai.id — dibuat dengan 💙 oleh Muhammad Nur Afis Siswanto, Tegal.</p><p class="sf-aff">Beberapa tautan di situs ini adalah link affiliate Shopee — kalau kamu beli lewat link itu, kami dapat komisi kecil tanpa menambah harga yang kamu bayar.</p></footer>
+</div>
+
+<script>
+// reveal on scroll — sekali saja per elemen
+(function () {
+  var els = document.querySelectorAll('.hero, .sec, .row, .lock, .info-card, footer');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) { el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+// tombol sosmed yang link-nya belum diisi: kasih tau dulu
+document.querySelectorAll('a.sosmed').forEach(a => {
+  a.addEventListener('click', e => {
+    if (a.getAttribute('href') === '#') { e.preventDefault(); alert('Link ' + a.dataset.net + '-nya menyusul ya'); }
+  });
+});
+// taburan simbol
+const SYMS = ['✦','✧','⋆'];
+for (let i = 0; i < 20; i++) {
+  const sp = document.createElement('span');
+  sp.className = 'sparkle';
+  sp.textContent = SYMS[(Math.random() * SYMS.length) | 0];
+  sp.style.left = (Math.random() * 100) + 'vw';
+  sp.style.fontSize = (10 + Math.random() * 13) + 'px';
+  sp.style.animationDuration = (8 + Math.random() * 9) + 's';
+  sp.style.animationDelay = (Math.random() * 9) + 's';
+  sp.style.color = ['#e53935','#f5f5f5','#999999'][(Math.random() * 3) | 0];
+  document.body.appendChild(sp);
+}
+
+// penghitung hari bersama Afis & Dita
+(function () {
+  const start = new Date('2026-03-28T00:00:00+07:00').getTime();
+  const anniv = new Date('2027-03-28T00:00:00+07:00').getTime();
+  const now = Date.now();
+  document.getElementById('loveDays').textContent = Math.max(1, Math.floor((now - start) / 86400000) + 1);
+  document.getElementById('loveLeft').textContent = Math.max(0, Math.ceil((anniv - now) / 86400000));
+})();
+
+// jam realtime WIB di hub
+(function () {
+  function tick() {
+    const now = new Date();
+    const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+    const jam = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Jakarta' }).replace(/\./g, ':');
+    document.getElementById('clockPill').textContent = tgl + ' • ' + jam + ' WIB';
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// kunci area Ibu Dita (tanggal jadian) — pas kebuka, section umum ngumpet
+function ditaUnlock() {
+  document.getElementById('ditaLock').style.display = 'none';
+  document.getElementById('ditaLinks').style.display = 'block';
+  document.getElementById('loveWrap').style.display = 'block';
+  document.getElementById('umumSections').style.display = 'none';
+}
+function ditaBackHome() {
+  try { sessionStorage.removeItem('hub_dita'); } catch (e) {}
+  document.getElementById('ditaLock').style.display = '';
+  document.getElementById('ditaLinks').style.display = 'none';
+  document.getElementById('loveWrap').style.display = 'none';
+  document.getElementById('umumSections').style.display = '';
+  document.getElementById('ditaPass').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('ditaBack').onclick = ditaBackHome;
+function ditaTry() {
+  const v = document.getElementById('ditaPass').value.replace(/\D/g, '');
+  if (v === '28032026') {
+    try { sessionStorage.setItem('hub_dita', '1'); } catch (e) {}
+    ditaUnlock();
+  } else {
+    document.getElementById('ditaErr').textContent = 'salah, itu bukan tanggal jadian kita...';
+    document.getElementById('ditaPass').value = '';
+    document.getElementById('ditaPass').focus();
+  }
+}
+document.getElementById('ditaOpen').onclick = ditaTry;
+document.getElementById('ditaPass').addEventListener('keydown', e => { if (e.key === 'Enter') ditaTry(); });
+try { if (sessionStorage.getItem('hub_dita') === '1') ditaUnlock(); } catch (e) {}
+</script>
+</body>
+</html>
