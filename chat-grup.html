@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Chat Grup">
 <script>
-/* PWA: pakai service worker yang sama dengan 4ever Musik (/sw.js, tidak diubah) supaya halaman ini bisa di-install */
+/* PWA: pakai service worker yang sama dengan 4ever (/sw.js, tidak diubah) supaya halaman ini bisa di-install */
 if('serviceWorker' in navigator){
   /* kunjungan pertama: begitu sw.js mengambil alih, ambil halaman ini sekali lagi supaya tersimpan untuk dibuka offline */
   if(!navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',function(){fetch(location.pathname).catch(function(){});},{once:true});

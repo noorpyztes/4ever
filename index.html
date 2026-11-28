@@ -12,18 +12,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="4ever Musik">
+<meta name="apple-mobile-web-app-title" content="4ever">
 <script>
 /* PWA: versi player + paksa update.
-   - APP_VERSION harus sama dengan "musik" di /app-version.json dan VERSION di sw.js
-     (naikkan ketiganya tiap rilis player).
+   - APP_VERSION harus sama dengan "main" di /app-version.json dan VERSION di sw.js
+     (naikkan ketiganya tiap rilis).
    - Tiap app dibuka / balik dari background / online lagi: cek
      /app-version.json (no-store) + reg.update(). Kalau server lebih baru:
-     hapus cache 4ever-musik-*, muat ulang sekali otomatis (kalau tidak
-     sedang memutar lagu); kalau masih beda / sedang memutar: banner merah
+     hapus cache lama, muat ulang sekali otomatis; kalau masih beda: banner merah
      "Versi baru tersedia — ketuk untuk update".
    - SW baru mengambil alih (skipWaiting + clients.claim) -> reload sekali. */
-var APP_VERSION = '2026-11-24.4';
+var APP_VERSION = '2026-11-28.1';
 (function () {
   var reg = null, reloaded = false, lastCheck = 0, swPending = false;
   var hasSw = 'serviceWorker' in navigator, hadSw = hasSw && !!navigator.serviceWorker.controller;
@@ -43,7 +42,7 @@ var APP_VERSION = '2026-11-24.4';
       location.replace(location.pathname + '?' + q.toString() + location.hash);
     };
     var p = [];
-    if (window.caches && v) p.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('4ever-musik-') === 0 && k !== '4ever-musik-' + v; }).map(function (k) { return caches.delete(k); })); }));
+    if (window.caches && v) p.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return (k.indexOf('4ever-musik-') === 0) || (k.indexOf('4ever-main-') === 0 && k !== '4ever-main-' + v); }).map(function (k) { return caches.delete(k); })); }));
     if (reg) p.push(reg.update().catch(function () {}));
     Promise.all(p).then(go, go); setTimeout(go, 3000);
   }
@@ -67,15 +66,15 @@ var APP_VERSION = '2026-11-24.4';
       if (!r.ok || r.headers.get('X-4ever-Offline') === '1') return null;
       return r.json();
     }).then(function (j) {
-      if (!j || !j.musik) { fire('unknown'); return; }
-      if (j.musik === APP_VERSION) { banner(null); fire('ok'); return; }
-      fire('old', j.musik);
-      var key = '4ever-upd-' + j.musik, tried = false;
+      if (!j || !j.main) { fire('unknown'); return; }
+      if (j.main === APP_VERSION) { banner(null); fire('ok'); return; }
+      fire('old', j.main);
+      var key = '4ever-upd-' + j.main, tried = false;
       try { tried = sessionStorage.getItem(key) === '1'; } catch (e) {}
       if (!tried && !busy()) {
         try { sessionStorage.setItem(key, '1'); } catch (e) {}
-        hardReload(j.musik);
-      } else banner(j.musik);
+        hardReload(j.main);
+      } else banner(j.main);
     }).catch(function () { fire('unknown'); });
   }
   window.cekVersi4ever = cekVersi;
@@ -98,12 +97,12 @@ var APP_VERSION = '2026-11-24.4';
   });
 })();
 </script>
-<meta name="description" content="4ever.ai.id — musik gratis full lagu tanpa langganan di rumah digital Muhammad Nur Afis Siswanto: dengerin musik Indonesia, Barat, dan Jawa, plus tools gratis, live TV Indonesia, game Afis & Dita, dan artikel panduan.">
+<meta name="description" content="4ever.ai.id — rumah digital Muhammad Nur Afis Siswanto: tools gratis, live TV Indonesia, game Afis &amp; Dita, dan artikel panduan.">
 <link rel="canonical" href="https://4ever.ai.id/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="4ever.ai.id">
 <meta property="og:title" content="4ever.ai.id — Musik Gratis, Tools & Artikel | Muhammad Nur Afis Siswanto">
-<meta property="og:description" content="Musik gratis full lagu tanpa langganan di rumah digital Muhammad Nur Afis Siswanto: musik, tools gratis, live TV Indonesia, game Afis &amp; Dita, dan berita hari ini.">
+<meta property="og:description" content="Rumah digital Muhammad Nur Afis Siswanto: tools gratis, live TV Indonesia, game Afis &amp; Dita, dan artikel.">
 <meta property="og:url" content="https://4ever.ai.id/">
 <meta property="og:image" content="https://4ever.ai.id/post-terbaru-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -117,7 +116,7 @@ var APP_VERSION = '2026-11-24.4';
       "url": "https://4ever.ai.id/",
       "name": "4ever.ai.id",
       "alternateName": "4ever",
-      "description": "Website pribadi Muhammad Nur Afis Siswanto: tools gratis, musik gratis tanpa iklan, live TV Indonesia, game, artikel, dan katalog promo Shopee.",
+      "description": "Website pribadi Muhammad Nur Afis Siswanto: tools gratis, live TV Indonesia, game, artikel, dan katalog promo Shopee.",
       "inLanguage": "id",
       "publisher": { "@id": "https://4ever.ai.id/#organization" }
     },
@@ -365,11 +364,11 @@ var APP_VERSION = '2026-11-24.4';
   <nav>
     <a href="https://4ever.ai.id/" class="on">Beranda</a>
     <a href="https://4ever.ai.id/profil.html">Profil</a>
-    <a href="https://4ever.ai.id/musik-yt.html">Musik</a>
+    
     <a href="https://4ever.ai.id/tools.html">Tools</a>
     <a href="https://4ever.ai.id/artikel.html">Artikel</a>
     <a href="https://4ever.ai.id/tv-gratis.html">TV</a>
-    <a href="https://4ever.ai.id/berita.html">Berita</a>
+    
     <a href="https://4ever.ai.id/game-hub-afis-dita.html">Game</a>
   </nav>
 </div></div>
@@ -383,9 +382,9 @@ var APP_VERSION = '2026-11-24.4';
     <p class="hero-404" aria-label="4EVER.AI.ID"><span class="e404" data-text="4EVER" aria-hidden="true">4EVER</span><span class="e404" data-text=".AI.ID" aria-hidden="true">.AI.ID</span></p>
     <div class="hero-foot">
       <div>
-        <h1 class="tag">Rumah digital gratis — musik, TV, game &amp; tools tanpa langganan.</h1>
+        <h1 class="tag">Rumah digital gratis — TV, game &amp; tools tanpa langganan.</h1>
         <div class="ctas">
-          <a class="btn solid" href="https://4ever.ai.id/musik.html">Dengerin musik gratis <span>↗</span></a>
+          
           <a class="btn" id="toLayanan" href="#layanan">Lihat semua layanan <span>↓</span></a>
         </div>
         <p class="proof mono mute"><span data-song-count>2593</span> lagu · 17 game · 28 tools · tanpa akun · tanpa langganan</p>
@@ -397,7 +396,7 @@ var APP_VERSION = '2026-11-24.4';
           <li>TV gratis</li>
           <li>Game Berdua</li>
           <li>Tools gratis</li>
-          <li>Artikel &amp; berita</li>
+          <li>Artikel</li>
           <li>Katalog promo</li>
         </ul>
       </div>
@@ -421,12 +420,7 @@ var APP_VERSION = '2026-11-24.4';
     </div>
   </section>
 
-  <a class="live" href="https://4ever.ai.id/musik.html" aria-label="Dengerin musik gratis di 4ever.ai.id">
-    <div class="track" aria-hidden="true">
-      <span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span>
-      <span>Dengerin musik gratis<i></i>4ever.ai.id<i></i>Dengerin musik gratis<i></i>4ever.ai.id<i></i></span>
-    </div>
-  </a>
+  
 
   <section class="wrap sec" id="gambaran">
     <div class="grid2">
@@ -470,11 +464,7 @@ var APP_VERSION = '2026-11-24.4';
     <div class="grid2 block" id="layanan">
       <p class="mono mute lbl">Semua layanan</p>
       <div class="rows numbered">
-    <a class="link-btn featured" href="https://4ever.ai.id/musik.html">
-    <span class="ic"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 18.1V6.2l9.9-2v11.6"/><circle cx="6.9" cy="18.1" r="2.7"/><circle cx="16.8" cy="15.8" r="2.7"/></svg></span>
-    <span><span class="tt">Musik Gratis — Tanpa Iklan</span><span class="ds">putar lagu full + bikin playlist, kayak spotify</span></span>
-    <span class="arr">›</span>
-  </a>
+    
   <a class="link-btn" href="https://4ever.ai.id/tools.html">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="4.3" width="6.4" height="6.4" rx="1.8"/><rect x="4.3" y="13.3" width="6.4" height="6.4" rx="1.8"/><rect x="13.3" y="13.3" width="6.4" height="6.4" rx="1.8"/></svg></span>
     <span><span class="tt">Tools Lainnya — 28 Tools Gratis!</span><span class="ds">fancy text • caption &amp; hashtag • jadwal sholat • cuaca • kompres foto • QR code • kalkulator diskon &amp; komisi • password generator • hitung umur • konverter • kurs • undi giveaway — semuanya dalam SATU page</span></span>
@@ -505,14 +495,10 @@ var APP_VERSION = '2026-11-24.4';
     <span><span class="tt">Main Game Online</span><span class="ds">66 game HTML5 — balapan, aksi, puzzle, olahraga, masak — langsung main di sini</span></span>
     <span class="arr">›</span>
   </a>
-  <a class="link-btn" href="https://4ever.ai.id/berita.html">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
-    <span><span class="tt">Berita Hari Ini</span><span class="ds">kabar terbaru hari ini — dirangkum dari sumber terpercaya</span></span>
-    <span class="arr">›</span>
-  </a>
+  
   <a class="link-btn" href="https://4ever.ai.id/artikel.html">
     <span class="ic"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13.5H4z"/><path d="M4 9h16"/><path d="M7 12.5h5M7 15.5h8"/></svg></span>
-    <span><span class="tt">Artikel — Panduan Praktis</span><span class="ds">Shopee Affiliate • website gratis • BSU 2026 • musik gratis yang legal</span></span>
+    <span><span class="tt">Artikel — Panduan Praktis</span><span class="ds">Shopee Affiliate • website gratis • BSU 2026</span></span>
     <span class="arr">›</span>
   </a>
   <a class="link-btn" href="https://4ever.ai.id/profil.html">
@@ -600,10 +586,10 @@ var APP_VERSION = '2026-11-24.4';
     <p class="mono br lbl">04 — Angka</p>
     <h2 class="big">4ever,<br><em>dalam angka</em></h2>
     <div class="stats">
-      <div class="stat"><span class="n" data-song-count>2593</span><div class="d"><span class="mono">Lagu</span><p>Lagu original terverifikasi di pemutar musik — bisa diputar penuh, gratis.</p></div></div>
+      
       <div class="stat"><span class="n">17</span><div class="d"><span class="mono">Game</span><p>Game Berdua: 7 game dua pemain, 6 arcade, dan 4 puzzle — langsung jalan di browser.</p></div></div>
       <div class="stat"><span class="n">20<sup>+</sup></span><div class="d"><span class="mono">Artikel</span><p>Panduan, tips, dan resep yang ditulis dengan bahasa sehari-hari.</p></div></div>
-      <div class="stat"><span class="n">12</span><div class="d"><span class="mono">Berita</span><p>Ringkasan berita ekonomi, kripto, olahraga, dan politik.</p></div></div>
+      
     </div>
   </section>
 
@@ -616,7 +602,7 @@ var APP_VERSION = '2026-11-24.4';
           <img src="foto-afis.jpg" alt="Foto Muhammad Nur Afis Siswanto" loading="lazy" width="44" height="44">
           <div><p style="font-weight:500">Muhammad Nur Afis Siswanto</p><p class="mono mute">Pembuat 4ever.ai.id · Tegal</p></div>
         </div>
-        <p class="body">4ever.ai.id — rumah digital Muhammad Nur Afis Siswanto dari Tegal. Musik gratis, tools gratis, live TV Indonesia, game, artikel, dan katalog promo Shopee — semuanya gratis dalam satu tempat.</p>
+        <p class="body">4ever.ai.id — rumah digital Muhammad Nur Afis Siswanto dari Tegal. Tools gratis, live TV Indonesia, game, artikel, dan katalog promo Shopee — semuanya gratis dalam satu tempat.</p>
       </div>
     </div>
     <figure class="wide">
@@ -630,17 +616,17 @@ var APP_VERSION = '2026-11-24.4';
 <footer class="foot">
   <div class="wrap">
     <p class="mono mute" style="margin-bottom:18px">[ Mampir lagi ]</p>
-    <p class="cta">Dengerin musik, nonton TV, dan main game — gratis di <a href="https://4ever.ai.id/musik.html">4ever.ai.id ↗</a></p>
+    <p class="cta">Main game, nonton TV, dan pakai tools — gratis di 4ever.ai.id</p>
     <div class="cols">
       <div><p class="mono mute">Hiburan</p><ul>
-        <li><a href="https://4ever.ai.id/musik.html">Musik gratis</a></li>
+        
         <li><a href="https://4ever.ai.id/tv-gratis.html">TV gratis</a></li>
         <li><a href="https://4ever.ai.id/game-hub-afis-dita.html">Game Berdua</a></li>
         <li><a href="https://4ever.ai.id/game-lainnya.html">Main Game Online</a></li>
       </ul></div>
       <div><p class="mono mute">Baca &amp; belanja</p><ul>
         <li><a href="https://4ever.ai.id/artikel.html">Artikel</a></li>
-        <li><a href="https://4ever.ai.id/berita.html">Berita</a></li>
+        
         <li><a href="https://4ever.ai.id/katalog.html">Katalog Promo</a></li>
         <li><a href="https://4ever.ai.id/token-muse-ai.html">Token Muse AI</a></li>
       </ul></div>
@@ -769,17 +755,6 @@ try { if (sessionStorage.getItem('hub_dita') === '1') ditaUnlock(); } catch (e) 
   });
 })();
 </script>
-<script>
-/* jumlah lagu live dari katalog.json; angka di HTML = cadangan kalau gagal */
-window.addEventListener('load', function () {
-  fetch('katalog.json', { cache: 'no-cache' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (list) {
-      if (!Array.isArray(list) || !list.length) return;
-      document.querySelectorAll('[data-song-count]').forEach(function (el) { el.textContent = String(list.length); });
-    })
-    .catch(function () {});
-});
-</script>
+
 </body>
 </html>

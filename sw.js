@@ -24,14 +24,11 @@
    keluar dari shell; lalu v5 = 4ever-musik-v5 untuk auto-next iPhone.)
    2026-11-24.3: versi disamakan dengan "musik" di app-version.json (format
    build main); cache 4ever-musik-v4/-v5/-v5-2026-11-22 dihapus saat aktif. */
-const VERSION = '2026-11-24.5';
-const CACHE = '4ever-musik-' + VERSION;
+const VERSION = '2026-11-28.1';
+const CACHE = '4ever-main-' + VERSION;
 const SHELL = [
-  '/musik.html',
-  '/musik-yt.html',
   '/index.html',
   '/manifest.webmanifest',
-  '/hls.min.js',
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
@@ -51,7 +48,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('4ever-musik-') && k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('4ever-musik-') || k.startsWith('4ever-main-') && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -92,7 +89,7 @@ function networkFirst(req, isPage) {
   }).catch(() =>
     caches.match(req, { ignoreSearch: true })
       .then((hit) => (hit && !isPage ? markOffline(hit) : hit))
-      .then((hit) => hit || (isPage ? caches.match('/musik.html') : null))
+      .then((hit) => hit || (isPage ? caches.match('/index.html') : null))
       .then((hit) => hit || new Response('offline', { status: 503, headers: { 'Content-Type': 'text/plain' } }))
   );
 }
